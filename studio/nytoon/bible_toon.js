@@ -93,8 +93,9 @@ function fig2(x,y,s,o,t=0){const ST=S();toonCast();o={head:'cloth',beard:true,ey
     const ex=sxp+Math.sin(a1)*L1*sx,ey=syp+Math.cos(a1)*L1,wx=ex+Math.sin(a1+a2)*L2*sx,wy=ey+Math.cos(a1+a2)*L2;const fa=Math.atan2(wy-ey,wx-ex);
     const flare=o.modern?25:37;
     const gr=(x0,y0,x1,y1,w)=>{const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a),ny=Math.cos(a),mx=(x0+x1)/2,my=(y0+y1)/2;const gg=g.createLinearGradient(mx-nx*w*sx,my-ny*w*sx,mx+nx*w*sx,my+ny*w*sx);const sh=shade(sleeve,ST.cel);gg.addColorStop(0,sleeve);gg.addColorStop(.58,sleeve);gg.addColorStop(.58,sh);gg.addColorStop(1,sh);return gg;};
-    P(()=>capPath(sxp,syp,ex,ey,36,30),gr(sxp,syp,ex,ey,36),10);
-    P(()=>capPath(ex,ey,wx,wy,30,flare,true),gr(ex,ey,wx,wy,34),10);
+    // one seamless shape: outline both parts first, then fill both, so there is no line at the elbow or down the sleeve
+    g.strokeStyle=K;g.lineWidth=20*ST.lw;g.lineJoin='round';capPath(sxp,syp,ex,ey,36,30);g.stroke();capPath(ex,ey,wx,wy,30,flare,true);g.stroke();
+    g.fillStyle=sleeve;capPath(sxp,syp,ex,ey,36,30);g.fill();capPath(ex,ey,wx,wy,30,flare,true);g.fill();
     g.save();g.translate(wx,wy);g.rotate(fa);g.fillStyle=shade(sleeve,.55);g.beginPath();g.ellipse(-2,0,8,flare-8,0,0,7);g.fill();g.restore();
     hand(wx-Math.cos(fa)*2,wy-Math.sin(fa)*2,fa,HK[i],sx,SK);}
   // head
