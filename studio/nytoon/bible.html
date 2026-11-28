@@ -2,6 +2,8 @@
 @font-face{font-family:MS;src:url(../kit/fonts/montserrat-latin-900-normal.woff2);font-weight:900}
 @font-face{font-family:MS;src:url(../kit/fonts/montserrat-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:CZ;src:url(../kit/fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PF;src:url(../kit/fonts/playfair-display-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:CG;src:url(../kit/fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
 @font-face{font-family:HG;src:url(../kit/fonts/hanken-grotesk-latin-600-normal.woff2);font-weight:600}
 html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -87,6 +89,6 @@ function whip(t,cuts){let d=1;for(const c of cuts){d=Math.min(d,Math.abs(t-c));}
 const LN=i=>TL.lines[i];
 window.render=(t)=>{g.setTransform(1,0,0,1,0,0);g.filter='none';g.clearRect(0,0,W,H);(window.EPS[EP]||window.EPS.story)(t);};
 (async()=>{SJ=await (await fetch(`${EP}.json?${Date.now()}`)).json();TL=await (await fetch(`t/${EP}.json?${Date.now()}`)).json();
-  for(const f of ['900 60px MS','800 60px MS','700 40px CZ','600 40px HG'])await document.fonts.load(f);window.EP={dur:TL.dur+3};window.READY=1;})();
+  for(const f of ['900 60px MS','800 60px MS','700 40px CZ','600 40px HG','700 40px PF','italic 600 40px CG'])await document.fonts.load(f);window.EP={dur:TL.dur+3};window.READY=1;})();
 window.EPS={};
-</script><script src="bible_eps.js"></script><script src="bible_story.js"></script></body></html>
+</script><script src="bible_eps.js"></script><script src="bible_story.js"></script><script src="bible_toon.js"></script></body></html>

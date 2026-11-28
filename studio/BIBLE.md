@@ -1,20 +1,22 @@
 # CHOSEN BIBLE SHORTS — all 5 channels (Michael, 2026-11-27)
 
-Every channel now posts short animated Bible stories in the "storybook sketch" style Michael approved
-(sample: media/bible/bb01.mp4 Jesus calms the storm, media/bible/bs01.mp4 David and Goliath).
+Every channel posts short animated Bible stories as CARTOONS (Michael 2026-11-28: "i didnt want them all looking the same",
+wanted them like his reference clips: expressive cartoon faces, thick outlines, shading, rich scenery). Each channel has its
+OWN LOOK, set with "style" in the script JSON (engine: studio/nytoon/bible_toon.js). bb01/bs01 were the old sketch style; don't copy their look.
+Sample of the new look: media/bible/bs01b_sample.mp4 (Rep Atlas style).
 They promote Michael's Christian clothing brand **Chosen** (black clothes, white lettering).
 Planner toons, art videos, Gumroad, Nah-You, Skool and courses are RETIRED: never mention them.
 
 Store (bio link): https://wearchosenclothing.com
 
 ## Channels (each has its own series so no two channels tell the same story)
-| channel | Metricool blogId | id prefix | series (pick stories ONLY from this list's theme) |
-|---|---|---|---|
-| Rep Atlas (YT + IG rep_atlas) | 8097005 | br | Old Testament heroes: David, Daniel, Joseph, Gideon, Samson, Elijah, Jonah, Joshua, Nehemiah |
-| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | Miracles of Jesus (Gospels) |
-| animatedstickhabit (YT + IG) | 7993679 | bk | Parables and teachings of Jesus |
-| What If Daily (YT + IG whatif.daily.3d) | 7996103 | bw | Beginnings: Creation, Eden, Noah, Babel, Abraham, Isaac, Jacob, Moses and the Exodus |
-| Satisfy Lab (YT + IG satisfylabasmr_1) | 8048779 | bt | Women of faith and the early church: Ruth, Esther, Hannah, Deborah, Mary, Martha, Acts, Paul |
+| channel | Metricool blogId | id prefix | "style" (REQUIRED) | series (pick stories ONLY from this list's theme) |
+|---|---|---|---|---|
+| Rep Atlas (YT + IG rep_atlas) | 8097005 | br | bold | Old Testament heroes: David, Daniel, Joseph, Gideon, Samson, Elijah, Jonah, Joshua, Nehemiah |
+| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | gold | Miracles of Jesus (Gospels) |
+| animatedstickhabit (YT + IG) | 7993679 | bk | story | Parables and teachings of Jesus |
+| What If Daily (YT + IG whatif.daily.3d) | 7996103 | bw | cine | Beginnings: Creation, Eden, Noah, Babel, Abraham, Isaac, Jacob, Moses and the Exodus |
+| Satisfy Lab (YT + IG satisfylabasmr_1) | 8048779 | bt | soft | Women of faith and the early church: Ruth, Esther, Hannah, Deborah, Mary, Martha, Acts, Paul |
 Check the LOG below and never repeat a story already told on any channel.
 
 ## Bible accuracy (most important rule)
@@ -24,7 +26,11 @@ Check the LOG below and never repeat a story already told on any channel.
 - No denominational arguments, no politics, no mocking anyone. Respectful, hopeful tone.
 
 ## Script (<id>.json) — copy studio/nytoon/bs01.json as the model
-`{"id","voice":"am_michael","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}` with 10-12 lines, ~45-55 s:
+`{"id","style":"<channel style from the table>","voice":"am_michael","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}`
+Styles: bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
+story = sepia storybook paper, serif captions with the spoken word highlighted; cine = dark teal-orange cinematic, white caps + gold script line;
+soft = pastel + sparkles, coloured pill captions. Captions emphasise capitalised names (God, David...) automatically; to choose the
+emphasised words yourself add `"hl":["giant","faith"]` to a line. with 10-12 lines, ~45-55 s:
 - line 0: modern hook to the viewer ("Ever feel like...?") — no scene/cast needed (bedroom at night, guy in the CHOSEN hoodie).
 - lines 1..n-2: the story. Each line: `{"vo", "scene", "cast":[...], "cam":[zoom,cx,cy], "fx":[...], "title"}`.
   Put `"title":"<BOOK CH:V>"` on line 1. Scenes, cast names, poses and fx are listed at the top of studio/nytoon/bible_story.js.
