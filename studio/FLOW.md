@@ -1,3 +1,5 @@
+> RETIRED 2026-11-28: Michael chose all-cartoon posting (computer stays off). The daily 3D task is disabled. Kept for reference only.
+
 # CHOSEN 3D SHORTS (Google Flow, free) — Michael 2026-11-28
 
 Michael wants videos that look like his reference clips: high-end 3D animated-film look (expressive faces, warm cinematic light).
