@@ -71,3 +71,5 @@ Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds
 | bs01 | Rep Atlas (posted 2026-11-28 12:00) | David and Goliath | 1 Samuel 17 | A shepherd boy against a giant |
 | br01 | Rep Atlas (sched 2026-11-28 19:30) | Elijah and the prophets of Baal on Mount Carmel | 1 Kings 18:20-39 | One man against 450 prophets |
 | br02 | Rep Atlas (sched 2026-11-29 12:00) | Shadrach, Meshach and Abednego in the fiery furnace | Daniel 3 | Three men who refused to bow |
+| bf01 | Focus Forge (sched 2026-11-28 19:30) | Jesus walks on water, Peter sinks | Matthew 14:22-33 | Peter walked on water, then he sank |
+| bf02 | Focus Forge (sched 2026-11-29 12:00) | Feeding of the five thousand | John 6:1-14 | Five loaves, two fish, five thousand people |
