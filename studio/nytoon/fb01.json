@@ -1,0 +1,77 @@
+{
+ "id": "fb01",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "MARK 10:46-52",
+ "style": "gold",
+ "lines": [
+  {
+   "vo": "Ever feel like you keep crying out, and nobody hears you?",
+   "shot": "boy_night",
+   "gap": 0.35
+  },
+  {
+   "vo": "As Jesus left Jericho with a huge crowd, a blind beggar named Bartimaeus sat by the road.",
+   "shot": "roadside",
+   "title": "MARK 10:46"
+  },
+  {
+   "vo": "When he heard it was Jesus, he shouted: Jesus, son of David, have mercy on me!",
+   "shot": "shout"
+  },
+  {
+   "vo": "Many told him to be quiet. But he cried out even louder.",
+   "shot": "scold"
+  },
+  {
+   "vo": "Jesus stood still, and said: Call him.",
+   "shot": "stops"
+  },
+  {
+   "vo": "He threw off his cloak, jumped up, and came to Jesus.",
+   "shot": "cloak"
+  },
+  {
+   "vo": "What do you want me to do for you? Teacher, I want to see.",
+   "shot": "face"
+  },
+  {
+   "vo": "Jesus said: Go, your faith has made you well. And immediately, he could see.",
+   "shot": "eyes",
+   "gap": 0.3
+  },
+  {
+   "vo": "And he followed Jesus down the road.",
+   "shot": "follow",
+   "gap": 0.4
+  },
+  {
+   "vo": "Don't stop calling out. He hears you. You're chosen.",
+   "shot": "boy_dawn"
+  }
+ ],
+ "shots": {
+  "boy_night": "flow/fk01_boy_night_still.jpg",
+  "roadside": "flow/new/new_15.jpg",
+  "shout": "flow/new/new_14.jpg",
+  "scold": "flow/new/new_13.jpg",
+  "stops": "flow/new/new_10.jpg",
+  "cloak": "flow/new/new_12.jpg",
+  "face": "flow/new/new_09.jpg",
+  "eyes": "flow/new/new_11.jpg",
+  "follow": "flow/new/new_08.jpg",
+  "boy_dawn": "flow/fk01_boy_dawn.jpg"
+ },
+ "bg": "out/fb01_bg.webm",
+ "cuts": [
+  3.848,
+  10.264,
+  15.498,
+  19.298,
+  21.712,
+  25.204,
+  28.642,
+  33.779,
+  36.216
+ ]
+}

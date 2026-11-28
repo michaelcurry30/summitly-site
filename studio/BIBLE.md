@@ -56,7 +56,7 @@ No JS to write: every id without its own function uses the generic story() engin
 5. `ffmpeg -i out/<id>_v.mp4 -i out/<id>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../media/bible/<id>.mp4`
 
 ## Posting (Metricool createScheduledPost)
-2 a day per channel: 12:00 and 19:30 America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
+3 a day per channel (Michael 2026-11-28): cartoon videos at 12:00 and 19:30, plus one 3D Google Flow video at 16:00 (see FLOW.md; made by the separate "3D Flow" task). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
 Media: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commit sha>/media/bible/<id>.mp4
 Caption: `<hook without *> ✝️` · blank · one line with the verse reference and a question for comments (e.g. "1 Samuel 17. What giant are you facing?") · blank ·
 `✝️ Wear your faith: Chosen clothing → link in bio` · blank · 5-7 hashtags (#bible #biblestories #jesus #faith #christian #shorts + one story tag).
@@ -75,3 +75,6 @@ Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds
 | bf02 | Focus Forge (sched 2026-11-29 12:00) | Feeding of the five thousand | John 6:1-14 | Five loaves, two fish, five thousand people |
 | bt01 | Satisfy Lab (sched 2026-11-28 19:30) | Ruth stays with Naomi | Ruth 1 | She chose loyalty over everything |
 | bt02 | Satisfy Lab (sched 2026-11-29 12:00) | Esther goes before the king | Esther 4-5 | A queen who risked her life |
+| fk01 | animatedstickhabit 3D (sched 2026-11-28 16:00) | Let the little children come to me | Mark 10:13-16 | Too small for God to notice you? |
+| fb01 | Focus Forge 3D (sched 2026-11-28 16:00) | Blind Bartimaeus healed | Mark 10:46-52 | Crying out and nobody hears you? |
+| fr01 | Rep Atlas 3D (sched 2026-11-28 16:00) | Daniel in the lions' den | Daniel 6 | Punished for doing the right thing? |

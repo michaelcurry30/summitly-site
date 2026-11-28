@@ -1,0 +1,77 @@
+{
+ "id": "fr01",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "DANIEL 6",
+ "style": "bold",
+ "lines": [
+  {
+   "vo": "Ever been punished for doing the right thing?",
+   "shot": "boy_night",
+   "gap": 0.35
+  },
+  {
+   "vo": "Daniel served King Darius so well, the other officials grew jealous.",
+   "shot": "palace",
+   "title": "DANIEL 6"
+  },
+  {
+   "vo": "They tricked the king into a law: for thirty days, pray only to the king, or be thrown to the lions.",
+   "shot": "decree"
+  },
+  {
+   "vo": "Daniel knew. But he opened his window toward Jerusalem, and prayed three times a day, just like before.",
+   "shot": "pray"
+  },
+  {
+   "vo": "He was caught, and the troubled king had Daniel thrown into the lions' den.",
+   "shot": "den"
+  },
+  {
+   "vo": "That night, the king couldn't eat, and couldn't sleep.",
+   "shot": "king_night"
+  },
+  {
+   "vo": "At dawn he ran to the den: Daniel, has your God been able to save you?",
+   "shot": "dawn_call"
+  },
+  {
+   "vo": "Daniel answered: My God sent his angel, and shut the lions' mouths.",
+   "shot": "angel",
+   "gap": 0.3
+  },
+  {
+   "vo": "Not a scratch was found on him, because he trusted in his God.",
+   "shot": "rescue",
+   "gap": 0.4
+  },
+  {
+   "vo": "Do what's right, even when it costs you. You're chosen.",
+   "shot": "boy_dawn"
+  }
+ ],
+ "shots": {
+  "boy_night": "flow/fk01_boy_night.mp4",
+  "palace": "flow/new/new_07.jpg",
+  "decree": "flow/new/new_06.jpg",
+  "pray": "flow/new/new_05.jpg",
+  "den": "flow/new/new_04.jpg",
+  "king_night": "flow/new/new_03.jpg",
+  "dawn_call": "flow/new/new_02.jpg",
+  "angel": "flow/new/new_01.jpg",
+  "rescue": "flow/new/new_00.jpg",
+  "boy_dawn": "flow/fk01_boy_dawn.jpg"
+ },
+ "bg": "out/fr01_bg.webm",
+ "cuts": [
+  2.633,
+  7.104,
+  13.252,
+  20.137,
+  24.633,
+  27.124,
+  31.799,
+  36.609,
+  40.793
+ ]
+}
