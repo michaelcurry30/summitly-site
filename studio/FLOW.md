@@ -4,7 +4,7 @@ Michael wants videos that look like his reference clips: high-end 3D animated-fi
 They are made FREE in Google Flow on his Google account (chewakamichael@gmail.com) in his Chrome (Claude in Chrome tools).
 NEVER pay, upgrade, or enter payment details. Never type passwords; if Flow or GitHub is logged out, stop and tell Michael.
 
-Daily plan: ONE 3D video per channel per day, posted at 16:00 America/Chicago on YouTube + Instagram (the cartoons keep 12:00 and 19:30,
+Daily plan: ONE 3D video per channel per day, posted at 16:00 America/Chicago on YouTube + Instagram (the cartoons post at 09:00 and 19:30,
 so each channel gets 3 a day). Example finished videos: media/bible/fk01.mp4 (5 clips + 3 stills), fb01.mp4 and fr01.mp4 (stills only).
 
 ## Budget

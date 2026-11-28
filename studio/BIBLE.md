@@ -56,7 +56,7 @@ No JS to write: every id without its own function uses the generic story() engin
 5. `ffmpeg -i out/<id>_v.mp4 -i out/<id>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../media/bible/<id>.mp4`
 
 ## Posting (Metricool createScheduledPost)
-3 a day per channel (Michael 2026-11-28): cartoon videos at 12:00 and 19:30, plus one 3D Google Flow video at 16:00 (see FLOW.md; made by the separate "3D Flow" task). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
+3 a day per channel (Michael 2026-11-28): morning cartoon at 09:00, afternoon 3D Google Flow video at 16:00, evening cartoon at 19:30 (see FLOW.md; made by the separate "3D Flow" task). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
 Media: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commit sha>/media/bible/<id>.mp4
 Caption: `<hook without *> ✝️` · blank · one line with the verse reference and a question for comments (e.g. "1 Samuel 17. What giant are you facing?") · blank ·
 `✝️ Wear your faith: Chosen clothing → link in bio` · blank · 5-7 hashtags (#bible #biblestories #jesus #faith #christian #shorts + one story tag).
