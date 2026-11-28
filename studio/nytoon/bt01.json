@@ -1,0 +1,283 @@
+{
+ "id": "bt01",
+ "style": "soft",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "RUTH 1",
+ "hook": "She chose *loyalty* over everything",
+ "lines": [
+  {
+   "vo": "Ever wonder what real loyalty looks like?"
+  },
+  {
+   "vo": "In the days of the judges, a woman named Naomi lost her husband in the land of Moab. Then both her sons died too.",
+   "scene": "desert",
+   "title": "RUTH 1:1-5",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 540,
+     "s": 0.8,
+     "pose": "sad",
+     "face": "down",
+     "act": "bow",
+     "at": "died"
+    }
+   ],
+   "cam": [
+    1.4,
+    540,
+    820
+   ],
+   "hit": "died",
+   "hl": [
+    "Naomi",
+    "sons"
+   ]
+  },
+  {
+   "vo": "Naomi was left with her two daughters-in-law, Orpah and Ruth.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 250,
+     "s": 0.75,
+     "pose": "stand",
+     "act": "turn",
+     "at": "Orpah"
+    },
+    {
+     "c": "WOMAN",
+     "x": 540,
+     "s": 0.8,
+     "pose": "sad"
+    },
+    {
+     "c": "GIRL",
+     "x": 820,
+     "s": 0.75,
+     "pose": "stand",
+     "act": "nod",
+     "at": "Ruth"
+    }
+   ]
+  },
+  {
+   "vo": "She heard the Lord had given his people bread again, so she set out for home in Judah.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 200,
+     "dx": 320,
+     "s": 0.78,
+     "pose": "walk",
+     "act": "raise",
+     "at": "Lord"
+    },
+    {
+     "c": "GIRL",
+     "x": 80,
+     "dx": 320,
+     "s": 0.74,
+     "pose": "walk"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hl": [
+    "bread",
+    "home"
+   ]
+  },
+  {
+   "vo": "She told them: go, return each of you to your mother's house. May the Lord deal kindly with you.",
+   "scene": "desert",
+   "cam": [
+    1.6,
+    540,
+    780
+   ],
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 540,
+     "s": 0.82,
+     "pose": "bless",
+     "speak": 1,
+     "act": "point",
+     "at": "return"
+    }
+   ],
+   "hl": [
+    "kindly"
+   ]
+  },
+  {
+   "vo": "They wept. Orpah kissed her mother-in-law goodbye. But Ruth clung to her.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 220,
+     "s": 0.75,
+     "pose": "sad",
+     "flip": true,
+     "acts": [
+      {
+       "act": "turn",
+       "at": "kissed"
+      },
+      {
+       "act": "run",
+       "at": "goodbye"
+      }
+     ]
+    },
+    {
+     "c": "WOMAN",
+     "x": 560,
+     "s": 0.8,
+     "pose": "sad",
+     "act": "shake",
+     "at": "wept"
+    },
+    {
+     "c": "GIRL",
+     "x": 780,
+     "s": 0.76,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "clung"
+    }
+   ],
+   "hit": "clung"
+  },
+  {
+   "vo": "Ruth said: don't urge me to leave you. Where you go, I will go. Where you stay, I will stay.",
+   "scene": "desert",
+   "cam": [
+    1.7,
+    700,
+    740
+   ],
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 700,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "go"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hl": [
+    "go",
+    "stay"
+   ]
+  },
+  {
+   "vo": "Your people will be my people, and your God my God.",
+   "scene": "desert",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 420,
+     "s": 0.8,
+     "pose": "raise",
+     "speak": 1,
+     "act": "raise",
+     "at": "God"
+    },
+    {
+     "c": "WOMAN",
+     "x": 720,
+     "s": 0.8,
+     "pose": "stand",
+     "face": "smile",
+     "act": "nod",
+     "at": "people"
+    }
+   ],
+   "hit": "God",
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "vo": "So the two of them walked on together, and came to Bethlehem at the start of the barley harvest.",
+   "scene": "village",
+   "title": "RUTH 1:19-22",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 180,
+     "dx": 360,
+     "s": 0.78,
+     "pose": "walk"
+    },
+    {
+     "c": "GIRL",
+     "x": 60,
+     "dx": 360,
+     "s": 0.75,
+     "pose": "walk",
+     "face": "smile",
+     "act": "cheer",
+     "at": "harvest"
+    }
+   ],
+   "cam2": [
+    1.3,
+    600,
+    820
+   ],
+   "cam2at": "Bethlehem",
+   "hl": [
+    "together",
+    "harvest"
+   ]
+  },
+  {
+   "vo": "And God would turn her faithfulness into a story of redemption.",
+   "scene": "heaven",
+   "cam": [
+    1.2,
+    540,
+    900
+   ],
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 540,
+     "s": 0.85,
+     "pose": "raise",
+     "face": "smile",
+     "act": "cheer",
+     "at": "redemption"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hl": [
+    "faithfulness",
+    "redemption"
+   ]
+  },
+  {
+   "vo": "Whoever needs you to stay today, your faithfulness matters more than you know."
+  }
+ ]
+}
