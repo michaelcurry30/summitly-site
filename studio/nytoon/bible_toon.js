@@ -311,3 +311,22 @@ function drawCast2(cast,t,i,L,u){if(!cast)return;const speakers=cast.filter(c=>c
   cam=function(z,cx,cy,rot=0){const T=window.__T;if(S()&&T!=null&&TL&&SJ){const li=curLine(T),J=(SJ.lines||[])[li]||{};if(J.cam2){const t0=J.cam2at?wordTime(li,J.cam2at):TL.lines[li].s+.5;if(t0!=null){const b=ss(t0-.1,t0+.7,T);z=lerp(z,J.cam2[0]*(z/((J.cam||[1])[0]||1)),b);cx=lerp(cx,J.cam2[1],b);cy=lerp(cy,J.cam2[2],b);}}cx+=Math.sin(T*.7)*7;cy+=Math.cos(T*.53)*6;const k=hitK(T);z*=1+.09*k;cx+=Math.sin(T*73)*20*k;cy+=Math.cos(T*61)*15*k;rot+=Math.sin(T*47)*.012*k;}return _cam(z,cx,cy,rot);};
   window.render=function(t){window.__T=t;return _render(t);};
   vignette=function(a){_vig2(a);const T=window.__T;if(S()&&T!=null){const k=hitK(T);if(k>.55){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(255,250,235,${(k-.55)*.9})`;g.fillRect(0,0,W,H);g.restore();}}};}
+
+// ---------- FLOW MODE: real 3D clips from Google Flow as the picture (script has "bg":"out/<id>_bg.mp4") ----------
+// The background video is cut to the voiceover with ffmpeg first; this layer adds captions in the channel's style,
+// verse title, quick cut flashes and the CHOSEN end card.
+let FV=null;
+async function flowFrame(t){if(!FV){FV=document.createElement('video');FV.muted=true;FV.preload='auto';FV.src=URL.createObjectURL(await (await fetch(SJ.bg)).blob());await new Promise(r=>FV.addEventListener('loadeddata',r,{once:true}));}
+  const tt=Math.min(t,FV.duration-0.04);if(Math.abs(FV.currentTime-tt)>0.001){FV.currentTime=tt;await new Promise(r=>FV.addEventListener('seeked',r,{once:true}));}
+  g.drawImage(FV,0,0,W,H);}
+async function flowRender(t){g.setTransform(1,0,0,1,0,0);g.filter='none';const n=TL.lines.length,END=TL.lines[n-1].e+.5;
+  await flowFrame(t);
+  const cuts=SJ.cuts||[];for(const c of cuts){const d=t-c;if(d>=0&&d<.12){g.fillStyle=`rgba(255,248,230,${.35*(1-d/.12)})`;g.fillRect(0,0,W,H);}}
+  const vg=g.createLinearGradient(0,H*.45,0,H);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+  let i=0;for(let k=0;k<n;k++)if(t>=TL.lines[k].s-.12)i=k;const J=(SJ.lines||[])[i]||{},L=TL.lines[i];
+  if(J.title){g.save();g.globalAlpha=ss(L.s,L.s+.4,t)*(1-ss(L.e-.4,L.e,t));g.font='700 64px CZ';g.textAlign='center';g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=18;g.letterSpacing='6px';g.fillText(J.title,540,300);g.restore();}
+  CAPY=SJ.capy||1240;if(t<END)caption(t);
+  if(t>=END){const u=t-END,a=ss(0,.5,u);g.save();g.fillStyle=`rgba(8,8,8,${.82*a})`;g.fillRect(0,0,W,H);g.globalAlpha=a;g.textAlign='center';g.fillStyle='#f5f3ee';g.strokeStyle='#f5f3ee';g.lineWidth=10;
+    g.beginPath();g.moveTo(540,560);g.lineTo(540,690);g.moveTo(500,600);g.lineTo(580,600);g.stroke();g.font='700 150px CZ';g.fillText('CHOSEN',540,850);g.fillRect(250,880,580,4);g.font='700 44px CZ';g.fillText(SJ.ref||'',540,960);
+    g.font='800 46px MS';g.fillStyle='#ffd54a';g.fillText('FOLLOW FOR A BIBLE STORY EVERY DAY',540,1070);g.font='600 44px HG';g.fillStyle='#ddd';g.fillText('Chosen clothing · link in bio',540,1150);g.restore();}}
+{const _r=window.render;window.render=function(t){if(SJ&&SJ.bg){window.__T=t;return flowRender(t);}return _r(t);};}

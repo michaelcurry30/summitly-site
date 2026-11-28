@@ -1,0 +1,59 @@
+{
+ "id": "fk01",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "MARK 10:13-16",
+ "style": "story",
+ "lines": [
+  {
+   "vo": "Ever feel like you're too small for God to even notice you?",
+   "shot": "boy_night",
+   "gap": 0.35
+  },
+  {
+   "vo": "People were bringing their little children to Jesus, so he could touch them and bless them.",
+   "shot": "families",
+   "title": "MARK 10:13"
+  },
+  {
+   "vo": "But the disciples scolded them, and tried to send them away.",
+   "shot": "disciple"
+  },
+  {
+   "vo": "When Jesus saw it, he was indignant.",
+   "shot": "jesus_close"
+  },
+  {
+   "vo": "He said: Let the little children come to me. Don't stop them.",
+   "shot": "girl_hand"
+  },
+  {
+   "vo": "For God's kingdom belongs to such as these.",
+   "shot": "children_laugh"
+  },
+  {
+   "vo": "Whoever won't receive God's kingdom like a little child, will never enter it.",
+   "shot": "teaching"
+  },
+  {
+   "vo": "Then he took the children in his arms, laid his hands on them, and blessed them.",
+   "shot": "blessing",
+   "gap": 0.4
+  },
+  {
+   "vo": "You are never too small to be seen by Him. You're chosen.",
+   "shot": "boy_dawn"
+  }
+ ],
+ "bg": "out/fk01_bg.webm",
+ "cuts": [
+  3.867,
+  9.067,
+  12.433,
+  14.9,
+  18.433,
+  21.133,
+  25.667,
+  30.267
+ ]
+}
