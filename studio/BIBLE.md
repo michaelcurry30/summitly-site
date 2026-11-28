@@ -78,3 +78,5 @@ Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds
 | fk01 | animatedstickhabit 3D (sched 2026-11-28 16:00) | Let the little children come to me | Mark 10:13-16 | Too small for God to notice you? |
 | fb01 | Focus Forge 3D (sched 2026-11-28 16:00) | Blind Bartimaeus healed | Mark 10:46-52 | Crying out and nobody hears you? |
 | fr01 | Rep Atlas 3D (sched 2026-11-28 16:00) | Daniel in the lions' den | Daniel 6 | Punished for doing the right thing? |
+| bk01 | animatedstickhabit (sched 2026-11-28 19:30) | The prodigal son | Luke 15:11-32 | The son who wasted everything |
+| bk02 | animatedstickhabit (sched 2026-11-29 12:00) | The good Samaritan | Luke 10:25-37 | Who is my neighbor? |
