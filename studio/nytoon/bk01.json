@@ -1,0 +1,30 @@
+{"id":"bk01","style":"story","voice":"am_michael","speed":1.0,"ref":"LUKE 15:11-32","hook":"The son who wasted *everything*",
+"lines":[
+{"vo":"Ever feel like you've gone too far to come back?"},
+{"vo":"Jesus told a story. A man had two sons. The younger said: Father, give me my share of the property.","scene":"village","title":"LUKE 15:11-12","cast":[
+ {"c":"OLD","x":300,"s":0.8,"pose":"stand","act":"turn","at":"Father"},
+ {"c":"YOUNG","x":740,"s":0.78,"pose":"talk","speak":1,"flip":true,"act":"point","at":"share"}]},
+{"vo":"So the father divided it. A few days later, the son left for a far country.","scene":"hills","cast":[
+ {"c":"OLD","x":220,"s":0.75,"pose":"sad","act":"shake","at":"divided"},
+ {"c":"YOUNG","x":480,"dx":420,"s":0.75,"pose":"walk","act":"wave","at":"left"}],"cam2":[1.3,700,850],"cam2at":"far"},
+{"vo":"There he wasted everything on wild living.","scene":"night","cam":[1.5,540,820],"cast":[
+ {"c":"YOUNG","x":540,"s":0.8,"pose":"cheer","face":"open","act":"jump","at":"wasted"}],"fx":["stars"],"hit":"wasted","hl":["wasted","everything"]},
+{"vo":"Then a severe famine came. He was so hungry he took a job feeding pigs, and no one gave him anything.","scene":"desert","cam":[1.4,540,820],"cast":[
+ {"c":"YOUNG","x":540,"s":0.8,"pose":"sad","face":"down","act":"kneel","at":"hungry"}],"fx":["wind"],"hl":["famine","pigs"]},
+{"vo":"Then he came to himself. I will go to my father and say: I have sinned. I'm no longer worthy to be called your son.","scene":"desert","cam":[1.8,540,720],"cast":[
+ {"c":"YOUNG","x":540,"s":0.8,"pose":"pray","speak":1,"act":"bow","at":"sinned"}],"hl":["sinned","worthy"]},
+{"vo":"But while he was still far off, his father saw him.","scene":"hills","cast":[
+ {"c":"OLD","x":250,"s":0.78,"pose":"stand","face":"wide","act":"point","at":"saw"},
+ {"c":"YOUNG","x":850,"s":0.6,"pose":"walk","dx":-80,"flip":true}],"hit":"saw"},
+{"vo":"He was filled with compassion. He ran, threw his arms around his son, and kissed him.","scene":"hills","cam":[1.5,540,820],"cast":[
+ {"c":"OLD","x":260,"dx":200,"s":0.8,"pose":"walk","face":"smile","acts":[{"act":"run","at":"ran"},{"act":"raise","at":"arms"}]},
+ {"c":"YOUNG","x":680,"s":0.78,"pose":"sad","flip":true,"act":"recoil","at":"arms"}],"fx":["glow"],"hit":"ran"},
+{"vo":"Bring the best robe, a ring, and sandals. Let's celebrate!","scene":"village","cast":[
+ {"c":"OLD","x":300,"s":0.8,"pose":"talk","speak":1,"face":"smile","act":"raise","at":"celebrate"},
+ {"c":"YOUNG","x":620,"s":0.78,"pose":"stand","face":"smile","flip":true,"act":"nod","at":"robe"},
+ {"c":"MAN","x":880,"s":0.72,"pose":"stand","flip":true,"act":"cheer","at":"celebrate"}],"fx":["rays"],"hit":"celebrate"},
+{"vo":"For this my son was dead, and is alive again. He was lost, and is found.","scene":"heaven","cam":[1.3,540,880],"cast":[
+ {"c":"OLD","x":420,"s":0.8,"pose":"bless","speak":1,"face":"smile","act":"raise","at":"found"},
+ {"c":"YOUNG","x":680,"s":0.78,"pose":"stand","face":"smile","flip":true}],"hit":"found","hl":["lost","found"]},
+{"vo":"Wherever you've been, the Father is watching the road for you. Come home."}
+]}

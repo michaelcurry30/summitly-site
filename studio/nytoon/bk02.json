@@ -1,0 +1,270 @@
+{
+ "id": "bk02",
+ "style": "story",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "LUKE 10:25-37",
+ "hook": "Who is my *neighbor*?",
+ "lines": [
+  {
+   "vo": "Ever wonder who you're actually supposed to help?"
+  },
+  {
+   "vo": "An expert in the law asked Jesus: and who is my neighbor? So Jesus told a story.",
+   "scene": "temple",
+   "title": "LUKE 10:29",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.78,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "neighbor"
+    },
+    {
+     "c": "JESUS",
+     "x": 740,
+     "s": 0.8,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "story"
+    }
+   ],
+   "hl": [
+    "neighbor"
+   ]
+  },
+  {
+   "vo": "A man was going down from Jerusalem to Jericho, and robbers attacked him.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 320,
+     "dx": 160,
+     "s": 0.76,
+     "pose": "walk",
+     "act": "recoil",
+     "at": "attacked"
+    },
+    {
+     "c": "MAN",
+     "x": 760,
+     "s": 0.78,
+     "pose": "fight",
+     "flip": true,
+     "act": "strike",
+     "at": "attacked"
+    }
+   ],
+   "hit": "attacked"
+  },
+  {
+   "vo": "They stripped him, beat him, and left him half dead by the road.",
+   "scene": "desert",
+   "cam": [
+    1.5,
+    700,
+    900
+   ],
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 880,
+     "s": 0.76,
+     "pose": "lie",
+     "face": "down"
+    }
+   ],
+   "fx": [
+    "wind"
+   ],
+   "hl": [
+    "half",
+    "dead"
+   ]
+  },
+  {
+   "vo": "A priest came down that road. When he saw him, he passed by on the other side.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 200,
+     "dx": 320,
+     "s": 0.76,
+     "pose": "walk",
+     "act": "turn",
+     "at": "saw"
+    },
+    {
+     "c": "YOUNG",
+     "x": 900,
+     "s": 0.7,
+     "pose": "lie",
+     "face": "down"
+    }
+   ],
+   "hl": [
+    "passed"
+   ]
+  },
+  {
+   "vo": "A Levite came too. He looked, and passed by as well.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 200,
+     "dx": 320,
+     "s": 0.76,
+     "pose": "walk",
+     "act": "shake",
+     "at": "looked"
+    },
+    {
+     "c": "YOUNG",
+     "x": 900,
+     "s": 0.7,
+     "pose": "lie",
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "vo": "But a Samaritan came by. When he saw him, he was moved with compassion.",
+   "scene": "desert",
+   "cam": [
+    1.4,
+    620,
+    850
+   ],
+   "cast": [
+    {
+     "c": "JOHN",
+     "x": 350,
+     "dx": 150,
+     "s": 0.78,
+     "pose": "walk",
+     "face": "wide",
+     "act": "kneel",
+     "at": "compassion"
+    },
+    {
+     "c": "YOUNG",
+     "x": 900,
+     "s": 0.7,
+     "pose": "lie",
+     "face": "down"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hit": "compassion",
+   "hl": [
+    "Samaritan",
+    "compassion"
+   ]
+  },
+  {
+   "vo": "He bandaged his wounds, poured on oil and wine, and brought him to an inn to take care of him.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "JOHN",
+     "x": 380,
+     "s": 0.78,
+     "pose": "bless",
+     "face": "smile",
+     "act": "raise",
+     "at": "oil"
+    },
+    {
+     "c": "YOUNG",
+     "x": 640,
+     "s": 0.74,
+     "pose": "sit",
+     "face": "down",
+     "flip": true,
+     "act": "nod",
+     "at": "care"
+    }
+   ],
+   "hl": [
+    "oil",
+    "wine"
+   ]
+  },
+  {
+   "vo": "He paid the innkeeper and said: take care of him. Whatever more you spend, I will repay you.",
+   "scene": "village",
+   "cam": [
+    1.5,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "JOHN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "repay"
+    },
+    {
+     "c": "ANDREW",
+     "x": 700,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "repay"
+    }
+   ]
+  },
+  {
+   "vo": "Jesus asked: which one was a neighbor? He answered: the one who showed mercy. Jesus said: go and do the same.",
+   "scene": "temple",
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 320,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "point",
+       "at": "go"
+      }
+     ]
+    },
+    {
+     "c": "MAN",
+     "x": 740,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "act": "bow",
+     "at": "mercy"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "mercy",
+   "hl": [
+    "mercy"
+   ]
+  },
+  {
+   "vo": "Your neighbor is whoever God puts in your path today. Go show mercy."
+  }
+ ]
+}
