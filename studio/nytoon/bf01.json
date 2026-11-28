@@ -1,0 +1,295 @@
+{
+ "id": "bf01",
+ "style": "gold",
+ "voice": "am_michael",
+ "speed": 1.06,
+ "ref": "MATTHEW 14:22-33",
+ "hook": "Peter walked on *water*, then he sank",
+ "lines": [
+  {
+   "vo": "Ever feel like you're sinking, and no one sees it?"
+  },
+  {
+   "vo": "Jesus sent His disciples across the lake by boat, and went up the mountain alone to pray.",
+   "scene": "mountain",
+   "title": "MATTHEW 14:22",
+   "cam": [
+    1.3,
+    540,
+    860
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.8,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "pray"
+    }
+   ]
+  },
+  {
+   "vo": "Out on the water, the wind was against them, and the waves battered the boat.",
+   "scene": "storm",
+   "fx": [
+    "wind",
+    "rain"
+   ],
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 280,
+     "s": 0.78,
+     "pose": "scared",
+     "act": "shake",
+     "at": "wind"
+    },
+    {
+     "c": "JOHN",
+     "x": 540,
+     "s": 0.74,
+     "pose": "scared"
+    },
+    {
+     "c": "ANDREW",
+     "x": 800,
+     "s": 0.78,
+     "pose": "scared",
+     "flip": true,
+     "act": "recoil",
+     "at": "waves"
+    }
+   ],
+   "hit": "waves"
+  },
+  {
+   "vo": "Before dawn, Jesus came toward them, walking on the sea.",
+   "scene": "sea",
+   "fx": [
+    "wind"
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 820,
+     "dx": -280,
+     "s": 0.8,
+     "pose": "walk",
+     "flip": true
+    }
+   ],
+   "hl": [
+    "walking"
+   ]
+  },
+  {
+   "vo": "The disciples were terrified. They cried out: It's a ghost!",
+   "scene": "storm",
+   "fx": [
+    "wind"
+   ],
+   "cam": [
+    1.5,
+    420,
+    800
+   ],
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 300,
+     "s": 0.8,
+     "pose": "scared",
+     "speak": 1,
+     "act": "recoil",
+     "at": "ghost"
+    },
+    {
+     "c": "JOHN",
+     "x": 560,
+     "s": 0.76,
+     "pose": "scared",
+     "act": "shout",
+     "at": "cried"
+    }
+   ],
+   "hit": "ghost"
+  },
+  {
+   "vo": "But Jesus spoke right away: Cheer up! It is I! Don't be afraid.",
+   "scene": "sea",
+   "cam": [
+    1.8,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.82,
+     "pose": "bless",
+     "speak": 1,
+     "face": "smile",
+     "act": "nod",
+     "at": "I"
+    }
+   ],
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "vo": "Peter answered: Lord, if it is you, command me to come to you on the waters. And Jesus said: Come.",
+   "scene": "sea",
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 260,
+     "s": 0.78,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "command"
+    },
+    {
+     "c": "JESUS",
+     "x": 800,
+     "s": 0.8,
+     "pose": "stand",
+     "flip": true,
+     "act": "raise",
+     "at": "Come"
+    }
+   ]
+  },
+  {
+   "vo": "Peter stepped out of the boat, and walked on the water toward Jesus.",
+   "scene": "sea",
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 200,
+     "dx": 300,
+     "s": 0.78,
+     "pose": "walk",
+     "face": "smile"
+    },
+    {
+     "c": "JESUS",
+     "x": 820,
+     "s": 0.8,
+     "pose": "bless",
+     "flip": true
+    }
+   ],
+   "hit": "walked"
+  },
+  {
+   "vo": "But when he saw the wind, he was afraid, and began to sink. He cried out: Lord, save me!",
+   "scene": "storm",
+   "fx": [
+    "wind",
+    "rain"
+   ],
+   "cam": [
+    1.5,
+    420,
+    900
+   ],
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 420,
+     "y": 1560,
+     "s": 0.8,
+     "pose": "scared",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "shake",
+       "at": "afraid"
+      },
+      {
+       "act": "shout",
+       "at": "save"
+      }
+     ]
+    }
+   ],
+   "hit": "sink",
+   "cam2": [
+    1.9,
+    420,
+    860
+   ],
+   "cam2at": "save"
+  },
+  {
+   "vo": "Immediately Jesus stretched out His hand and caught him. You of little faith, why did you doubt?",
+   "scene": "sea",
+   "cam": [
+    1.4,
+    560,
+    820
+   ],
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 320,
+     "y": 1520,
+     "s": 0.78,
+     "pose": "scared"
+    },
+    {
+     "c": "JESUS",
+     "x": 770,
+     "s": 0.82,
+     "pose": "point",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "stretched"
+    }
+   ],
+   "hit": "caught"
+  },
+  {
+   "vo": "When they got into the boat, the wind stopped. And they worshiped Him: You are truly the Son of God!",
+   "scene": "lake",
+   "fx": [
+    "rays"
+   ],
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 250,
+     "s": 0.76,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "worshiped"
+    },
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.82,
+     "pose": "bless",
+     "face": "smile"
+    },
+    {
+     "c": "JOHN",
+     "x": 820,
+     "s": 0.74,
+     "pose": "raise",
+     "flip": true,
+     "act": "bow",
+     "at": "truly"
+    }
+   ],
+   "hit": "God"
+  },
+  {
+   "vo": "If you're sinking today, call out to Him. His hand is already reaching for you."
+  }
+ ]
+}
