@@ -73,3 +73,5 @@ Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds
 | br02 | Rep Atlas (sched 2026-11-29 12:00) | Shadrach, Meshach and Abednego in the fiery furnace | Daniel 3 | Three men who refused to bow |
 | bf01 | Focus Forge (sched 2026-11-28 19:30) | Jesus walks on water, Peter sinks | Matthew 14:22-33 | Peter walked on water, then he sank |
 | bf02 | Focus Forge (sched 2026-11-29 12:00) | Feeding of the five thousand | John 6:1-14 | Five loaves, two fish, five thousand people |
+| bt01 | Satisfy Lab (sched 2026-11-28 19:30) | Ruth stays with Naomi | Ruth 1 | She chose loyalty over everything |
+| bt02 | Satisfy Lab (sched 2026-11-29 12:00) | Esther goes before the king | Esther 4-5 | A queen who risked her life |
