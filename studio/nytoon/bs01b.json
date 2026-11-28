@@ -1,0 +1,252 @@
+{
+ "id": "bs01b",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "1 SAMUEL 17",
+ "hook": "A shepherd boy against a *giant*",
+ "lines": [
+  {
+   "vo": "Ever feel like the thing in front of you is way too big?"
+  },
+  {
+   "vo": "The army of Israel faced the Philistines across a valley. And every day, a giant named Goliath stepped out.",
+   "scene": "hills",
+   "title": "1 SAMUEL 17",
+   "cast": [
+    {
+     "c": "SOLDIER",
+     "x": 200,
+     "s": 0.7,
+     "pose": "stand",
+     "act": "shake",
+     "at": "Philistines"
+    },
+    {
+     "c": "GOLIATH",
+     "x": 760,
+     "s": 1.12,
+     "pose": "fight",
+     "act": "shout",
+     "at": "Goliath"
+    }
+   ],
+   "hit": "Goliath"
+  },
+  {
+   "vo": "He was about nine feet tall. For forty days he shouted: choose a man, and let him fight me.",
+   "scene": "hills",
+   "cam": [
+    1.7,
+    760,
+    700
+   ],
+   "cast": [
+    {
+     "c": "GOLIATH",
+     "x": 760,
+     "s": 1.12,
+     "pose": "fight",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "strike",
+       "at": "fight"
+      }
+     ]
+    }
+   ],
+   "hit": "shouted"
+  },
+  {
+   "vo": "King Saul and all Israel were terrified.",
+   "scene": "hills",
+   "cam": [
+    1.5,
+    420,
+    820
+   ],
+   "cast": [
+    {
+     "c": "KING",
+     "x": 330,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "recoil",
+     "at": "terrified"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 620,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "shake",
+     "at": "terrified"
+    }
+   ]
+  },
+  {
+   "vo": "Then a young shepherd named David showed up, bringing food to his brothers.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 200,
+     "dx": 300,
+     "s": 0.78,
+     "pose": "walk"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 820,
+     "s": 0.75,
+     "pose": "sad",
+     "act": "turn",
+     "at": "David",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "vo": "He said: who is this Philistine, that he should defy the armies of the living God?",
+   "scene": "hills",
+   "cam": [
+    1.6,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 540,
+     "s": 0.8,
+     "pose": "talk",
+     "act": "point",
+     "at": "living"
+    }
+   ],
+   "hit": "God"
+  },
+  {
+   "vo": "David took no armor. Just his staff, five smooth stones, and a sling.",
+   "scene": "hills",
+   "cam": [
+    1.4,
+    540,
+    860
+   ],
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 540,
+     "s": 0.8,
+     "pose": "stand",
+     "face": "smile",
+     "act": "nod",
+     "at": "stones"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hl": [
+    "stones",
+    "sling"
+   ]
+  },
+  {
+   "vo": "He told Goliath: you come against me with sword and spear. But I come against you in the name of the Lord.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 260,
+     "s": 0.72,
+     "pose": "point",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "raise",
+       "at": "Lord"
+      }
+     ]
+    },
+    {
+     "c": "GOLIATH",
+     "x": 800,
+     "s": 1.15,
+     "pose": "fight",
+     "flip": true,
+     "act": "shout",
+     "at": "sword"
+    }
+   ]
+  },
+  {
+   "vo": "David slung one stone. It struck the giant in the forehead, and he fell face down.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 240,
+     "s": 0.72,
+     "pose": "stand",
+     "act": "throw",
+     "at": "slung",
+     "to": "struck",
+     "tx": 800,
+     "ty": 480
+    },
+    {
+     "c": "GOLIATH",
+     "x": 830,
+     "s": 1.08,
+     "pose": "fight",
+     "flip": true,
+     "acts": [
+      {
+       "act": "recoil",
+       "at": "struck"
+      },
+      {
+       "act": "fall",
+       "at": "fell"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "forehead",
+   "cam2": [
+    0.68,
+    1180,
+    1000
+   ],
+   "cam2at": "fell"
+  },
+  {
+   "vo": "Because the battle belongs to the Lord.",
+   "scene": "heaven",
+   "cam": [
+    1.2,
+    540,
+    900
+   ],
+   "cast": [
+    {
+     "c": "DAVID",
+     "x": 540,
+     "s": 0.85,
+     "pose": "raise",
+     "act": "cheer",
+     "at": "Lord"
+    }
+   ]
+  },
+  {
+   "vo": "Whatever giant you're facing today, it isn't bigger than your God."
+  }
+ ],
+ "style": "bold"
+}

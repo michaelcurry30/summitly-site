@@ -103,7 +103,7 @@ function fig2(x,y,s,o,t=0){const ST=S();toonCast();o={head:'cloth',beard:true,ey
   // mouth
   if(o.mouth==='smile'){P(()=>{g.beginPath();g.moveTo(hx-28,MY-6);g.quadraticCurveTo(hx,MY+30,hx+28,MY-6);g.quadraticCurveTo(hx,MY+2,hx-28,MY-6);g.closePath();},'#6a2622',7);
     g.fillStyle='#fff';g.beginPath();g.moveTo(hx-20,MY-3);g.quadraticCurveTo(hx,MY+4,hx+20,MY-3);g.quadraticCurveTo(hx,MY+10,hx-20,MY-3);g.fill();}
-  else if(o.mouth==='open'||o.mouth==='shout'){const r=o.mouth==='shout'?1.6:1;P(()=>{g.beginPath();g.ellipse(hx,MY+4*r,15*r,13*r,0,0,7);},'#5a1e1c',7);g.fillStyle='#d86a6a';g.beginPath();g.ellipse(hx,MY+10*r,9*r,5*r,0,0,7);g.fill();}
+  else if(o.mouth==='open'||o.mouth==='shout'){const r=o.mouth==='shout'?1.6:(o.mouthK!=null?.55+o.mouthK*.9:1);P(()=>{g.beginPath();g.ellipse(hx,MY+4*r,15*r,13*r,0,0,7);},'#5a1e1c',7);g.fillStyle='#d86a6a';g.beginPath();g.ellipse(hx,MY+10*r,9*r,5*r,0,0,7);g.fill();}
   else{g.strokeStyle=K;g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(hx-18,MY);g.quadraticCurveTo(hx,MY+5,hx+18,MY);g.stroke();}
   if(o.beard)P(()=>{g.beginPath();g.moveTo(hx-42,-740);g.quadraticCurveTo(hx-20,-764,hx,-752);g.quadraticCurveTo(hx+20,-764,hx+42,-740);g.quadraticCurveTo(hx+20,-734,hx,-742);g.quadraticCurveTo(hx-20,-734,hx-42,-740);g.closePath();},BC,6);
   // top of head
@@ -203,3 +203,69 @@ function capSoft(t){const G=curG(groupsN('soft',16,3),t);if(!G)return;const pop=
   scene=function(name,t,L){_scene(name,t,L);const ST=S();if(ST){sceneExtras(name,t);bgTint(ST.grade,t);}};
   vignette=function(a){_vignette(a);const ST=S();if(ST)grade(ST.grade);};
   caption=function(t){const ST=S();if(!ST||ST.cap==='gold')return _caption(t);if(!TL||window.__capSkip)return;({glow:capGlow,serif:capSerif,cine:capCine,soft:capSoft})[ST.cap](t);};}
+
+// ---------- ACTION + LIP SYNC (Michael 2026-11-28: "talk with their mouths moving, more action, movement at the perfect moment") ----------
+// Cast item extras (all optional):
+//   line "cam2":[z,cx,cy],"cam2at":"word" = camera moves to that framing at that word.
+//   "speak":1            this person's mouth moves with the words of the line (pose "talk" does it too), head bobs, hand gestures
+//   "act":"throw","at":"stone"   do an action exactly when the narrator says that word (or "acts":[{"act":..,"at":..},...])
+//      acts: jump, throw, strike, fall, raise, point, shake, kneel, turn, nod, appear, recoil, cheer, shout, run, bow
+// Line extra: "hit":"giant" (or ["word","word"]) = camera punch + shake + flash on that word. throw/strike/fall/shout/jump hits are automatic.
+// Everyone breathes, sways and blinks; walkers swing their arms.
+function curLine(t){const n=TL.lines.length;let i=0;for(let k=0;k<n;k++)if(t>=TL.lines[k].s-.12)i=k;return i;}
+function wordTime(i,word){if(!word)return null;const ws=TL.lines[i].words||[];const k=String(word).toLowerCase().replace(/[^a-z']/g,'');const w=ws.find(w=>w.w.toLowerCase().replace(/[^a-z']/g,'').startsWith(k));return w?w.s:null;}
+function mouthK(t,i){const ws=TL.lines[i].words||[];for(const w of ws)if(t>=w.s-.02&&t<w.e+.02){const d=t-w.s;return .25+.75*Math.abs(Math.sin(d*15+w.s*3));}return 0;}
+const HITACTS=['throw','strike','fall','shout','jump','recoil'];
+function actTimes(i){const J=(SJ.lines||[])[i]||{};const L=TL.lines[i];const out=[];const hs=J.hit?(Array.isArray(J.hit)?J.hit:[J.hit]):[];for(const h of hs){const tt=wordTime(i,h);if(tt!=null)out.push(tt);}
+  for(const c of J.cast||[]){const acts=c.acts||(c.act?[c]:[]);for(const a of acts)if(HITACTS.includes(a.act)){const t0=a.at?wordTime(i,a.at):L.s+.3;if(t0!=null)out.push(t0+(a.act==='fall'?.35:a.act==='jump'?.3:.1));}}return out;}
+function hitK(T){if(!TL||!SJ)return 0;const i=curLine(T);let k=0;for(const th of actTimes(i)){const d=T-th;if(d>=0&&d<.9)k=Math.max(k,Math.exp(-d*6));}return k;}
+function drawCast2(cast,t,i,L,u){if(!cast)return;
+  cast.forEach((c,ci)=>{const base=CAST[c.c]||CAST.MAN;const pose=c.pose||'stand';let s=c.s||.8;
+    let x=(c.x??540)+(c.dx||0)*u,y=c.y??1400,rot=0,flip=!!c.flip;
+    x+=Math.sin(t*1.1+ci*2.1)*5;
+    if(pose==='walk'||pose==='run')y-=Math.abs(Math.sin(t*(pose==='run'?12:7)))*(pose==='run'?26:12);
+    if(pose==='sit'||pose==='sleep')y+=60;
+    const o={...base,arms:(POSE[pose]||POSE.stand).map(a=>[...a]),eyes:'open',mouth:'line',look:c.look||0,breath:1};
+    if(pose==='walk'||pose==='run'){const sw=Math.sin(t*(pose==='run'?12:7))*(pose==='run'?.8:.4);o.arms=[[.3+sw,.25],[.3-sw,.25]];}
+    if(pose==='scared'){o.eyes='wide';o.mouth='open';x+=Math.sin(t*40)*3;}if(pose==='pray'){o.eyes='closed';o.tilt=.08;}if(pose==='sleep'){o.eyes='closed';o.tilt=.32+Math.sin(t*1.5)*.02;}
+    if(pose==='sad'){o.eyes='down';o.tilt=.12;}if(pose==='cheer'||pose==='wave'){o.mouth='smile';}if(pose==='wave'){o.arms[1]=[2.3+Math.sin(t*9)*.3,.4];}
+    if(pose==='cheer'){o.arms=[[2.5+Math.sin(t*8)*.2,.3],[2.5-Math.sin(t*8)*.2,.3]];y-=Math.abs(Math.sin(t*6))*20;}
+    if(pose==='raise'){o.eyes=c.face==='open'?'open':'closed';o.mouth='smile';}
+    if(pose==='fight'){o.brow='angry';o.mouth='shout';o.arms[1]=[2.4+Math.sin(t*5)*.25,.1];}if(pose==='lie'){o.lie=true;o.eyes='closed';y-=40;}
+    if(c.face==='smile')o.mouth='smile';else if(c.face==='open')o.mouth='open';else if(c.face==='wide')o.eyes='wide';else if(c.face==='down')o.eyes='down';
+    // talking: real mouth movement on every word, head bob, hand gestures
+    if(pose==='talk'||c.speak){const m=mouthK(t,i);o.mouthK=m;o.mouth=m>.05?'open':(o.mouth==='smile'?'smile':'line');o.tilt=(o.tilt||0)+Math.sin(t*6.5+ci)*.035*(m>0?1:.3);
+      if(pose==='talk'||pose==='stand'){const g1=Math.sin(t*3.7+ci*1.3);o.arms[1]=[.9+g1*.45,.7+g1*.3];if(pose==='talk')o.arms[0]=[.35+Math.max(0,-g1)*.4,.5];}}
+    // blink
+    if(o.eyes==='open'&&((t+ci*1.37)%3.4)<.11)o.eyes='closed';
+    // timed actions
+    const acts=c.acts||(c.act?[c]:[]);
+    for(const a of acts){const t0=a.at?wordTime(i,a.at):L.s+.3;if(t0==null)continue;const p=ss(t0-.05,t0+.35,t),pre=ss(t0-.5,t0-.05,t);
+      switch(a.act){
+      case 'jump':y-=Math.sin(ss(t0-.1,t0+.5,t)*Math.PI)*190;if(p>0&&p<1)o.arms=[[2.3,.3],[2.3,.3]];break;
+      case 'throw':o.arms[1]=[lerp(lerp(o.arms[1][0],2.9,pre),1.35,ss(t0-.06,t0+.1,t)),lerp(.4,0,p)];o.brow='angry';if(pre>0&&p<1)o.mouth='shout';break;
+      case 'strike':for(const k of[0,1])o.arms[k]=[lerp(lerp(.3,2.8,pre),1.2,ss(t0-.06,t0+.1,t)),.1];o.brow='angry';o.mouth='shout';x+=(flip?-1:1)*40*ss(t0-.06,t0+.12,t);break;
+      case 'fall':rot=lerp(0,-1.5,ss(t0,t0+.4,t));if(t>t0){o.eyes='closed';o.mouth='open';}break;
+      case 'raise':o.arms=[[lerp(o.arms[0][0],2.7,p),.05],[lerp(o.arms[1][0],2.7,p),.05]];if(p>.5)o.mouth='smile';break;
+      case 'point':o.arms[1]=[lerp(o.arms[1][0],1.65,p),lerp(o.arms[1][1],0,p)];o.look=1;break;
+      case 'shake':if(t>t0){x+=Math.sin(t*55)*9;o.eyes='wide';o.mouth='open';}break;
+      case 'kneel':y+=lerp(0,150,p);o.tilt=(o.tilt||0)+.15*p;if(p>.3){o.arms=[[.75,1.75],[.75,1.75]];o.eyes='closed';}break;
+      case 'bow':o.tilt=(o.tilt||0)+.35*p;o.eyes=p>.5?'closed':o.eyes;break;
+      case 'turn':if(t>t0)flip=!flip;break;
+      case 'nod':if(t>t0&&t<t0+1)o.tilt=(o.tilt||0)+Math.abs(Math.sin((t-t0)*9))*.12;break;
+      case 'appear':s*=t<t0-.05?0:Math.min(1.08,1-Math.pow(1-p,3)*1.0+Math.sin(p*Math.PI)*.08);break;
+      case 'recoil':x-=(flip?-1:1)*90*Math.sin(Math.min(1,p)*Math.PI*.5);if(t>t0){o.eyes='wide';o.arms=[[1.9,.5],[2.0,.4]];}break;
+      case 'cheer':if(t>t0){o.arms=[[2.6,.2],[2.6,.2]];o.mouth='smile';y-=Math.abs(Math.sin((t-t0)*8))*40;}break;
+      case 'shout':if(t>t0-.05&&t<t0+1.2){o.mouth='shout';o.eyes='wide';o.brow='angry';}break;
+      case 'run':x+=(flip?-1:1)*lerp(-260,0,p);y-=Math.abs(Math.sin(t*12))*24*(p<1?1:0);break;}}
+    if(s<=0.01)return;
+    for(const a of acts)if(a.act==='throw'){const t0=a.at?wordTime(i,a.at):L.s+.3,t1=a.to?wordTime(i,a.to):t0+.5;if(t0==null||t1==null)continue;const q=(t-t0)/Math.max(.2,t1-t0);if(q>0&&q<1.02){const dir=flip?-1:1;
+      const sx=x+dir*80*s,sy=y-880*s,ex=a.tx??(x+dir*560),ey=a.ty??(y-900*s);const px=lerp(sx,ex,q),py=lerp(sy,ey,q)-Math.sin(q*Math.PI)*120;
+      g.save();g.strokeStyle='rgba(255,214,74,.85)';g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(lerp(sx,ex,Math.max(0,q-.12)),lerp(sy,ey,Math.max(0,q-.12))-Math.sin(Math.max(0,q-.12)*Math.PI)*120);g.lineTo(px,py);g.stroke();
+      P(()=>{g.beginPath();g.ellipse(px,py,30,24,t*8,0,7);},'#a29d93',8);g.restore();}}
+    g.save();if(flip){g.translate(x,0);g.scale(-1,1);g.translate(-x,0);}if(rot){g.translate(x,y);g.rotate(rot);g.translate(-x,-y);}figX(x,y,s,o,t);g.restore();});}
+{const _drawCast=drawCast,_cam=cam,_render=window.render,_vig2=vignette;
+  drawCast=function(cast,t,i,L,u){return S()?drawCast2(cast,t,i,L,u):_drawCast(cast,t,i,L,u);};
+  cam=function(z,cx,cy,rot=0){const T=window.__T;if(S()&&T!=null&&TL&&SJ){const li=curLine(T),J=(SJ.lines||[])[li]||{};if(J.cam2){const t0=J.cam2at?wordTime(li,J.cam2at):TL.lines[li].s+.5;if(t0!=null){const b=ss(t0-.1,t0+.7,T);z=lerp(z,J.cam2[0]*(z/((J.cam||[1])[0]||1)),b);cx=lerp(cx,J.cam2[1],b);cy=lerp(cy,J.cam2[2],b);}}cx+=Math.sin(T*.7)*7;cy+=Math.cos(T*.53)*6;const k=hitK(T);z*=1+.09*k;cx+=Math.sin(T*73)*20*k;cy+=Math.cos(T*61)*15*k;rot+=Math.sin(T*47)*.012*k;}return _cam(z,cx,cy,rot);};
+  window.render=function(t){window.__T=t;return _render(t);};
+  vignette=function(a){_vig2(a);const T=window.__T;if(S()&&T!=null){const k=hitK(T);if(k>.55){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(255,250,235,${(k-.55)*.9})`;g.fillRect(0,0,W,H);g.restore();}}};}

@@ -3,7 +3,7 @@
 Every channel posts short animated Bible stories as CARTOONS (Michael 2026-11-28: "i didnt want them all looking the same",
 wanted them like his reference clips: expressive cartoon faces, thick outlines, shading, rich scenery). Each channel has its
 OWN LOOK, set with "style" in the script JSON (engine: studio/nytoon/bible_toon.js). bb01/bs01 were the old sketch style; don't copy their look.
-Sample of the new look: media/bible/bs01b_sample.mp4 (Rep Atlas style).
+Sample of the new look: media/bible/bs01b_sample.mp4 (Rep Atlas style), script studio/nytoon/bs01b.json: copy THIS file's structure.
 They promote Michael's Christian clothing brand **Chosen** (black clothes, white lettering).
 Planner toons, art videos, Gumroad, Nah-You, Skool and courses are RETIRED: never mention them.
 
@@ -38,6 +38,14 @@ emphasised words yourself add `"hl":["giant","faith"]` to a line. with 10-12 lin
   wide [1,540,860], medium [1.4,x,800], close-up [1.7-2,x,720]. Talking characters use pose "talk" or "speak":1. A lying figure's head is
   ~0.75*s*1000 px to the LEFT of x, so put it at x≥850.
 - last line: modern application ("Whatever giant you're facing today...") — bright morning bedroom, guy waves.
+ACTION + TALKING (Michael 2026-11-28: "talk with their mouths moving, more action, movement at the perfect moment"). EVERY story line needs movement:
+- Whoever's words are being quoted gets `"speak":1` (or pose "talk"): their mouth moves on each word, head bobs, hands gesture.
+- Put at least one timed action on most story lines: `"act":"<action>","at":"<word from that line's vo>"` (several: `"acts":[{"act":..,"at":..},..]`).
+  Actions: jump, throw (+ "to":"<word when it lands>", "tx","ty" target point; draws a flying stone/object), strike, fall, raise, point, shake,
+  kneel, bow, turn, nod, appear (pops in, e.g. an angel), recoil, cheer, shout, run. Sounds for them are added automatically by bible_sfx.py.
+- Big moments: line `"hit":"<word>"` = camera punch + shake + flash + impact sound on that word. Camera moves: `"cam2":[z,cx,cy],"cam2at":"<word>"`.
+- Use pose "walk" with "dx" for people moving across the screen. Everyone blinks and breathes automatically.
+- Full example with all of this: studio/nytoon/bs01b.json (David throws the stone on "slung", it lands on "struck", Goliath falls on "fell").
 No JS to write: every id without its own function uses the generic story() engine. Never edit bible.html, bible_eps.js or bible_story.js in a scheduled run.
 
 ## Pipeline (studio/nytoon/, server: `cd studio && python3 -m http.server 8766 &`)
