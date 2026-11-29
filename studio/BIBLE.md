@@ -176,3 +176,6 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | bw01 | What If Daily (sched 2026-11-29 16:00) | Noah and the flood, the rainbow covenant | Genesis 6-9 | One family, one ark, one promise |
 | bw02 | What If Daily (sched 2026-11-29 19:30) | Abraham offers Isaac, God provides a ram | Genesis 22 | The hardest test Abraham ever faced |
 | bw03 | What If Daily (sched 2026-11-30 09:00) | Crossing the Red Sea | Exodus 14 | Trapped between an army and the sea |
+| bw04 | What If Daily (sched 2026-11-30 16:00) | Moses and the burning bush | Exodus 3 | A bush on fire that never burned up |
+| bw05 | What If Daily (sched 2026-11-30 19:30) | Jacob wrestles until daybreak, renamed Israel | Genesis 32:22-31 | He wrestled all night and would not let go |
+| bw06 | What If Daily (sched 2026-12-01 09:00) | Tower of Babel | Genesis 11:1-9 | The day nobody could understand anyone |
