@@ -188,3 +188,6 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | bt03 | Satisfy Lab (sched 2026-11-29 16:00) | Paul and Silas sing in prison, earthquake, the jailer saved | Acts 16:22-34 | Singing at midnight. Then the prison shook. |
 | bt04 | Satisfy Lab (sched 2026-11-29 19:30) | Angel frees Peter from prison, Rhoda at the door | Acts 12:1-17 | Chained between soldiers. An angel walked him out. |
 | bt05 | Satisfy Lab (sched 2026-11-30 09:00) | Eutychus falls from the window, Paul raises him | Acts 20:7-12 | Fell asleep in church. Fell three stories. |
+| bk03 | animatedstickhabit (sched 2026-11-29 19:30) | Jesus clears the temple, overturns the tables | John 2:13-17 | The day Jesus flipped the tables |
+| bk04 | animatedstickhabit (sched 2026-11-30 09:00) | Woman caught in adultery, the first stone | John 8:1-11 | Let him without sin throw the first stone |
+| bk05 | animatedstickhabit (sched 2026-11-30 16:00) | Parable of the unforgiving servant | Matthew 18:21-35 | Forgiven millions. Wouldn't forgive pennies. |
