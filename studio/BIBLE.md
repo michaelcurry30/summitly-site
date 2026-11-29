@@ -179,3 +179,6 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | bw04 | What If Daily (sched 2026-11-30 16:00) | Moses and the burning bush | Exodus 3 | A bush on fire that never burned up |
 | bw05 | What If Daily (sched 2026-11-30 19:30) | Jacob wrestles until daybreak, renamed Israel | Genesis 32:22-31 | He wrestled all night and would not let go |
 | bw06 | What If Daily (sched 2026-12-01 09:00) | Tower of Babel | Genesis 11:1-9 | The day nobody could understand anyone |
+| br03 | Rep Atlas (sched 2026-11-29 16:00) | Gideon's 300: trumpets, jars and torches | Judges 7 | 300 men vs an army too big to count |
+| br04 | Rep Atlas (sched 2026-11-29 19:30) | Samson and Delilah, the temple pillars | Judges 14-16 | Strongest man alive. Undone by a secret. |
+| br05 | Rep Atlas (sched 2026-11-30 09:00) | Jonah runs, the storm, the great fish | Jonah 1-2 | He ran from God. A fish brought him back. |
