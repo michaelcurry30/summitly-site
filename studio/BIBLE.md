@@ -98,3 +98,6 @@ visible and not covered by captions, then set videoCoverMilliseconds to that tim
 | fr01 | Rep Atlas 3D (sched 2026-11-28 16:00) | Daniel in the lions' den | Daniel 6 | Punished for doing the right thing? |
 | bk01 | animatedstickhabit (sched 2026-11-28 19:30) | The prodigal son | Luke 15:11-32 | The son who wasted everything |
 | bk02 | animatedstickhabit (sched 2026-11-29 12:00) | The good Samaritan | Luke 10:25-37 | Who is my neighbor? |
+| bw01 | What If Daily (sched 2026-11-29 16:00) | Noah and the flood, the rainbow covenant | Genesis 6-9 | One family, one ark, one promise |
+| bw02 | What If Daily (sched 2026-11-29 19:30) | Abraham offers Isaac, God provides a ram | Genesis 22 | The hardest test Abraham ever faced |
+| bw03 | What If Daily (sched 2026-11-30 09:00) | Crossing the Red Sea | Exodus 14 | Trapped between an army and the sea |
