@@ -157,6 +157,39 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | She hid the spies on her roof | Soldiers at the door. Two spies under the flax. | Joshua 2 | Would you have hidden them? 🏠 |
 | She gave less than everyone. Jesus said she gave the most. | Rich men dropped in bags of money. She dropped in two coins. | Mark 12:41-44 | What's your two coins? 🪙 |
 
+## WHAT'S WORKING (auto-updated weekly)
+Updated 2026-11-29 · data 2026-11-22 to 2026-11-29 (America/Chicago) · raw numbers: studio/stats/bible_posts_2026-11-29.csv
+Early signal only: 9 Bible reels have Instagram stats (posted 11-28). No YouTube stats yet for any Bible Short (Metricool's
+YouTube data stops at 11-25), and What If Daily had no Bible video live yet. Re-check these rules next week.
+
+| rank | id | channel | hook | IG views | avg watch |
+|---|---|---|---|---|---|
+| top 1 | br01 | Rep Atlas 19:30 | One man against 450 prophets | 162 | 9.4 s |
+| top 2 | bt01 | Satisfy Lab 19:30 | She chose loyalty over everything | 155 | 10.9 s |
+| top 3 | bb01 | Focus Forge 12:00 | Jesus slept through a deadly storm | 130 | 6.8 s |
+| top 4 | bf01 | Focus Forge 19:30 | Peter walked on water, then he sank | 124 | 7.7 s |
+| top 5 | bs01 | Rep Atlas 12:00 | A shepherd boy against a giant | 109 | 5.1 s |
+| bottom 4 | fk01 | animatedstickhabit 16:00 | Too small for God to notice you? | 106 | 3.7 s |
+| bottom 3 | bk01 | animatedstickhabit 19:30 | The son who wasted everything | 78 | 4.7 s |
+| bottom 2 | fb01 | Focus Forge 16:00 | Crying out and nobody hears you? | 51 | 4.0 s |
+| bottom 1 | fr01 | Rep Atlas 16:00 | Punished for doing the right thing? | 38 | 4.8 s |
+
+Rules for next week:
+1. Concrete stakes beat feelings questions. Hooks with numbers or a clear contest ("One man against 450 prophets") got the most
+   views; all three "...you?" feelings-question hooks were in the bottom 4 (38-106 views). Never open the title or line 0 with a "you?" question.
+2. 19:30 is the best slot (avg 130 views and 8.2 s watch, vs 120 at 12:00 and 65 at 16:00). Give 19:30 each channel's most famous story of the day.
+3. Viewers leave after about 4-11 seconds. Lines 0-1 must show the climax on screen, and something must change every 2-3 s. Keep videos at 30-40 s.
+4. Shares and saves are close to 0, and real comments are 0 (the 1 comment on each reel is our own store comment). The spoken line just
+   before the loop can say "Send this to someone who needs it." The caption question must be answerable with one word or emoji.
+5. Big visible miracles get the most likes (storm, walking on water: 7-9% of viewers liked). Show the power moment big on screen.
+
+Story ideas not in the LOG (check the passage first):
+- Rep Atlas: the sun stood still (Joshua 10:12-14) · Elijah fed by ravens, the widow's flour and oil (1 Kings 17) · Daniel and the giant statue dream (Daniel 2)
+- Focus Forge: mud on a blind man's eyes (John 9) · the coin in the fish's mouth (Matthew 17:24-27) · Jesus heals the cut-off ear (Luke 22:49-51)
+- animatedstickhabit: the rich man and Lazarus (Luke 16:19-31) · the sheep and the goats (Matthew 25:31-46) · the mustard seed (Matthew 13:31-32)
+- What If Daily: Jacob steals Esau's blessing (Genesis 27) · Jacob's ladder (Genesis 28:10-17) · Moses' raised arms win the battle (Exodus 17:8-13)
+- Satisfy Lab: Deborah and Jael (Judges 4) · Stephen sees heaven open (Acts 7:54-60) · Mary and Martha (Luke 10:38-42)
+
 ## LOG
 | id | channel | story | ref | hook |
 |---|---|---|---|---|
