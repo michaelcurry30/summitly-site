@@ -1,0 +1,283 @@
+{
+ "id": "bk04",
+ "style": "story",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "ref": "JOHN 8:1-11",
+ "hook": "Let him without sin throw the first *stone*",
+ "lines": [
+  {
+   "vo": "They had the stones in their hands. Then Jesus bent down and wrote.",
+   "scene": "temple",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 220,
+     "s": 0.8,
+     "pose": "raise",
+     "face": "open",
+     "act": "shout",
+     "at": "stones"
+    },
+    {
+     "c": "JESUS",
+     "x": 560,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "kneel",
+     "at": "bent"
+    },
+    {
+     "c": "WOMAN",
+     "x": 860,
+     "s": 0.8,
+     "pose": "sad",
+     "flip": true,
+     "act": "shake",
+     "at": "hands"
+    }
+   ],
+   "hit": "stones",
+   "hl": [
+    "stones",
+    "wrote"
+   ]
+  },
+  {
+   "vo": "Early in the morning, Jesus was teaching in the temple. Wait for his answer.",
+   "scene": "temple",
+   "title": "JOHN 8:1-11",
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "nod",
+     "at": "teaching"
+    }
+   ],
+   "cam2": [
+    1.5,
+    540,
+    780
+   ],
+   "cam2at": "answer"
+  },
+  {
+   "vo": "The Pharisees brought a woman caught in adultery, and stood her in the middle.",
+   "scene": "crowd",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 260,
+     "s": 0.8,
+     "pose": "point",
+     "act": "point",
+     "at": "woman"
+    },
+    {
+     "c": "WOMAN",
+     "x": 560,
+     "s": 0.8,
+     "pose": "sad",
+     "act": "bow",
+     "at": "middle"
+    },
+    {
+     "c": "OLD",
+     "x": 860,
+     "s": 0.8,
+     "pose": "point",
+     "flip": true,
+     "act": "point",
+     "at": "adultery"
+    }
+   ]
+  },
+  {
+   "vo": "They said: Moses commanded us to stone such women. What do you say?",
+   "scene": "temple",
+   "cam": [
+    1.6,
+    380,
+    760
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "stone"
+    },
+    {
+     "c": "OLD",
+     "x": 760,
+     "s": 0.8,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "say"
+    }
+   ],
+   "hit": "stone"
+  },
+  {
+   "vo": "It was a trap. Jesus stooped and wrote on the ground with his finger.",
+   "scene": "temple",
+   "cam": [
+    1.5,
+    540,
+    880
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "kneel",
+     "at": "stooped"
+    }
+   ],
+   "hl": [
+    "trap",
+    "finger"
+   ],
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "vo": "Then he stood up: he who is without sin among you, let him throw the first stone.",
+   "scene": "temple",
+   "cam": [
+    1.8,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.84,
+     "pose": "talk",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "raise",
+       "at": "stood"
+      },
+      {
+       "act": "point",
+       "at": "first"
+      }
+     ]
+    }
+   ],
+   "hit": "first",
+   "fx": [
+    "rays"
+   ]
+  },
+  {
+   "vo": "One by one, they walked away, beginning with the oldest.",
+   "scene": "temple",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 620,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": -420,
+     "flip": true,
+     "act": "turn",
+     "at": "oldest"
+    },
+    {
+     "c": "MAN",
+     "x": 820,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": -380,
+     "flip": true,
+     "act": "bow",
+     "at": "away"
+    }
+   ],
+   "hl": [
+    "oldest"
+   ]
+  },
+  {
+   "vo": "Jesus asked: woman, where are your accusers? Did no one condemn you?",
+   "scene": "temple",
+   "cam": [
+    1.4,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 360,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "accusers"
+    },
+    {
+     "c": "WOMAN",
+     "x": 740,
+     "s": 0.8,
+     "pose": "sad",
+     "flip": true,
+     "act": "turn",
+     "at": "woman"
+    }
+   ]
+  },
+  {
+   "vo": "No one, Lord. Then neither do I condemn you. Go, and sin no more.",
+   "scene": "temple",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 720,
+     "s": 0.8,
+     "pose": "pray",
+     "flip": true,
+     "face": "smile",
+     "speak": 1,
+     "act": "kneel",
+     "at": "Lord"
+    },
+    {
+     "c": "JESUS",
+     "x": 360,
+     "s": 0.8,
+     "pose": "bless",
+     "speak": 1,
+     "act": "raise",
+     "at": "neither"
+    }
+   ],
+   "hit": "neither",
+   "fx": [
+    "rays"
+   ],
+   "hl": [
+    "neither",
+    "condemn"
+   ]
+  },
+  {
+   "vo": "His grace is bigger than your worst day. Never forget the moment..."
+  }
+ ]
+}

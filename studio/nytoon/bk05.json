@@ -1,0 +1,267 @@
+{
+ "id": "bk05",
+ "style": "story",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "ref": "MATTHEW 18:21-35",
+ "hook": "Forgiven millions. Wouldn't forgive *pennies*.",
+ "lines": [
+  {
+   "vo": "Forgiven a fortune. Then he choked a man over pocket change.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "fight",
+     "face": "open",
+     "act": "strike",
+     "at": "choked"
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.8,
+     "pose": "scared",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "choked"
+    }
+   ],
+   "hit": "choked",
+   "hl": [
+    "forgave",
+    "choked"
+   ]
+  },
+  {
+   "vo": "Peter asked: should I forgive seven times? Wait for the ending.",
+   "scene": "village",
+   "title": "MATTHEW 18:21-35",
+   "cast": [
+    {
+     "c": "PETER",
+     "x": 340,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "Seven"
+    },
+    {
+     "c": "JESUS",
+     "x": 740,
+     "s": 0.8,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "ending"
+    }
+   ]
+  },
+  {
+   "vo": "Jesus said: not seven, but seventy times seven. Then he told a story.",
+   "scene": "village",
+   "cam": [
+    1.7,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.84,
+     "pose": "talk",
+     "speak": 1,
+     "act": "raise",
+     "at": "seventy"
+    }
+   ],
+   "hit": "seventy",
+   "hl": [
+    "seventy"
+   ]
+  },
+  {
+   "vo": "A servant owed his king ten thousand talents. He could never repay.",
+   "scene": "palace",
+   "cast": [
+    {
+     "c": "KING",
+     "x": 320,
+     "s": 0.8,
+     "pose": "point",
+     "act": "point",
+     "at": "owed"
+    },
+    {
+     "c": "MAN",
+     "x": 760,
+     "s": 0.8,
+     "pose": "scared",
+     "flip": true,
+     "face": "wide",
+     "act": "shake",
+     "at": "never"
+    }
+   ],
+   "hl": [
+    "thousand"
+   ]
+  },
+  {
+   "vo": "He fell on his knees: have patience with me, and I will repay you all!",
+   "scene": "palace",
+   "cam": [
+    1.5,
+    640,
+    840
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 700,
+     "s": 0.8,
+     "pose": "pray",
+     "flip": true,
+     "speak": 1,
+     "act": "kneel",
+     "at": "fell"
+    }
+   ]
+  },
+  {
+   "vo": "The king was moved with compassion, and forgave him the whole debt.",
+   "scene": "palace",
+   "cast": [
+    {
+     "c": "KING",
+     "x": 360,
+     "s": 0.8,
+     "pose": "bless",
+     "face": "smile",
+     "act": "raise",
+     "at": "forgave"
+    },
+    {
+     "c": "MAN",
+     "x": 760,
+     "s": 0.8,
+     "pose": "cheer",
+     "flip": true,
+     "face": "smile",
+     "act": "jump",
+     "at": "debt"
+    }
+   ],
+   "hit": "forgave",
+   "fx": [
+    "rays"
+   ]
+  },
+  {
+   "vo": "Then he found a man who owed him a hundred denarii, and grabbed his throat: pay what you owe!",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "fight",
+     "speak": 1,
+     "acts": [
+      {
+       "act": "run",
+       "at": "found"
+      },
+      {
+       "act": "strike",
+       "at": "grabbed"
+      }
+     ]
+    },
+    {
+     "c": "YOUNG",
+     "x": 700,
+     "s": 0.8,
+     "pose": "scared",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "throat"
+    }
+   ],
+   "hit": "throat",
+   "cam2": [
+    1.6,
+    540,
+    780
+   ],
+   "cam2at": "pay"
+  },
+  {
+   "vo": "The man begged for patience. He refused, and threw him into prison.",
+   "scene": "village",
+   "cam": [
+    1.4,
+    540,
+    840
+   ],
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 680,
+     "s": 0.8,
+     "pose": "pray",
+     "flip": true,
+     "speak": 1,
+     "act": "kneel",
+     "at": "begged"
+    },
+    {
+     "c": "MAN",
+     "x": 360,
+     "s": 0.8,
+     "pose": "point",
+     "act": "point",
+     "at": "prison"
+    }
+   ]
+  },
+  {
+   "vo": "The king called him back: you wicked servant! Shouldn't you have had mercy, as I had on you?",
+   "scene": "palace",
+   "cast": [
+    {
+     "c": "KING",
+     "x": 340,
+     "s": 0.8,
+     "pose": "point",
+     "speak": 1,
+     "act": "shout",
+     "at": "wicked"
+    },
+    {
+     "c": "MAN",
+     "x": 760,
+     "s": 0.8,
+     "pose": "scared",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "wicked"
+    }
+   ],
+   "hit": "wicked",
+   "hl": [
+    "mercy"
+   ]
+  },
+  {
+   "vo": "God forgave you more than you could repay. Don't be the man who was..."
+  }
+ ]
+}
