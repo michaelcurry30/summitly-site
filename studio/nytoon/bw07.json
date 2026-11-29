@@ -1,0 +1,29 @@
+{"id":"bw07","style":"cine","voice":"am_michael","speed":1.1,"ref":"GENESIS 19",
+"hook":"She looked back once. Pillar of *salt*.",
+"lines":[
+{"vo":"Fire fell from the sky. They were told: don't look back. She looked back.","scene":"night","cam":[1.3,540,820],
+ "cast":[{"c":"MAN","x":330,"s":0.8,"pose":"walk","dx":-120,"act":"run","at":"Fire"},{"c":"WOMAN","x":720,"s":0.78,"pose":"stand","act":"turn","at":"looked","face":"wide"}],
+ "fx":["fire"],"hit":"Fire","hl":["back"]},
+{"vo":"At dawn, two angels rushed Lot and his family out of Sodom. Watch what one glance cost.","scene":"village","title":"GENESIS 19:15","cast":[
+ {"c":"ANGEL","x":250,"s":0.8,"pose":"point","speak":1,"act":"appear","at":"angels"},{"c":"MAN","x":560,"s":0.8,"pose":"stand","flip":true,"act":"recoil","at":"rushed"},{"c":"WOMAN","x":820,"s":0.76,"pose":"stand","flip":true,"act":"turn","at":"glance"}],
+ "fx":["glow"],"hl":["glance"]},
+{"vo":"Lot lingered. So the angels grabbed his hand, his wife's hand, and his two daughters' hands.","scene":"village","cam":[1.4,540,800],"cast":[
+ {"c":"ANGEL","x":260,"s":0.8,"pose":"point","act":"point","at":"grabbed"},{"c":"MAN","x":520,"s":0.8,"pose":"sad","flip":true,"act":"shake","at":"lingered"},{"c":"GIRL","x":800,"s":0.7,"pose":"scared","flip":true,"act":"recoil","at":"daughters"}],
+ "hit":"grabbed"},
+{"vo":"They brought them outside the city and said: escape for your life! Don't look behind you!","scene":"hills","cast":[
+ {"c":"ANGEL","x":300,"s":0.82,"pose":"talk","speak":1,"act":"shout","at":"escape"},{"c":"MAN","x":620,"s":0.8,"pose":"stand","flip":true,"act":"nod","at":"look"},{"c":"WOMAN","x":860,"s":0.76,"pose":"stand","flip":true}],
+ "hit":"escape","cam2":[1.7,300,720],"cam2at":"Don't"},
+{"vo":"They ran. The sun had risen when Lot reached the town of Zoar.","scene":"hills","cast":[
+ {"c":"MAN","x":260,"s":0.8,"pose":"walk","dx":300,"act":"run","at":"ran"},{"c":"GIRL","x":480,"s":0.7,"pose":"walk","dx":300},{"c":"WOMAN","x":700,"s":0.76,"pose":"walk","dx":220}],
+ "fx":["rays"],"hl":["Zoar"]},
+{"vo":"Then the Lord rained sulfur and fire on Sodom and Gomorrah, out of the sky.","scene":"night","cam":[1,540,860],"cast":[
+ {"c":"MAN","x":400,"s":0.78,"pose":"scared","act":"recoil","at":"fire"},{"c":"GIRL","x":680,"s":0.7,"pose":"scared","flip":true,"act":"fall","at":"sky"}],
+ "fx":["fire"],"hit":"fire","cam2":[1.4,540,800],"cam2at":"Sodom"},
+{"vo":"But his wife, walking behind him, looked back.","scene":"night","cam":[1.8,600,720],"cast":[
+ {"c":"WOMAN","x":600,"s":0.8,"pose":"stand","face":"wide","act":"turn","at":"looked"}],
+ "fx":["fire"],"hit":"back"},
+{"vo":"And she became a pillar of salt.","scene":"hills","cam":[1.4,540,800],"cast":[
+ {"c":"WOMAN","x":420,"s":0.8,"pose":"stand","face":"wide","act":"shake","at":"became"},{"c":"MAN","x":780,"s":0.78,"pose":"scared","flip":true,"act":"recoil","at":"salt"}],
+ "fx":["wind"],"hit":"salt","hl":["salt"]},
+{"vo":"When God pulls you out, keep walking forward. Because the fire fell...","scene":"dawnroom","cast":[{"c":"MODERN","x":540,"s":0.85,"pose":"wave","speak":1}]}
+]}
