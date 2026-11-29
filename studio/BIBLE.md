@@ -76,7 +76,11 @@ Views on Shorts/Reels come from people WATCHING TO THE END and replaying. Tags h
 6. Pick the most famous, dramatic stories first (David & Goliath, Daniel in the lions' den, Jonah, Red Sea, Lazarus, water into wine,
    feeding 5,000, Samson, Noah, Esther, Prodigal Son, Good Samaritan, Paul's shipwreck) before lesser-known ones.
 7. The weekly stats task's "WHAT'S WORKING" section overrides these when the numbers say otherwise.
-Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds 400.
+Instagram: REEL, showReelOnFeed true, isAiGenerated true.
+THUMBNAIL (Michael 2026-11-29: "stop making the thumbnail the same"): never 400 ms / the opening frame. Pick the single most dramatic
+frame of THIS story (the main character's face big on screen mid-action: the stone hitting, the sea splitting, the lion's mouth shut...),
+usually the "hit" word of the climax line. Look at that still first (`node st.mjs "bible.html?ep=<id>" <sec> x`), make sure faces are
+visible and not covered by captions, then set videoCoverMilliseconds to that time in ms. Every video's cover must look different.
 
 ## LOG
 | id | channel | story | ref | hook |

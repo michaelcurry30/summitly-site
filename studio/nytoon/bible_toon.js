@@ -89,13 +89,22 @@ function fig2(x,y,s,o,t=0){const ST=S();toonCast();o={head:'cloth',beard:true,ey
   if(o.staff){g.save();g.lineCap='round';g.strokeStyle=K;g.lineWidth=30;g.beginPath();g.moveTo(-240,-20);g.lineTo(-222,-1000);g.quadraticCurveTo(-206,-1070,-160,-1040);g.stroke();g.strokeStyle='#7a5230';g.lineWidth=17;g.stroke();g.restore();}
   // arms: tapered sleeves with a bend at the elbow, flared cuff, real hands
   const sleeve=o.modern?(o.hoodie||'#1c1c1e'):(o.mantle||o.robe);const HK=o.hands||['relax','relax'];
-  for(const [i,sx] of[[0,-1],[1,1]]){const [a1,a2]=o.arms[i];const L1=185,L2=172,sxp=sx*94,syp=-604+B;
+  // Human proportions (Michael 2026-11-29: "no wobbly stick arms, look like a human body"): fixed bone lengths (no stretching),
+  // elbow bends one way only, thick shoulder/upper arm tapering to a narrower forearm and wrist, rounded shoulder cap.
+  for(const [i,sx] of[[0,-1],[1,1]]){let [a1,a2]=o.arms[i];a2=Math.max(0.04,Math.min(2.5,a2));const L1=158,L2=150,sxp=sx*92,syp=-600+B;
     const ex=sxp+Math.sin(a1)*L1*sx,ey=syp+Math.cos(a1)*L1,wx=ex+Math.sin(a1+a2)*L2*sx,wy=ey+Math.cos(a1+a2)*L2;const fa=Math.atan2(wy-ey,wx-ex);
-    const flare=o.modern?25:37;
+    const flare=o.modern?27:40;
     const gr=(x0,y0,x1,y1,w)=>{const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a),ny=Math.cos(a),mx=(x0+x1)/2,my=(y0+y1)/2;const gg=g.createLinearGradient(mx-nx*w*sx,my-ny*w*sx,mx+nx*w*sx,my+ny*w*sx);const sh=shade(sleeve,ST.cel);gg.addColorStop(0,sleeve);gg.addColorStop(.58,sleeve);gg.addColorStop(.58,sh);gg.addColorStop(1,sh);return gg;};
     // one seamless shape: outline both parts first, then fill both, so there is no line at the elbow or down the sleeve
-    g.strokeStyle=K;g.lineWidth=20*ST.lw;g.lineJoin='round';capPath(sxp,syp,ex,ey,36,30);g.stroke();capPath(ex,ey,wx,wy,30,flare,true);g.stroke();
-    g.fillStyle=sleeve;capPath(sxp,syp,ex,ey,36,30);g.fill();capPath(ex,ey,wx,wy,30,flare,true);g.fill();
+    g.strokeStyle=K;g.lineWidth=20*ST.lw;g.lineJoin='round';capPath(sxp,syp,ex,ey,48,38);g.stroke();capPath(ex,ey,wx,wy,37,o.modern?31:flare,true);g.stroke();
+    g.fillStyle=sleeve;capPath(sxp,syp,ex,ey,48,38);g.fill();capPath(ex,ey,wx,wy,37,o.modern?31:flare,true);g.fill();
+    // blend the shoulder into the torso: repaint the part of the upper arm that lies inside the body with the body's own fill,
+    // so the arm grows out of the shoulder instead of being a tube stuck on top
+    if(!o.armor){g.save();g.beginPath();
+    if(o.modern){g.moveTo(-104,-645+B);g.bezierCurveTo(-122,-560,-116,-470,-108,-390);g.quadraticCurveTo(0,-368,108,-390);g.bezierCurveTo(116,-470,122,-560,104,-645+B);g.quadraticCurveTo(0,-678+B,-104,-645+B);}
+    else{g.moveTo(-104,-645+B);g.bezierCurveTo(-128,-500,-160,-200,-150,-26);g.quadraticCurveTo(0,-2,150,-26);g.bezierCurveTo(160,-200,128,-500,104,-645+B);g.quadraticCurveTo(0,-676+B,-104,-645+B);}
+    g.clip();g.fillStyle=o.mantle&&!o.modern?sleeve:cel(o.modern?-120:-150,o.modern?120:150,o.modern?(o.hoodie||'#1c1c1e'):o.robe);
+    const mx=sxp+(ex-sxp)*.6,my=syp+(ey-syp)*.6;capPath(sxp,syp,mx,my,62,52);g.fill();g.restore();}
     g.save();g.translate(wx,wy);g.rotate(fa);g.fillStyle=shade(sleeve,.55);g.beginPath();g.ellipse(-2,0,8,flare-8,0,0,7);g.fill();g.restore();
     hand(wx-Math.cos(fa)*2,wy-Math.sin(fa)*2,fa,HK[i],sx,SK);}
   // head
@@ -265,7 +274,7 @@ function drawCast2(cast,t,i,L,u){if(!cast)return;const speakers=cast.filter(c=>c
     if(pose==='cheer'){const ch=Math.abs(Math.sin(t*5));o.arms=[[2.45+ch*.15,.35-ch*.2],[2.45+ch*.15,.35-ch*.2]];y-=ch*22;o.squash=-.04*ch;o.hands=['open','open'];}
     if(pose==='raise'){o.eyes=c.face==='open'?'open':'closed';o.mouth='smile';o.hands=['open','open'];}
     if(pose==='bless'||pose==='point')o.hands[1]=pose==='point'?'point':'open';
-    if(pose==='fight'){o.brow='angry';o.mouth='shout';o.hands=['fist','fist'];o.arms[1]=[2.3+Math.sin(t*3.2)*.18,.15+Math.sin(t*3.2+.6)*.12];o.lean+=.03;}
+    if(pose==='fight'){o.brow='angry';o.mouth='shout';o.hands=['fist','fist'];o.arms[1]=[2.3+Math.sin(t*2.2)*.07,.5+Math.sin(t*2.2+.6)*.05];o.lean+=.03;}
     if(pose==='lie'){o.lie=true;o.eyes='closed';y-=40;}
     if(c.face==='smile')o.mouth='smile';else if(c.face==='open')o.mouth='open';else if(c.face==='wide')o.eyes='wide';else if(c.face==='down')o.eyes='down';
     // talking: mouth shapes on every word, gestures land on stressed words, head and brows follow the speech
@@ -275,7 +284,7 @@ function drawCast2(cast,t,i,L,u){if(!cast)return;const speakers=cast.filter(c=>c
         o.arms[1-side]=[o.arms[1-side][0]+e*.12,o.arms[1-side][1]+e*.15];}
       o.tilt=(o.tilt||0)+e*.045*(idx%2?1:-1)+Math.sin(t*2.3+ph)*.015;if(e>.7&&o.brow!=='angry')o.brow='up';o.lean+=.015+e*.015;y-=e*4;}
     // secondary motion: arms drift with a lag (overlapping action)
-    o.arms=o.arms.map(([a1,a2],k)=>[a1+Math.sin(t*1.6+ph+k*1.3)*.03,a2+Math.sin(t*1.6+ph+k*1.3-.8)*.05]);
+    o.arms=o.arms.map(([a1,a2],k)=>[a1+Math.sin(t*1.1+ph+k*1.3)*.012,a2+Math.sin(t*1.1+ph+k*1.3-.8)*.015]);
     // blink (sometimes double)
     if(o.eyes==='open'){const bc=(t+ci*1.37)%3.7;if(bc<.1||(ci%2&&bc>.22&&bc<.3))o.eyes='closed';}
     // timed actions, eased with anticipation + follow-through
