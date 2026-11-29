@@ -1,0 +1,285 @@
+{
+ "id": "bw02",
+ "style": "cine",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "GENESIS 22",
+ "hook": "The hardest *test* Abraham ever faced",
+ "lines": [
+  {
+   "vo": "Ever been asked to give up the thing you love most?"
+  },
+  {
+   "vo": "God tested Abraham. He said: take your son, your only son, Isaac, whom you love.",
+   "scene": "desert",
+   "title": "GENESIS 22:1-2",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.82,
+     "pose": "stand",
+     "face": "wide",
+     "acts": [
+      {
+       "act": "turn",
+       "at": "Abraham"
+      },
+      {
+       "act": "kneel",
+       "at": "love"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "tested"
+  },
+  {
+   "vo": "Early in the morning, Abraham rose, split the wood, and set out with Isaac.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 200,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 320,
+     "act": "strike",
+     "at": "split"
+    },
+    {
+     "c": "YOUNG",
+     "x": 420,
+     "s": 0.74,
+     "pose": "walk",
+     "dx": 320
+    }
+   ]
+  },
+  {
+   "vo": "On the way Isaac said: here is the fire and the wood, but where is the lamb?",
+   "scene": "mountain",
+   "cam": [
+    1.6,
+    620,
+    780
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 380,
+     "s": 0.8,
+     "pose": "stand"
+    },
+    {
+     "c": "YOUNG",
+     "x": 680,
+     "s": 0.74,
+     "pose": "talk",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "lamb"
+    }
+   ],
+   "hl": [
+    "lamb"
+   ]
+  },
+  {
+   "vo": "Abraham answered: God will provide himself the lamb, my son.",
+   "scene": "mountain",
+   "cam": [
+    1.7,
+    420,
+    740
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 420,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "act": "raise",
+     "at": "provide"
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.74,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "son"
+    }
+   ],
+   "hit": "provide"
+  },
+  {
+   "vo": "They came to the place God had told him of. Abraham built an altar there and laid the wood in order.",
+   "scene": "mountain",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 400,
+     "s": 0.8,
+     "pose": "stand",
+     "acts": [
+      {
+       "act": "bow",
+       "at": "altar"
+      },
+      {
+       "act": "kneel",
+       "at": "wood"
+      }
+     ]
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.74,
+     "pose": "sad",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "vo": "Abraham stretched out his hand. Then the angel of the Lord called to him from the sky: Abraham, Abraham!",
+   "scene": "mountain",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 360,
+     "s": 0.8,
+     "pose": "raise",
+     "act": "recoil",
+     "at": "called"
+    },
+    {
+     "c": "ANGEL",
+     "x": 760,
+     "s": 0.8,
+     "pose": "bless",
+     "flip": true,
+     "speak": 1,
+     "act": "appear",
+     "at": "angel"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "sky"
+  },
+  {
+   "vo": "Don't lay your hand on the boy. Now I know that you fear God, since you have not withheld your son.",
+   "scene": "heaven",
+   "cam": [
+    1.4,
+    600,
+    800
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 360,
+     "s": 0.8,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "fear"
+    },
+    {
+     "c": "ANGEL",
+     "x": 760,
+     "s": 0.8,
+     "pose": "talk",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "son"
+    }
+   ],
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "vo": "Abraham looked up and saw a ram caught in the thicket by its horns. He offered it instead of his son.",
+   "scene": "mountain",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 400,
+     "s": 0.82,
+     "pose": "stand",
+     "face": "smile",
+     "acts": [
+      {
+       "act": "turn",
+       "at": "looked"
+      },
+      {
+       "act": "point",
+       "at": "ram"
+      }
+     ]
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.74,
+     "pose": "stand",
+     "flip": true,
+     "face": "smile",
+     "act": "cheer",
+     "at": "instead"
+    }
+   ],
+   "hl": [
+    "ram",
+    "instead"
+   ]
+  },
+  {
+   "vo": "Abraham called the name of that place: The Lord Will Provide.",
+   "scene": "heaven",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 420,
+     "s": 0.84,
+     "pose": "raise",
+     "face": "smile",
+     "act": "cheer",
+     "at": "Provide"
+    },
+    {
+     "c": "YOUNG",
+     "x": 680,
+     "s": 0.76,
+     "pose": "raise",
+     "flip": true,
+     "act": "cheer",
+     "at": "Provide"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "Provide"
+  },
+  {
+   "vo": "Whatever you're holding onto today, trust Him. God will provide."
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "id": "bw01",
+ "style": "cine",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "ref": "GENESIS 6-9",
+ "hook": "One family, one ark, one *promise*",
+ "lines": [
+  {
+   "vo": "Ever been told to do something that made no sense to anyone else?"
+  },
+  {
+   "vo": "The earth was filled with violence. But Noah found favor in the eyes of the Lord.",
+   "scene": "village",
+   "title": "GENESIS 6:8",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 200,
+     "s": 0.74,
+     "pose": "fight",
+     "act": "strike",
+     "at": "violence"
+    },
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.82,
+     "pose": "pray",
+     "act": "bow",
+     "at": "Lord",
+     "face": "smile"
+    },
+    {
+     "c": "MAN",
+     "x": 880,
+     "s": 0.74,
+     "pose": "fight",
+     "flip": true,
+     "act": "shout",
+     "at": "violence"
+    }
+   ],
+   "hit": "favor"
+  },
+  {
+   "vo": "God told Noah: make a ship of gopher wood. I will bring a flood of waters on the earth.",
+   "scene": "heaven",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.82,
+     "pose": "stand",
+     "face": "wide",
+     "acts": [
+      {
+       "act": "recoil",
+       "at": "flood"
+      },
+      {
+       "act": "kneel",
+       "at": "earth"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "flood"
+  },
+  {
+   "vo": "And Noah did everything God commanded him.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 260,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 260,
+     "act": "nod",
+     "at": "commanded"
+    },
+    {
+     "c": "YOUNG",
+     "x": 820,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true,
+     "act": "turn",
+     "at": "Noah"
+    }
+   ],
+   "hl": [
+    "everything"
+   ]
+  },
+  {
+   "vo": "He went into the ship with his wife, his sons, their wives, and the animals, two by two.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 180,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 300
+    },
+    {
+     "c": "WOMAN",
+     "x": 420,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": 300
+    },
+    {
+     "c": "YOUNG",
+     "x": 660,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": 300,
+     "act": "point",
+     "at": "animals"
+    }
+   ],
+   "hl": [
+    "two"
+   ]
+  },
+  {
+   "vo": "Then the Lord shut him in. And it rained on the earth forty days and forty nights.",
+   "scene": "storm",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.8,
+     "pose": "pray",
+     "act": "shake",
+     "at": "rained"
+    }
+   ],
+   "fx": [
+    "rain",
+    "lightning"
+   ],
+   "hit": "rained",
+   "cam2": [
+    1.5,
+    540,
+    800
+   ],
+   "cam2at": "forty"
+  },
+  {
+   "vo": "The waters covered even the high mountains. Only Noah and those with him in the ship were left.",
+   "scene": "storm",
+   "cam": [
+    1.4,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 400,
+     "s": 0.8,
+     "pose": "scared",
+     "act": "recoil",
+     "at": "covered"
+    },
+    {
+     "c": "WOMAN",
+     "x": 680,
+     "s": 0.76,
+     "pose": "scared",
+     "flip": true,
+     "act": "shake",
+     "at": "mountains"
+    }
+   ],
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "vo": "But God remembered Noah. He sent a wind over the earth, and the waters went down.",
+   "scene": "sea",
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.82,
+     "pose": "raise",
+     "face": "smile",
+     "act": "cheer",
+     "at": "down"
+    }
+   ],
+   "fx": [
+    "wind",
+    "rays"
+   ],
+   "hit": "remembered"
+  },
+  {
+   "vo": "Noah sent out a dove. It came back with a fresh olive leaf in its mouth.",
+   "scene": "sea",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.82,
+     "pose": "stand",
+     "face": "smile",
+     "acts": [
+      {
+       "act": "point",
+       "at": "dove"
+      },
+      {
+       "act": "cheer",
+       "at": "olive"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "dove"
+   ],
+   "hl": [
+    "dove",
+    "olive"
+   ]
+  },
+  {
+   "vo": "God said: I set my rainbow in the cloud. It will be a sign of my covenant with the earth.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 260,
+     "s": 0.76,
+     "pose": "raise",
+     "act": "cheer",
+     "at": "rainbow"
+    },
+    {
+     "c": "OLD",
+     "x": 540,
+     "s": 0.84,
+     "pose": "raise",
+     "face": "smile",
+     "act": "kneel",
+     "at": "covenant"
+    },
+    {
+     "c": "YOUNG",
+     "x": 820,
+     "s": 0.76,
+     "pose": "raise",
+     "flip": true,
+     "act": "cheer",
+     "at": "rainbow"
+    }
+   ],
+   "fx": [
+    "rays",
+    "glow"
+   ],
+   "hit": "rainbow",
+   "hl": [
+    "rainbow",
+    "covenant"
+   ]
+  },
+  {
+   "vo": "Whatever storm you're in right now, God has not forgotten you."
+  }
+ ]
+}
