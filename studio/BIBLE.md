@@ -135,7 +135,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | She looked back once. Pillar of salt. | Fire fell from the sky. They were told: don't look back. | Genesis 19 | Would you have looked back? 👀 |
 | The first murder in history | Two brothers. Two offerings. One field. | Genesis 4 | "Am I my brother's keeper?" Yes or no? 🤔 |
 | He wrestled God all night | A stranger grabbed him in the dark. They fought until dawn. | Genesis 32 | Have you ever wrestled with God? 🤼 |
-| A bush on fire that wouldn't burn up | The flames kept going. The bush stayed green. Then it spoke. | Exodus 3 | What would you say back? 🔥 |
+| A bush on fire that wouldn't burn up | The bush was on fire, but it did not burn up. Then a voice spoke from it. | Exodus 3 | What would you say back? 🔥 |
 | Rivers turned to blood. Then 9 more plagues. | Blood. Frogs. Darkness. Pharaoh still said no. | Exodus 7-12 | Which plague is the scariest? 🐸🩸🌑 |
 | One bite changed everything | The only rule in paradise. And she took a bite. | Genesis 3 | Who's more to blame, Adam or Eve? 🍎 |
 | Why we don't all speak one language | They built a tower to reach heaven. God came down. | Genesis 11 | Did you know this story? 🗼 |
