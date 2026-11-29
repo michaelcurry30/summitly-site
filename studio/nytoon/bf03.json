@@ -1,0 +1,285 @@
+{
+ "id": "bf03",
+ "style": "gold",
+ "voice": "am_michael",
+ "speed": 1.2,
+ "ref": "JOHN 11",
+ "hook": "Dead 4 days. Then Jesus said 3 *words*.",
+ "lines": [
+  {
+   "vo": "Lazarus, come out! And a man dead four days walked out of his grave.",
+   "scene": "tomb",
+   "cam": [
+    1.25,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 740,
+     "s": 0.84,
+     "pose": "raise",
+     "flip": true,
+     "speak": 1,
+     "act": "raise",
+     "at": "Lazarus"
+    },
+    {
+     "c": "MAN",
+     "x": 340,
+     "s": 0.78,
+     "pose": "stand",
+     "face": "wide",
+     "act": "appear",
+     "at": "walked"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "out",
+   "hl": [
+    "Lazarus",
+    "four"
+   ]
+  },
+  {
+   "vo": "Jesus' friend Lazarus was sick. His sisters sent word. But Jesus waited two more days.",
+   "scene": "village",
+   "title": "JOHN 11",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 300,
+     "s": 0.78,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "word"
+    },
+    {
+     "c": "JESUS",
+     "x": 760,
+     "s": 0.82,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "waited"
+    }
+   ],
+   "hl": [
+    "two"
+   ]
+  },
+  {
+   "vo": "When he got there, Lazarus had been in the tomb four days. Watch what happens next.",
+   "scene": "tomb",
+   "cam": [
+    1,
+    540,
+    860
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 780,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": -160,
+     "flip": true
+    },
+    {
+     "c": "WOMAN",
+     "x": 200,
+     "s": 0.76,
+     "pose": "sad",
+     "act": "turn",
+     "at": "tomb"
+    }
+   ],
+   "hit": "four"
+  },
+  {
+   "vo": "Martha said: Lord, if you had been here, my brother would not have died.",
+   "scene": "village",
+   "cam": [
+    1.6,
+    360,
+    760
+   ],
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 360,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "face": "down",
+     "act": "shake",
+     "at": "died"
+    },
+    {
+     "c": "JESUS",
+     "x": 780,
+     "s": 0.82,
+     "pose": "stand",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "vo": "Jesus said: I am the resurrection and the life.",
+   "scene": "village",
+   "cam": [
+    1.8,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.84,
+     "pose": "bless",
+     "speak": 1,
+     "act": "raise",
+     "at": "life"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hit": "resurrection"
+  },
+  {
+   "vo": "And then, Jesus wept.",
+   "scene": "tomb",
+   "cam": [
+    1.9,
+    700,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 700,
+     "s": 0.84,
+     "pose": "sad",
+     "face": "down",
+     "act": "bow",
+     "at": "wept"
+    }
+   ],
+   "hl": [
+    "wept"
+   ]
+  },
+  {
+   "vo": "He said: take away the stone. Martha said: Lord, by now there is a stench.",
+   "scene": "tomb",
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 860,
+     "s": 0.8,
+     "pose": "point",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "stone"
+    },
+    {
+     "c": "WOMAN",
+     "x": 560,
+     "s": 0.76,
+     "pose": "scared",
+     "act": "recoil",
+     "at": "stench"
+    }
+   ],
+   "hit": "stone"
+  },
+  {
+   "vo": "Jesus prayed, then cried with a loud voice: Lazarus, come out!",
+   "scene": "tomb",
+   "cam": [
+    1.5,
+    760,
+    780
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 780,
+     "s": 0.84,
+     "pose": "pray",
+     "flip": true,
+     "speak": 1,
+     "acts": [
+      {
+       "act": "raise",
+       "at": "cried"
+      },
+      {
+       "act": "shout",
+       "at": "Lazarus"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "out",
+   "cam2": [
+    1,
+    540,
+    860
+   ],
+   "cam2at": "out"
+  },
+  {
+   "vo": "The dead man came out, still bound in grave clothes. Jesus said: free him, and let him go.",
+   "scene": "tomb",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 360,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "appear",
+     "at": "came"
+    },
+    {
+     "c": "JESUS",
+     "x": 860,
+     "s": 0.8,
+     "pose": "bless",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "free"
+    },
+    {
+     "c": "WOMAN",
+     "x": 620,
+     "s": 0.74,
+     "pose": "cheer",
+     "act": "cheer",
+     "at": "go"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "came",
+   "hl": [
+    "free"
+   ]
+  },
+  {
+   "vo": "He can call you out of any grave. Just like the day he shouted..."
+  }
+ ]
+}

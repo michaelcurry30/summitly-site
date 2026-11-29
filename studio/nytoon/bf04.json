@@ -1,0 +1,286 @@
+{
+ "id": "bf04",
+ "style": "gold",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "ref": "MARK 5:21-43",
+ "hook": "Everyone laughed at Jesus. Then she *stood* up.",
+ "lines": [
+  {
+   "vo": "They said she was dead. He said she was sleeping.",
+   "scene": "village",
+   "cam": [
+    1.4,
+    620,
+    820
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 320,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "sleeping"
+    },
+    {
+     "c": "GIRL",
+     "x": 920,
+     "s": 0.7,
+     "pose": "lie"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hit": "sleeping",
+   "hl": [
+    "dead",
+    "sleeping"
+   ]
+  },
+  {
+   "vo": "A synagogue leader named Jairus fell at Jesus' feet: my little daughter is dying. Please come.",
+   "scene": "crowd",
+   "title": "MARK 5",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "pray",
+     "speak": 1,
+     "act": "kneel",
+     "at": "fell"
+    },
+    {
+     "c": "JESUS",
+     "x": 720,
+     "s": 0.82,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "come"
+    }
+   ],
+   "hl": [
+    "Jairus"
+   ]
+  },
+  {
+   "vo": "On the way, men came with news: your daughter is dead.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 820,
+     "s": 0.78,
+     "pose": "talk",
+     "flip": true,
+     "speak": 1,
+     "act": "shake",
+     "at": "dead"
+    },
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.8,
+     "pose": "stand",
+     "face": "wide",
+     "act": "recoil",
+     "at": "dead"
+    }
+   ],
+   "hit": "dead"
+  },
+  {
+   "vo": "Jesus told him: don't be afraid. Only believe. Watch what happens next.",
+   "scene": "village",
+   "cam": [
+    1.7,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 540,
+     "s": 0.84,
+     "pose": "bless",
+     "speak": 1,
+     "act": "nod",
+     "at": "believe"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hl": [
+    "believe"
+   ]
+  },
+  {
+   "vo": "At the house, people were weeping and wailing loudly.",
+   "scene": "village",
+   "cam": [
+    1.4,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 340,
+     "s": 0.78,
+     "pose": "sad",
+     "face": "down",
+     "act": "shake",
+     "at": "weeping"
+    },
+    {
+     "c": "OLD",
+     "x": 740,
+     "s": 0.8,
+     "pose": "sad",
+     "flip": true,
+     "act": "bow",
+     "at": "wailing"
+    }
+   ]
+  },
+  {
+   "vo": "Jesus said: the child is not dead, but asleep. And they laughed at him.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 280,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "asleep"
+    },
+    {
+     "c": "WOMAN",
+     "x": 620,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true,
+     "face": "open",
+     "act": "shake",
+     "at": "laughed"
+    },
+    {
+     "c": "OLD",
+     "x": 860,
+     "s": 0.78,
+     "pose": "point",
+     "flip": true,
+     "act": "point",
+     "at": "laughed"
+    }
+   ],
+   "hit": "laughed"
+  },
+  {
+   "vo": "He put them all out, and went in with the girl's parents and three disciples.",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 260,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 280
+    },
+    {
+     "c": "MAN",
+     "x": 600,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "act": "turn",
+     "at": "went"
+    },
+    {
+     "c": "WOMAN",
+     "x": 820,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "vo": "He took her by the hand and said: Talitha cumi. Little girl, I tell you, get up!",
+   "scene": "night",
+   "cam": [
+    1.5,
+    600,
+    820
+   ],
+   "cast": [
+    {
+     "c": "JESUS",
+     "x": 340,
+     "s": 0.82,
+     "pose": "point",
+     "speak": 1,
+     "act": "raise",
+     "at": "up"
+    },
+    {
+     "c": "GIRL",
+     "x": 920,
+     "s": 0.7,
+     "pose": "lie"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hit": "up"
+  },
+  {
+   "vo": "Immediately the twelve year old girl stood up and walked. Everyone was amazed.",
+   "scene": "village",
+   "cast": [
+    {
+     "c": "GIRL",
+     "x": 540,
+     "s": 0.72,
+     "pose": "stand",
+     "face": "smile",
+     "act": "jump",
+     "at": "stood"
+    },
+    {
+     "c": "MAN",
+     "x": 260,
+     "s": 0.78,
+     "pose": "cheer",
+     "act": "cheer",
+     "at": "amazed"
+    },
+    {
+     "c": "WOMAN",
+     "x": 820,
+     "s": 0.76,
+     "pose": "cheer",
+     "flip": true,
+     "act": "cheer",
+     "at": "amazed"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "stood"
+  },
+  {
+   "vo": "When everyone says it's over, Jesus isn't done. Remember..."
+  }
+ ]
+}
