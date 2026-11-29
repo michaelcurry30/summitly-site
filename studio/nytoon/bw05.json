@@ -1,0 +1,221 @@
+{
+ "id": "bw05",
+ "style": "cine",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "ref": "GENESIS 32",
+ "hook": "He wrestled all night and would not *let go*",
+ "lines": [
+  {
+   "vo": "Jacob wrestled all night with a mysterious man, and refused to let go.",
+   "scene": "night",
+   "cam": [
+    1.2,
+    540,
+    840
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "fight",
+     "act": "strike",
+     "at": "wrestled"
+    },
+    {
+     "c": "ANGEL",
+     "x": 790,
+     "s": 0.82,
+     "pose": "fight",
+     "flip": true,
+     "act": "strike",
+     "at": "refused"
+    }
+   ],
+   "hit": "wrestled"
+  },
+  {
+   "vo": "Jacob was going home to face his brother Esau, and he was afraid. Wait for the sunrise.",
+   "scene": "desert",
+   "title": "GENESIS 32",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 220,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 300,
+     "act": "shake",
+     "at": "afraid"
+    }
+   ],
+   "hl": [
+    "sunrise"
+   ]
+  },
+  {
+   "vo": "That night he sent his family across the river, and was left alone.",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 260,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": -200
+    },
+    {
+     "c": "MAN",
+     "x": 700,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "turn",
+     "at": "alone"
+    }
+   ],
+   "hl": [
+    "alone"
+   ]
+  },
+  {
+   "vo": "A man wrestled with him until the breaking of the day.",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "fight",
+     "act": "strike",
+     "at": "wrestled"
+    },
+    {
+     "c": "ANGEL",
+     "x": 790,
+     "s": 0.82,
+     "pose": "fight",
+     "flip": true,
+     "act": "strike",
+     "at": "breaking"
+    }
+   ],
+   "hit": "wrestled",
+   "cam2": [
+    1.5,
+    540,
+    780
+   ],
+   "cam2at": "breaking"
+  },
+  {
+   "vo": "The man touched Jacob's hip, and it was put out of joint.",
+   "scene": "night",
+   "cam": [
+    1.2,
+    540,
+    840
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "fight",
+     "act": "recoil",
+     "at": "touched"
+    },
+    {
+     "c": "ANGEL",
+     "x": 790,
+     "s": 0.82,
+     "pose": "stand",
+     "flip": true,
+     "act": "point",
+     "at": "hip"
+    }
+   ],
+   "hit": "joint"
+  },
+  {
+   "vo": "The man said: let me go, for the day breaks. Jacob said: not unless you bless me.",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "ANGEL",
+     "x": 790,
+     "s": 0.82,
+     "pose": "talk",
+     "flip": true,
+     "speak": 1,
+     "act": "point",
+     "at": "go"
+    },
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "fight",
+     "speak": 1,
+     "act": "shout",
+     "at": "unless"
+    }
+   ],
+   "hit": "bless"
+  },
+  {
+   "vo": "Your name will no longer be Jacob, but Israel, for you have fought with God, and prevailed.",
+   "scene": "heaven",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "Israel"
+    },
+    {
+     "c": "ANGEL",
+     "x": 790,
+     "s": 0.82,
+     "pose": "bless",
+     "flip": true,
+     "speak": 1,
+     "act": "raise",
+     "at": "prevailed"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "Israel"
+  },
+  {
+   "vo": "The sun rose as he limped away. He said: I have seen God face to face.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.82,
+     "pose": "walk",
+     "dx": 220,
+     "face": "smile",
+     "act": "raise",
+     "at": "face"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hl": [
+    "limped",
+    "face"
+   ]
+  },
+  {
+   "vo": "Whatever you're wrestling with, don't let go of God. Hold on, like the night..."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "id": "bw04",
+ "style": "cine",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "ref": "EXODUS 3",
+ "hook": "A bush on *fire* that never burned up",
+ "lines": [
+  {
+   "vo": "A bush on fire that would not burn up. And a voice from inside it.",
+   "scene": "desert",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 380,
+     "s": 0.84,
+     "pose": "scared",
+     "face": "wide",
+     "act": "recoil",
+     "at": "voice"
+    }
+   ],
+   "fx": [
+    "fire",
+    "glow"
+   ],
+   "hit": "voice"
+  },
+  {
+   "vo": "Moses was keeping sheep near the mountain of God. Watch what God asks him.",
+   "scene": "mountain",
+   "title": "EXODUS 3",
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 220,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 300,
+     "act": "turn",
+     "at": "Watch"
+    }
+   ],
+   "hl": [
+    "Watch"
+   ]
+  },
+  {
+   "vo": "A flame of fire came out of a bush. It burned, but it was not consumed.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 420,
+     "s": 0.82,
+     "pose": "stand",
+     "face": "wide",
+     "acts": [
+      {
+       "act": "point",
+       "at": "bush"
+      },
+      {
+       "act": "recoil",
+       "at": "consumed"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "fire"
+   ],
+   "hit": "burned"
+  },
+  {
+   "vo": "God called: Moses! Take off your sandals. This is holy ground.",
+   "scene": "desert",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 540,
+     "s": 0.84,
+     "pose": "stand",
+     "face": "wide",
+     "acts": [
+      {
+       "act": "turn",
+       "at": "called"
+      },
+      {
+       "act": "kneel",
+       "at": "holy"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "fire",
+    "rays"
+   ],
+   "hit": "holy"
+  },
+  {
+   "vo": "Moses hid his face, because he was afraid to look at God.",
+   "scene": "desert",
+   "cam": [
+    1.8,
+    540,
+    720
+   ],
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 540,
+     "s": 0.84,
+     "pose": "pray",
+     "face": "down",
+     "act": "bow",
+     "at": "hid"
+    }
+   ],
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "vo": "God said: I have seen my people suffer in Egypt. I'm sending you to Pharaoh.",
+   "scene": "heaven",
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 540,
+     "s": 0.84,
+     "pose": "stand",
+     "face": "wide",
+     "act": "recoil",
+     "at": "sending"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "Pharaoh",
+   "hl": [
+    "seen"
+   ]
+  },
+  {
+   "vo": "Moses said: who am I, that I should go to Pharaoh?",
+   "scene": "desert",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 540,
+     "s": 0.84,
+     "pose": "talk",
+     "speak": 1,
+     "act": "shake",
+     "at": "who"
+    }
+   ]
+  },
+  {
+   "vo": "God said: certainly I will be with you. I AM WHO I AM.",
+   "scene": "heaven",
+   "cast": [
+    {
+     "c": "MOSES",
+     "x": 540,
+     "s": 0.86,
+     "pose": "raise",
+     "face": "smile",
+     "act": "kneel",
+     "at": "WHO"
+    }
+   ],
+   "fx": [
+    "rays",
+    "glow"
+   ],
+   "hit": "certainly",
+   "hl": [
+    "with"
+   ]
+  },
+  {
+   "vo": "Feel too small for what God is asking? He'll be with you, just like the day Moses saw..."
+  }
+ ]
+}

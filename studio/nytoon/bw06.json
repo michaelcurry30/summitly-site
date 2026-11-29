@@ -1,0 +1,266 @@
+{
+ "id": "bw06",
+ "style": "cine",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "ref": "GENESIS 11",
+ "hook": "The day nobody could *understand* anyone",
+ "lines": [
+  {
+   "vo": "One moment they all spoke one language. The next, nobody could understand anyone.",
+   "scene": "crowd",
+   "cam": [
+    1.3,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "shout",
+     "at": "next"
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "act": "recoil",
+     "at": "nobody"
+    }
+   ],
+   "hit": "next"
+  },
+  {
+   "vo": "After the flood, the whole earth had one language. Watch why that changed.",
+   "scene": "crowd",
+   "title": "GENESIS 11",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 220,
+     "s": 0.78,
+     "pose": "walk",
+     "dx": 240
+    },
+    {
+     "c": "WOMAN",
+     "x": 480,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": 240
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": 200,
+     "act": "turn",
+     "at": "Watch"
+    }
+   ],
+   "hl": [
+    "one",
+    "changed"
+   ]
+  },
+  {
+   "vo": "They made bricks, burned them hard, and used tar for mortar.",
+   "scene": "desert",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 360,
+     "s": 0.8,
+     "pose": "fight",
+     "acts": [
+      {
+       "act": "strike",
+       "at": "bricks"
+      },
+      {
+       "act": "strike",
+       "at": "tar"
+      }
+     ]
+    },
+    {
+     "c": "YOUNG",
+     "x": 720,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "hard"
+    }
+   ]
+  },
+  {
+   "vo": "They said: let's build a city, and a tower that reaches to the sky. Let's make a name for ourselves.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.82,
+     "pose": "talk",
+     "speak": 1,
+     "act": "raise",
+     "at": "sky"
+    },
+    {
+     "c": "WOMAN",
+     "x": 720,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true,
+     "act": "cheer",
+     "at": "name"
+    }
+   ],
+   "hit": "name",
+   "cam2": [
+    0.9,
+    540,
+    700
+   ],
+   "cam2at": "sky"
+  },
+  {
+   "vo": "The Lord came down to see the city and the tower.",
+   "scene": "heaven",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "turn",
+     "at": "Lord"
+    },
+    {
+     "c": "YOUNG",
+     "x": 700,
+     "s": 0.76,
+     "pose": "stand",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "down"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "down"
+  },
+  {
+   "vo": "He said: let's go down and confuse their language.",
+   "scene": "crowd",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 380,
+     "s": 0.8,
+     "pose": "stand",
+     "face": "wide",
+     "act": "shake",
+     "at": "confuse"
+    },
+    {
+     "c": "WOMAN",
+     "x": 700,
+     "s": 0.76,
+     "pose": "scared",
+     "flip": true,
+     "act": "recoil",
+     "at": "language"
+    }
+   ],
+   "fx": [
+    "wind"
+   ],
+   "hit": "confuse"
+  },
+  {
+   "vo": "Now no one understood the other. They stopped building.",
+   "scene": "desert",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 260,
+     "s": 0.8,
+     "pose": "talk",
+     "speak": 1,
+     "act": "shout",
+     "at": "understood"
+    },
+    {
+     "c": "YOUNG",
+     "x": 540,
+     "s": 0.76,
+     "pose": "talk",
+     "speak": 1,
+     "act": "shake",
+     "at": "other"
+    },
+    {
+     "c": "WOMAN",
+     "x": 820,
+     "s": 0.74,
+     "pose": "stand",
+     "flip": true,
+     "act": "recoil",
+     "at": "stopped"
+    }
+   ],
+   "hl": [
+    "stopped"
+   ]
+  },
+  {
+   "vo": "The Lord scattered them over all the earth. That place was called Babel.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.78,
+     "pose": "walk",
+     "dx": -260
+    },
+    {
+     "c": "WOMAN",
+     "x": 760,
+     "s": 0.74,
+     "pose": "walk",
+     "dx": 260,
+     "flip": true
+    }
+   ],
+   "hit": "scattered",
+   "hl": [
+    "Babel"
+   ]
+  },
+  {
+   "vo": "Build your life on God's name, not your own. Remember Babel, where..."
+  }
+ ]
+}
