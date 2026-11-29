@@ -185,3 +185,6 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | bf03 | Focus Forge (sched 2026-11-29 16:00) | Raising of Lazarus | John 11 | Dead 4 days. Then Jesus said 3 words. |
 | bf04 | Focus Forge (sched 2026-11-29 19:30) | Jairus' daughter, Talitha cumi | Mark 5:21-43 | Everyone laughed at Jesus. Then she stood up. |
 | bf05 | Focus Forge (sched 2026-11-30 09:00) | Paralyzed man lowered through the roof | Mark 2:1-12 | His friends tore open a roof to reach Jesus |
+| bt03 | Satisfy Lab (sched 2026-11-29 16:00) | Paul and Silas sing in prison, earthquake, the jailer saved | Acts 16:22-34 | Singing at midnight. Then the prison shook. |
+| bt04 | Satisfy Lab (sched 2026-11-29 19:30) | Angel frees Peter from prison, Rhoda at the door | Acts 12:1-17 | Chained between soldiers. An angel walked him out. |
+| bt05 | Satisfy Lab (sched 2026-11-30 09:00) | Eutychus falls from the window, Paul raises him | Acts 20:7-12 | Fell asleep in church. Fell three stories. |
