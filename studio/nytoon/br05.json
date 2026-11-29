@@ -1,0 +1,262 @@
+{
+ "id": "br05",
+ "style": "bold",
+ "voice": "am_michael",
+ "speed": 1.18,
+ "ref": "JONAH 1-2",
+ "hook": "He ran from God. A *fish* brought him back.",
+ "lines": [
+  {
+   "vo": "Swallowed alive. Three days inside a fish.",
+   "scene": "sea",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "scared",
+     "face": "wide",
+     "act": "recoil",
+     "at": "Swallowed"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "hit": "alive",
+   "hl": [
+    "fish"
+   ]
+  },
+  {
+   "vo": "God said: go to Nineveh. Jonah sailed the other way. Watch how God brought him back.",
+   "scene": "village",
+   "title": "JONAH 1",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.8,
+     "pose": "walk",
+     "dx": 420,
+     "act": "turn",
+     "at": "other"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hl": [
+    "Nineveh",
+    "other"
+   ]
+  },
+  {
+   "vo": "The Lord sent a great wind. The ship was about to break apart.",
+   "scene": "storm",
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 320,
+     "s": 0.78,
+     "pose": "scared",
+     "act": "shake",
+     "at": "wind"
+    },
+    {
+     "c": "OLD",
+     "x": 720,
+     "s": 0.78,
+     "pose": "scared",
+     "flip": true,
+     "act": "recoil",
+     "at": "break"
+    }
+   ],
+   "fx": [
+    "rain",
+    "lightning",
+    "wind"
+   ],
+   "hit": "wind"
+  },
+  {
+   "vo": "The sailors cried out to their gods. Jonah was below, fast asleep.",
+   "scene": "storm",
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 280,
+     "s": 0.78,
+     "pose": "raise",
+     "speak": 1,
+     "act": "shout",
+     "at": "cried"
+    },
+    {
+     "c": "MAN",
+     "x": 900,
+     "s": 0.8,
+     "pose": "sleep"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "cam2": [
+    1.6,
+    700,
+    900
+   ],
+   "cam2at": "Jonah"
+  },
+  {
+   "vo": "They cast lots. The lot fell on Jonah.",
+   "scene": "storm",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "OLD",
+     "x": 320,
+     "s": 0.8,
+     "pose": "point",
+     "act": "point",
+     "at": "Jonah"
+    },
+    {
+     "c": "MAN",
+     "x": 720,
+     "s": 0.8,
+     "pose": "stand",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "Jonah"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "hit": "Jonah"
+  },
+  {
+   "vo": "Jonah said: throw me into the sea, and it will be calm.",
+   "scene": "storm",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "talk",
+     "speak": 1,
+     "act": "nod",
+     "at": "calm"
+    }
+   ],
+   "fx": [
+    "rain",
+    "wind"
+   ]
+  },
+  {
+   "vo": "So they threw him overboard, and the raging sea went still.",
+   "scene": "sea",
+   "cast": [
+    {
+     "c": "YOUNG",
+     "x": 300,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "throw",
+     "at": "threw",
+     "to": "overboard",
+     "tx": 820,
+     "ty": 900
+    },
+    {
+     "c": "MAN",
+     "x": 850,
+     "s": 0.8,
+     "pose": "scared",
+     "flip": true,
+     "act": "fall",
+     "at": "overboard"
+    }
+   ],
+   "hit": "threw",
+   "hl": [
+    "still"
+   ]
+  },
+  {
+   "vo": "The Lord prepared a huge fish to swallow Jonah. Three days and three nights.",
+   "scene": "night",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.82,
+     "pose": "scared",
+     "face": "wide",
+     "act": "shake",
+     "at": "swallow"
+    }
+   ],
+   "fx": [
+    "stars"
+   ],
+   "hit": "swallow",
+   "hl": [
+    "three"
+   ]
+  },
+  {
+   "vo": "Jonah prayed from inside the fish. And the Lord made it spit him out on dry land.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "pray",
+     "acts": [
+      {
+       "act": "kneel",
+       "at": "prayed"
+      },
+      {
+       "act": "raise",
+       "at": "dry"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "spit"
+  },
+  {
+   "vo": "You can't run so far God can't bring you back. Just ask the man who was..."
+  }
+ ]
+}

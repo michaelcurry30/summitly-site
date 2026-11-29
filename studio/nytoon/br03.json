@@ -1,0 +1,306 @@
+{
+ "id": "br03",
+ "style": "bold",
+ "voice": "am_michael",
+ "speed": 1.18,
+ "ref": "JUDGES 7",
+ "hook": "300 men vs an army too big to *count*",
+ "lines": [
+  {
+   "vo": "God cut his army from thirty-two thousand to three hundred. On purpose.",
+   "scene": "night",
+   "cam": [
+    1.3,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 320,
+     "s": 0.82,
+     "pose": "raise",
+     "act": "shout",
+     "at": "three"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 720,
+     "s": 0.78,
+     "pose": "fight",
+     "flip": true,
+     "act": "cheer",
+     "at": "purpose"
+    }
+   ],
+   "fx": [
+    "fire"
+   ],
+   "hit": "hundred"
+  },
+  {
+   "vo": "Gideon faced Midianites as many as locusts. Watch what three hundred men did without swords.",
+   "scene": "hills",
+   "title": "JUDGES 7",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 240,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "turn",
+     "at": "Watch"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 620,
+     "s": 0.8,
+     "pose": "fight",
+     "flip": true,
+     "act": "shout",
+     "at": "Midianites"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 860,
+     "s": 0.8,
+     "pose": "fight",
+     "flip": true,
+     "act": "shake",
+     "at": "locusts"
+    }
+   ],
+   "hl": [
+    "locusts",
+    "swords"
+   ]
+  },
+  {
+   "vo": "But God said: too many. Whoever is afraid, go home. Twenty-two thousand left.",
+   "scene": "hills",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 300,
+     "s": 0.8,
+     "pose": "stand",
+     "face": "wide",
+     "act": "recoil",
+     "at": "many"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 620,
+     "s": 0.76,
+     "pose": "walk",
+     "dx": 320
+    },
+    {
+     "c": "YOUNG",
+     "x": 840,
+     "s": 0.74,
+     "pose": "walk",
+     "dx": 260
+    }
+   ],
+   "hit": "left"
+  },
+  {
+   "vo": "At the water, God tested them. Only three hundred lapped from their hands.",
+   "scene": "lake",
+   "cast": [
+    {
+     "c": "SOLDIER",
+     "x": 280,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "kneel",
+     "at": "water"
+    },
+    {
+     "c": "YOUNG",
+     "x": 560,
+     "s": 0.76,
+     "pose": "stand",
+     "act": "bow",
+     "at": "lapped"
+    },
+    {
+     "c": "MAN",
+     "x": 830,
+     "s": 0.8,
+     "pose": "point",
+     "flip": true,
+     "act": "point",
+     "at": "three"
+    }
+   ],
+   "hl": [
+    "three",
+    "hundred"
+   ]
+  },
+  {
+   "vo": "God said: by these three hundred, I will save you.",
+   "scene": "heaven",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.82,
+     "pose": "pray",
+     "act": "kneel",
+     "at": "save"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "save"
+  },
+  {
+   "vo": "At midnight, each man held a trumpet, and a torch hidden in a jar.",
+   "scene": "night",
+   "cam": [
+    1.6,
+    540,
+    760
+   ],
+   "cast": [
+    {
+     "c": "SOLDIER",
+     "x": 360,
+     "s": 0.8,
+     "pose": "stand",
+     "act": "raise",
+     "at": "trumpet"
+    },
+    {
+     "c": "MAN",
+     "x": 700,
+     "s": 0.82,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "jar"
+    }
+   ],
+   "hl": [
+    "trumpet",
+    "torch",
+    "jar"
+   ]
+  },
+  {
+   "vo": "On Gideon's signal, they blew the trumpets and smashed the jars.",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 260,
+     "s": 0.8,
+     "pose": "raise",
+     "act": "strike",
+     "at": "smashed"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 540,
+     "s": 0.78,
+     "pose": "stand",
+     "act": "strike",
+     "at": "smashed"
+    },
+    {
+     "c": "YOUNG",
+     "x": 820,
+     "s": 0.76,
+     "pose": "stand",
+     "act": "raise",
+     "at": "blew"
+    }
+   ],
+   "fx": [
+    "fire"
+   ],
+   "hit": "smashed"
+  },
+  {
+   "vo": "Torches blazing, they shouted: the sword of the Lord, and of Gideon!",
+   "scene": "fire",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "cheer",
+     "speak": 1,
+     "act": "shout",
+     "at": "sword"
+    }
+   ],
+   "fx": [
+    "fire",
+    "rays"
+   ],
+   "hit": "Lord"
+  },
+  {
+   "vo": "The Lord turned their swords on each other. The whole army ran.",
+   "scene": "hills",
+   "cast": [
+    {
+     "c": "SOLDIER",
+     "x": 320,
+     "s": 0.8,
+     "pose": "fight",
+     "act": "strike",
+     "at": "swords"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 620,
+     "s": 0.8,
+     "pose": "fight",
+     "flip": true,
+     "act": "recoil",
+     "at": "other"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 870,
+     "s": 0.78,
+     "pose": "walk",
+     "dx": 300,
+     "act": "run",
+     "at": "ran"
+    }
+   ],
+   "hit": "ran",
+   "cam2": [
+    1.0,
+    600,
+    860
+   ],
+   "cam2at": "army"
+  },
+  {
+   "vo": "Feeling outnumbered? Size never mattered. Remember..."
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "id": "br04",
+ "style": "bold",
+ "voice": "am_michael",
+ "speed": 1.18,
+ "ref": "JUDGES 14-16",
+ "hook": "Strongest man alive. Undone by a *secret*.",
+ "lines": [
+  {
+   "vo": "He tore a lion apart with his bare hands, and lost everything to a haircut.",
+   "scene": "hills",
+   "cam": [
+    1.4,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "fight",
+     "act": "strike",
+     "at": "tore"
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "lion",
+   "hl": [
+    "lion",
+    "haircut"
+   ]
+  },
+  {
+   "vo": "Samson. Strongest man alive. No razor ever touched his head. Watch his last prayer.",
+   "scene": "village",
+   "title": "JUDGES 14-16",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 400,
+     "s": 0.84,
+     "pose": "raise",
+     "act": "raise",
+     "at": "Strongest"
+    },
+    {
+     "c": "YOUNG",
+     "x": 780,
+     "s": 0.74,
+     "pose": "stand",
+     "flip": true,
+     "face": "wide",
+     "act": "recoil",
+     "at": "Strongest"
+    }
+   ],
+   "hl": [
+    "razor",
+    "prayer"
+   ]
+  },
+  {
+   "vo": "The Philistines paid Delilah to find his secret.",
+   "scene": "palace",
+   "cast": [
+    {
+     "c": "KING",
+     "x": 300,
+     "s": 0.8,
+     "pose": "point",
+     "speak": 1,
+     "act": "point",
+     "at": "Delilah"
+    },
+    {
+     "c": "WOMAN",
+     "x": 720,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "act": "nod",
+     "at": "secret"
+    }
+   ],
+   "hit": "secret"
+  },
+  {
+   "vo": "She pressed him day after day, until he told her everything.",
+   "scene": "palace",
+   "cam": [
+    1.5,
+    540,
+    800
+   ],
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 360,
+     "s": 0.78,
+     "pose": "talk",
+     "speak": 1,
+     "act": "point",
+     "at": "day"
+    },
+    {
+     "c": "MAN",
+     "x": 720,
+     "s": 0.82,
+     "pose": "talk",
+     "flip": true,
+     "speak": 1,
+     "act": "shake",
+     "at": "everything"
+    }
+   ]
+  },
+  {
+   "vo": "He slept. His hair was shaved. She cried: the Philistines are upon you, Samson!",
+   "scene": "night",
+   "cast": [
+    {
+     "c": "WOMAN",
+     "x": 300,
+     "s": 0.78,
+     "pose": "talk",
+     "speak": 1,
+     "act": "shout",
+     "at": "Philistines"
+    },
+    {
+     "c": "MAN",
+     "x": 900,
+     "s": 0.8,
+     "pose": "sleep",
+     "act": "jump",
+     "at": "Samson"
+    }
+   ],
+   "hit": "Samson"
+  },
+  {
+   "vo": "But the Lord had left him. They seized him, blinded him, and threw him in prison.",
+   "scene": "night",
+   "cam": [
+    1.4,
+    540,
+    820
+   ],
+   "cast": [
+    {
+     "c": "SOLDIER",
+     "x": 320,
+     "s": 0.8,
+     "pose": "fight",
+     "act": "strike",
+     "at": "seized"
+    },
+    {
+     "c": "MAN",
+     "x": 700,
+     "s": 0.8,
+     "pose": "sad",
+     "flip": true,
+     "act": "fall",
+     "at": "prison"
+    }
+   ],
+   "hit": "seized"
+  },
+  {
+   "vo": "At their temple feast, Samson stood between two pillars and prayed: Lord, remember me. Strengthen me once more.",
+   "scene": "temple",
+   "cam": [
+    1.5,
+    540,
+    780
+   ],
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 540,
+     "s": 0.84,
+     "pose": "pray",
+     "speak": 1,
+     "act": "raise",
+     "at": "Strengthen"
+    }
+   ],
+   "fx": [
+    "glow"
+   ],
+   "hl": [
+    "remember",
+    "once"
+   ]
+  },
+  {
+   "vo": "He pushed, and the temple came crashing down on the Philistines.",
+   "scene": "temple",
+   "cast": [
+    {
+     "c": "MAN",
+     "x": 420,
+     "s": 0.84,
+     "pose": "raise",
+     "act": "strike",
+     "at": "pushed"
+    },
+    {
+     "c": "SOLDIER",
+     "x": 780,
+     "s": 0.78,
+     "pose": "stand",
+     "flip": true,
+     "acts": [
+      {
+       "act": "recoil",
+       "at": "crashing"
+      },
+      {
+       "act": "fall",
+       "at": "Philistines"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    "rays"
+   ],
+   "hit": "crashing",
+   "cam2": [
+    1.0,
+    540,
+    860
+   ],
+   "cam2at": "down"
+  },
+  {
+   "vo": "Your strength was never in your hair. It's from God. Remember the man who..."
+  }
+ ]
+}
