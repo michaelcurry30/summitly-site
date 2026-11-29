@@ -30,8 +30,8 @@ Check the LOG below and never repeat a story already told on any channel.
 Styles: bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
 story = sepia storybook paper, serif captions with the spoken word highlighted; cine = dark teal-orange cinematic, white caps + gold script line;
 soft = pastel + sparkles, coloured pill captions. Captions emphasise capitalised names (God, David...) automatically; to choose the
-emphasised words yourself add `"hl":["giant","faith"]` to a line. with 10-12 lines, ~45-55 s:
-- line 0: modern hook to the viewer ("Ever feel like...?") — no scene/cast needed (bedroom at night, guy in the CHOSEN hoodie).
+emphasised words yourself add `"hl":["giant","faith"]` to a line. with 8-10 lines, ~30-40 s (see GROWTH RULES under Posting):
+- line 0: teaser of the story's CLIMAX in the first 2 seconds, with scene + cast + a "hit" (never a slow "Ever feel like...?" opener).
 - lines 1..n-2: the story. Each line: `{"vo", "scene", "cast":[...], "cam":[zoom,cx,cy], "fx":[...], "title"}`.
   Put `"title":"<BOOK CH:V>"` on line 1. Scenes, cast names, poses and fx are listed at the top of studio/nytoon/bible_story.js.
   Feet sit on y≈1400 (default); x between 150 and 930; s 0.7-0.85 (a giant up to 1.15). Max 3 people per line. Vary the camera:
@@ -59,9 +59,23 @@ No JS to write: every id without its own function uses the generic story() engin
 3 cartoon videos a day per channel (Michael 2026-11-28): 09:00 morning, 16:00 afternoon, 19:30 evening. No 3D/Flow videos (Michael keeps his computer off; FLOW.md is retired). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
 Media: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commit sha>/media/bible/<id>.mp4
 Caption: `<hook without *> ✝️` · blank · one line with the verse reference and a question for comments (e.g. "1 Samuel 17. What giant are you facing?") · blank ·
-`✝️ Wear your faith: Chosen clothing → link in bio` · blank · 5-7 hashtags (#bible #biblestories #jesus #faith #christian #shorts + one story tag).
+`✝️ Wear your faith: Chosen clothing → link in bio` · blank · hashtags: Instagram EXACTLY 4-5 (Instagram's hard limit is 5 since Dec 2025): #biblestory #jesus #faith #christian + one story tag (#davidandgoliath). YouTube caption: #shorts #bible #biblestory (YouTube shows the first 3 above the title).
 First comment: `✝️ Shop the Chosen collection (tees, hoodies, hats & more): <store link>`.
-YouTube: type short, title "<hook> #shorts", madeForKids false, category EDUCATION, tags 8-12 (bible story, <names>, <book>, christian, faith, jesus, chosen), notifySubscribers true.
+YouTube: type short, title "<hook> #shorts" (under 60 chars, curiosity, no clickbait lies), madeForKids false, category EDUCATION, tags: fill up to ~450 characters (YouTube's max is 500): story name, every character, book + chapter, "bible story", "bible stories animated", "animated bible", "bible cartoon", "christian shorts", "jesus", "faith", "god", "bible", "chosen", and 3-4 search phrases people type ("story of david and goliath", "david and goliath for kids"...). notifySubscribers true.
+
+## GROWTH RULES (Michael 2026-11-29: videos stuck at 20-100 views; "do anything you know to make it go viral")
+Views on Shorts/Reels come from people WATCHING TO THE END and replaying. Tags help only a little. So every video:
+1. FIRST 2 SECONDS = the most dramatic moment of the story, not a slow intro. Line 0 is a punchy teaser of the climax with a "hit"
+   (e.g. "A teenager. A sling. A nine-foot giant." with Goliath on screen), or a shocking question ("What if God told you to kill your own son?").
+   No "Ever feel like...?" openers and no empty bedroom at the start any more.
+2. SHORTER: 8-10 lines, 30-40 seconds total. Cut every line that doesn't move the story. Something happens on screen every 2-3 seconds.
+3. LOOP: the last line ends on a phrase that flows back into line 0 (e.g. ends "...and that's why a teenager..." so the replay feels seamless).
+   The Chosen application line stays, but max one short sentence before the loop line.
+4. CURIOSITY: line 1 or 2 asks or promises something answered only at the end ("Watch what happens when the stone lands.").
+5. COMMENTS: the caption question must be easy to answer in one word or emoji ("Would you have stepped up? 🙋 or 😬").
+6. Pick the most famous, dramatic stories first (David & Goliath, Daniel in the lions' den, Jonah, Red Sea, Lazarus, water into wine,
+   feeding 5,000, Samson, Noah, Esther, Prodigal Son, Good Samaritan, Paul's shipwreck) before lesser-known ones.
+7. The weekly stats task's "WHAT'S WORKING" section overrides these when the numbers say otherwise.
 Instagram: REEL, showReelOnFeed true, isAiGenerated true. videoCoverMilliseconds 400.
 
 ## LOG
