@@ -191,3 +191,4 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | bk03 | animatedstickhabit (sched 2026-11-29 19:30) | Jesus clears the temple, overturns the tables | John 2:13-17 | The day Jesus flipped the tables |
 | bk04 | animatedstickhabit (sched 2026-11-30 09:00) | Woman caught in adultery, the first stone | John 8:1-11 | Let him without sin throw the first stone |
 | bk05 | animatedstickhabit (sched 2026-11-30 16:00) | Parable of the unforgiving servant | Matthew 18:21-35 | Forgiven millions. Wouldn't forgive pennies. |
+| bw07 | What If Daily (sched 2026-12-01 16:00) | Lot's wife looks back, pillar of salt | Genesis 19:15-26 | She looked back once. Pillar of salt. |
