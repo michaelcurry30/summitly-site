@@ -182,3 +182,6 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | br03 | Rep Atlas (sched 2026-11-29 16:00) | Gideon's 300: trumpets, jars and torches | Judges 7 | 300 men vs an army too big to count |
 | br04 | Rep Atlas (sched 2026-11-29 19:30) | Samson and Delilah, the temple pillars | Judges 14-16 | Strongest man alive. Undone by a secret. |
 | br05 | Rep Atlas (sched 2026-11-30 09:00) | Jonah runs, the storm, the great fish | Jonah 1-2 | He ran from God. A fish brought him back. |
+| bf03 | Focus Forge (sched 2026-11-29 16:00) | Raising of Lazarus | John 11 | Dead 4 days. Then Jesus said 3 words. |
+| bf04 | Focus Forge (sched 2026-11-29 19:30) | Jairus' daughter, Talitha cumi | Mark 5:21-43 | Everyone laughed at Jesus. Then she stood up. |
+| bf05 | Focus Forge (sched 2026-11-30 09:00) | Paralyzed man lowered through the roof | Mark 2:1-12 | His friends tore open a roof to reach Jesus |
