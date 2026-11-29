@@ -82,6 +82,81 @@ frame of THIS story (the main character's face big on screen mid-action: the sto
 usually the "hit" word of the climax line. Look at that still first (`node st.mjs "bible.html?ep=<id>" <sec> x`), make sure faces are
 visible and not covered by captions, then set videoCoverMilliseconds to that time in ms. Every video's cover must look different.
 
+## HOOK BANK (Michael 2026-11-29: "titles that will go viral... amazing hook")
+Use these IN ORDER for your channel: take the first row whose story is not yet in the LOG. Title = YouTube title (+ " #shorts") and
+caption first line. Opener = line 0's voiceover (the first 2 seconds, over the climax scene with a "hit"). Q = the caption question.
+Formats that win on Shorts: stakes in numbers ("300 vs an army"), shocking contrast ("Forgiven millions. Wouldn't forgive pennies."),
+"nobody tells you" curiosity, a question the viewer must answer. Keep every claim true to the text (check the passage).
+Once a channel uses up its rows, write new ones in the same style and add them here.
+
+### Rep Atlas (bold)
+| title | opener (first 2 s) | ref | Q |
+|---|---|---|---|
+| 300 men vs an army too big to count | God cut his army from 32,000 to 300. On purpose. | Judges 7 | Would you go with 300? 🙋 or 😬 |
+| Strongest man alive. Undone by a secret. | He tore a lion apart with his bare hands... and lost everything to a haircut. | Judges 14-16 | Who do you trust with your secrets? 🤐 |
+| He ran from God. A fish brought him back. | Swallowed alive. Three days inside a fish. | Jonah 1-2 | Ever run from something God asked? 🐋 |
+| No swords. The walls just fell. | No ladders. No battering rams. Just a shout. | Joshua 6 | What wall do you need God to knock down? 🧱 |
+| A hand appeared and wrote on the wall | A floating hand. Writing on the king's palace wall. | Daniel 5 | Would you have read it to the king? 😳 |
+| He never died. He left in a whirlwind. | Chariot of fire. Horses of fire. And he was gone. | 2 Kings 2 | Did you know this was in the Bible? 🔥 |
+| He could have killed the king. He didn't. | His enemy was alone in a cave. One swing and it was over. | 1 Samuel 24 | Could you have walked away? 🗡️ |
+| Sold by his brothers. Ruled Egypt. | His own brothers sold him as a slave. | Genesis 37-45 | Could you forgive like Joseph? 🤝 |
+| A sword in one hand, a brick in the other | They rebuilt the whole city wall in 52 days. Under threat. | Nehemiah 4-6 | What are you building right now? 🏗️ |
+
+### Focus Forge (gold)
+| title | opener (first 2 s) | ref | Q |
+|---|---|---|---|
+| Dead 4 days. Then Jesus said 3 words. | "Lazarus, come out!" | John 11 | Type AMEN if you believe 🙏 |
+| Everyone laughed at Jesus. Then she stood up. | They said she was dead. He said she was sleeping. | Mark 5:21-43 | Would you have laughed too? 😶 |
+| His friends tore open a roof to reach Jesus | They couldn't get through the door. So they went through the roof. | Mark 2 | Who would tear a roof open for you? 🏠 |
+| 2,000 pigs ran into the sea | One man. A legion of demons. Then 2,000 pigs. | Mark 5:1-20 | Did you know this was in the Bible? 🐖 |
+| 10 were healed. Only 1 said thank you. | Ten men healed in one moment. Nine never came back. | Luke 17 | Which one would you have been? 1️⃣ or 9️⃣ |
+| His first miracle was at a wedding | The wine ran out. His mother looked at him. | John 2 | What's your first miracle story? 🍷 |
+| They fished all night. Nothing. Then one command. | The nets started to break. | Luke 5 | Ever tried one more time and it worked? 🎣 |
+| He stopped a funeral | A widow was burying her only son. Jesus touched the coffin. | Luke 7 | Type 🙏 if you need a miracle |
+| She touched his clothes and was healed | Twelve years sick. One touch. | Mark 5:25-34 | What would you reach out for? ✋ |
+| The stone was rolled away | The tomb was sealed. Guards outside. Three days later... | Matthew 28 | Do you believe he rose? ✝️ |
+
+### animatedstickhabit (story)
+| title | opener (first 2 s) | ref | Q |
+|---|---|---|---|
+| The day Jesus flipped the tables | He made a whip. And the tables went flying. | John 2:13-17 | Did you know Jesus did this? 😳 |
+| Let him without sin throw the first stone | They had the stones in their hands. Then Jesus bent down and wrote. | John 8:1-11 | Which side would you have been on? 🪨 |
+| Forgiven millions. Wouldn't forgive pennies. | His king forgave a debt he could never pay. Then he choked a man over pocket change. | Matthew 18:21-35 | Who do you need to forgive? 🤝 |
+| Same storm. Two houses. One fell. | The rain came down. The floods came up. One house crashed. | Matthew 7:24-27 | Is your house on rock or sand? 🪨🏖️ |
+| He left 99 to find one | 99 sheep safe. One lost in the dark. He went anyway. | Luke 15:1-7 | Ever been the one? 🐑 |
+| 5 were ready. 5 were locked out. | The door shut. "I don't know you." | Matthew 25:1-13 | Would you be ready tonight? 🪔 |
+| He buried his master's money | Three servants. Three bags of money. One dug a hole. | Matthew 25:14-30 | Are you using your gift? 💰 |
+| He built bigger barns. He died that night. | He said: relax, eat, drink, be merry. God said: tonight. | Luke 12:13-21 | What are you storing up? 🏚️ |
+| Two men prayed. Only one went home right with God. | One bragged. One couldn't even look up. | Luke 18:9-14 | Which prayer sounds like yours? 🙏 |
+
+### What If Daily (cine)
+| title | opener (first 2 s) | ref | Q |
+|---|---|---|---|
+| She looked back once. Pillar of salt. | Fire fell from the sky. They were told: don't look back. | Genesis 19 | Would you have looked back? 👀 |
+| The first murder in history | Two brothers. Two offerings. One field. | Genesis 4 | "Am I my brother's keeper?" Yes or no? 🤔 |
+| He wrestled God all night | A stranger grabbed him in the dark. They fought until dawn. | Genesis 32 | Have you ever wrestled with God? 🤼 |
+| A bush on fire that wouldn't burn up | The flames kept going. The bush stayed green. Then it spoke. | Exodus 3 | What would you say back? 🔥 |
+| Rivers turned to blood. Then 9 more plagues. | Blood. Frogs. Darkness. Pharaoh still said no. | Exodus 7-12 | Which plague is the scariest? 🐸🩸🌑 |
+| One bite changed everything | The only rule in paradise. And she took a bite. | Genesis 3 | Who's more to blame, Adam or Eve? 🍎 |
+| Why we don't all speak one language | They built a tower to reach heaven. God came down. | Genesis 11 | Did you know this story? 🗼 |
+| Food fell from the sky for 40 years | Every morning, bread on the ground. Every single day. | Exodus 16 | What's your daily bread? 🍞 |
+| 40 days on a mountain. They made a golden calf. | Moses came down... and smashed the stone tablets. | Exodus 32 | Why do we forget so fast? 🐂 |
+| A baby in a basket on the river | Pharaoh ordered every baby boy thrown in the Nile. One mother had a plan. | Exodus 2 | Would you be that brave? 🧺 |
+
+### Satisfy Lab (soft)
+| title | opener (first 2 s) | ref | Q |
+|---|---|---|---|
+| Singing at midnight. Then the prison shook. | Beaten. Chained. And they started singing. | Acts 16:16-34 | Could you praise in your worst night? 🎶 |
+| Chained between soldiers. An angel walked him out. | The night before his trial, the chains fell off. | Acts 12 | Ever had a door open you can't explain? 🚪 |
+| Fell asleep in church. Fell three stories. | Paul preached until midnight. One young man was at the window. | Acts 20:7-12 | Be honest, ever fallen asleep in church? 😴 |
+| Shipwrecked. Then bitten by a viper. | He survived the storm. Then a snake bit his hand. | Acts 27-28 | What storm are you surviving? 🐍 |
+| The first person to see Jesus alive was a woman | She was crying at the empty tomb. Then someone said her name. | John 20 | Did you know it was Mary Magdalene? 💐 |
+| She prayed so hard they thought she was drunk | Her lips moved, but no sound came out. | 1 Samuel 1 | What are you praying for right now? 🙏 |
+| Blinded on the road. Hunter to apostle. | A light from heaven. He hit the ground. | Acts 9 | Ever had a moment that changed everything? ⚡ |
+| Tongues of fire. 3,000 in one day. | A sound like a rushing wind filled the house. | Acts 2 | Type 🔥 if you want that fire |
+| She hid the spies on her roof | Soldiers at the door. Two spies under the flax. | Joshua 2 | Would you have hidden them? 🏠 |
+| She gave less than everyone. Jesus said she gave the most. | Rich men dropped in bags of money. She dropped in two coins. | Mark 12:41-44 | What's your two coins? 🪙 |
+
 ## LOG
 | id | channel | story | ref | hook |
 |---|---|---|---|---|
