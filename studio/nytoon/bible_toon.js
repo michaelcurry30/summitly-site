@@ -6,13 +6,16 @@
 //   story = animatedstickhabit / Parables (brown ink, paper texture, serif captions with the spoken word highlighted)
 //   cine  = What If / Beginnings (dramatic teal-orange grade, white caps + gold script keyword)
 //   soft  = Satisfy / Women of faith (pastel grade, coloured pill captions)
+//   line  = white line-art people on bright painted scenery, big gold word-pop captions (Michael's 2nd reference, 2026-11-29)
 // Without a style the old storybook-sketch look is used (bb01/bs01 stay as they were posted).
 const STYLES={
   bold:{line:'#15110e',lw:1.15,cel:.2,cap:'glow',grade:'bold'},
   gold:{line:'#2a2018',lw:.95,cel:.16,cap:'gold',grade:'warm'},
   story:{line:'#4a3220',lw:.85,cel:.14,cap:'serif',grade:'paper'},
   cine:{line:'#0e0d12',lw:1,cel:.32,cap:'cine',grade:'teal'},
-  soft:{line:'#4d3346',lw:.8,cel:.12,cap:'soft',grade:'pastel',blush:1}};
+  soft:{line:'#4d3346',lw:.8,cel:.12,cap:'soft',grade:'pastel',blush:1},
+  line:{line:'#26221f',lw:1.3,cel:.13,cap:'gold',grade:'bold',mono:1},
+  anime:{line:'#0a0a12',lw:1.4,cel:.34,cap:'cine',grade:'night',director:1,anime:1}};
 function S(){if(window.__ST!==undefined)return window.__ST;const k=new URLSearchParams(location.search).get('style')||(SJ&&SJ.style);if(!k&&!SJ)return null;return window.__ST=STYLES[k]||null;}
 function shade(hex,k){let c=String(hex).replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);if(isNaN(n))return hex;
   const r=Math.round((n>>16)*(1-k*1.1)),gg=Math.round(((n>>8)&255)*(1-k)),b=Math.round((n&255)*(1-k*.75));return `rgb(${Math.max(0,r)},${Math.max(0,gg)},${Math.max(0,b)})`;}
@@ -60,6 +63,8 @@ function hand(x,y,a,kind,ts,SK){g.save();g.translate(x,y);g.rotate(a);const fsh=
 
 // ---------- the toon figure: feet at (x,y), ~1000 units tall ----------
 function fig2(x,y,s,o,t=0){const ST=S();toonCast();o={head:'cloth',beard:true,eyes:'open',mouth:'line',arms:[[.15,.1],[.15,.1]],robe:'#efeae1',look:0,skin:'#d9a27a',...o};
+  // "line" style (Michael 2026-11-29 reference): white line-art people, all colour lives in the painted background
+  if(ST.mono&&!o.angel){const W1='#faf8f4',W2='#ece8e1';o={...o,skin:W1,robe:W1,sash:W2,hairCol:W2,beardCol:W2,clothCol:W1,hoodCol:W2,band:W2,hoodie:W1};if(o.mantle)o.mantle=W2;}
   const SK=o.skin,K=ST.line,HAIR=o.hairCol||'#3a2a1e';
   g.save();g.translate(x,y);g.scale(s,s);if(o.lie)g.rotate(-Math.PI/2+.05);if(o.squash)g.scale(1+o.squash*.6,1-o.squash);
   if(!o.lie){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(0,0,165,24,0,0,7);g.fill();}
@@ -186,6 +191,7 @@ function grade(kind){g.save();g.setTransform(1,0,0,1,0,0);
     g.globalCompositeOperation='source-over';const lb=g.createLinearGradient(0,0,0,H);lb.addColorStop(0,'rgba(0,0,0,.35)');lb.addColorStop(.2,'rgba(0,0,0,0)');lb.addColorStop(.8,'rgba(0,0,0,0)');lb.addColorStop(1,'rgba(0,0,0,.4)');g.fillStyle=lb;g.fillRect(0,0,W,H);}
   else if(kind==='paper'){g.globalCompositeOperation='multiply';g.fillStyle='rgba(248,232,200,.4)';g.fillRect(0,0,W,H);g.globalAlpha=.3;g.fillStyle=noise();g.fillRect(0,0,W,H);}
   else if(kind==='pastel'){g.globalCompositeOperation='soft-light';g.fillStyle='rgba(180,150,255,.25)';g.fillRect(0,0,W,H);}
+  else if(kind==='night'){const vg=g.createRadialGradient(W/2,H*.45,H*.3,W/2,H*.5,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(5,5,30,.5)');g.fillStyle=vg;g.fillRect(0,0,W,H);}
   else if(kind==='warm'){g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,170,70,.25)';g.fillRect(0,0,W,H);}
   
   g.restore();}
@@ -234,7 +240,18 @@ function capSoft(t){const G=curG(groupsN('soft',16,3),t);if(!G)return;const pop=
   ln=function(lw=6){const ST=S();if(!ST)return _ln(lw);g.strokeStyle=ST.line;g.lineWidth=lw*1.35*ST.lw;g.lineJoin='round';g.lineCap='round';};
   scene=function(name,t,L){_scene(name,t,L);const ST=S();if(ST){sceneExtras(name,t);bgTint(ST.grade,t);}};
   vignette=function(a){_vignette(a);const ST=S();if(ST)grade(ST.grade);};
-  caption=function(t){const ST=S();if(!ST||ST.cap==='gold')return _caption(t);if(!TL||window.__capSkip)return;({glow:capGlow,serif:capSerif,cine:capCine,soft:capSoft})[ST.cap](t);};}
+  // speech bubble: a line with "say":"I'M NOT GOD" pops a comic bubble at the top of the frame for that line (Michael's 2nd reference)
+  function bubble(t){if(!TL||!SJ)return;const li=curLine(t),J=(SJ.lines||[])[li]||{};if(!J.say)return;const L=TL.lines[li];
+    const a=ss(L.s,L.s+.18,t)*(1-ss(L.e-.15,L.e+.05,t));if(a<=0)return;const ST=S();g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=Math.min(1,a*1.4);
+    const txt=String(J.say).toUpperCase();let fs=88;g.font=`900 ${fs}px MS`;while(g.measureText(txt).width>860&&fs>40){fs-=4;g.font=`900 ${fs}px MS`;}
+    const tw=g.measureText(txt).width,bw=tw+110,bh=fs+90,bx=540-bw/2,by=150,sc=.7+.3*Math.min(1,a*1.2)+.06*Math.sin(Math.min(1,a)*Math.PI);
+    g.translate(540,by+bh/2);g.scale(sc,sc);g.translate(-540,-(by+bh/2));
+    g.fillStyle='#fff';g.strokeStyle=ST?ST.line:'#111';g.lineWidth=11;g.lineJoin='round';
+    g.beginPath();g.roundRect(bx,by,bw,bh,bh/2);g.moveTo(540-60,by+bh-4);g.lineTo(540-95,by+bh+60);g.lineTo(540+10,by+bh-4);g.fill();
+    g.beginPath();g.roundRect(bx,by,bw,bh,bh/2);g.stroke();g.beginPath();g.moveTo(540-60,by+bh+2);g.lineTo(540-95,by+bh+60);g.lineTo(540+10,by+bh+2);g.stroke();
+    g.fillStyle='#fff';g.fillRect(540-62,by+bh-14,70,16);
+    g.fillStyle=ST?ST.line:'#111';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,540,by+bh/2+4);g.restore();}
+  caption=function(t){bubble(t);const ST=S();if(!ST||ST.cap==='gold')return _caption(t);if(!TL||window.__capSkip)return;({glow:capGlow,serif:capSerif,cine:capCine,soft:capSoft})[ST.cap](t);};}
 
 // ---------- ACTION + LIP SYNC (Michael 2026-11-28: "talk with their mouths moving, more action, movement at the perfect moment") ----------
 // Cast item extras (all optional):
@@ -264,6 +281,7 @@ function drawCast2(cast,t,i,L,u){if(!cast)return;const speakers=cast.filter(c=>c
     const o={...base,arms:(POSE[pose]||POSE.stand).map(a=>[...a]),hands:['relax','relax'],eyes:'open',mouth:'line',breath:1,lean:wsh*.012};
     const myX=c.x??540,other=speakers.find(sx=>sx!==myX);
     o.look=c.look??(other!=null&&!(c.speak||pose==='talk')?Math.sign(other-myX)*(flip?-1:1)*.8:.55*Math.pow(Math.sin(t*.45+ph),3));
+    if(S().anime){if(c.aura)o.aura=c.aura;if(!c.hero&&!c.aura)o.gray=1;if(c.sweat||pose==='scared'||pose==='fight'||pose==='sad')o.sweat=1;}
     if(pose==='walk'||pose==='run'){const run=pose==='run',stp=t*(run?11:6.5);o.step=stp;y-=Math.abs(Math.sin(stp))*(run?22:9);const sw=Math.sin(stp)*(run?.75:.38);
       o.arms=[[.22+sw,.35+(run?.6:0)],[.22-sw,.35+(run?.6:0)]];o.lean=(run?.08:.03)*(c.dx>=0?1:-1)*(flip?-1:1);}
     if(pose==='sit'||pose==='sleep')y+=60;
@@ -318,7 +336,26 @@ function drawCast2(cast,t,i,L,u){if(!cast)return;const speakers=cast.filter(c=>c
     g.save();if(flip){g.translate(x,0);g.scale(-1,1);g.translate(-x,0);}if(rot){g.translate(x,y);g.rotate(rot);g.translate(-x,-y);}figX(x,y,s,o,t);g.restore();});}
 {const _drawCast=drawCast,_cam=cam,_render=window.render,_vig2=vignette;
   drawCast=function(cast,t,i,L,u){return S()?drawCast2(cast,t,i,L,u):_drawCast(cast,t,i,L,u);};
-  cam=function(z,cx,cy,rot=0){const T=window.__T;if(S()&&T!=null&&TL&&SJ){const li=curLine(T),J=(SJ.lines||[])[li]||{};if(J.cam2){const t0=J.cam2at?wordTime(li,J.cam2at):TL.lines[li].s+.5;if(t0!=null){const b=ss(t0-.1,t0+.7,T);z=lerp(z,J.cam2[0]*(z/((J.cam||[1])[0]||1)),b);cx=lerp(cx,J.cam2[1],b);cy=lerp(cy,J.cam2[2],b);}}cx+=Math.sin(T*.7)*7;cy+=Math.cos(T*.53)*6;const k=hitK(T);z*=1+.09*k;cx+=Math.sin(T*73)*20*k;cy+=Math.cos(T*61)*15*k;rot+=Math.sin(T*47)*.012*k;}return _cam(z,cx,cy,rot);};
+// AUTO-DIRECTOR (Michael 2026-11-29: "make it look like these" - his references cut between close-ups, two-shots and wides with
+// constant push-ins). For any story line without its own "cam"/"cam2", the camera frames the action itself:
+// speaker -> big close-up on the face; every 2nd talking line -> over-the-shoulder two-shot; throws/strikes/runs/falls or
+// every 4th line -> wide shot that fits everyone. Each new line is a hard cut; inside a line the camera slowly pushes in.
+// It overrides a line's plain "cam" (old wide framings); "cam2" moves still win. Opt out per line with "wide":1 (keeps "cam") or for a whole script with "director":false.
+function director(li,T){const J=(SJ.lines||[])[li]||{};if(!S().director||J.cam2||J.wide||SJ.director===false)return null;const cast=J.cast;if(!cast||!cast.length)return null;
+  const L=TL.lines[li],u=ss(L.s,L.e,T);
+  const PP=c=>{const s=c.s||.8,x=(c.x??540)+(c.dx||0)*u,y=(c.y??1400)+((c.pose==='sit'||c.pose==='sleep')?60:0);return c.pose==='lie'?{x:x-420*s,hy:y-450,s}:{x,hy:y-795*s,s};};
+  const spk=cast.filter(c=>c.speak||c.pose==='talk'),act=cast.filter(c=>c.act||c.acts);
+  const actStr=c=>(c.act||'')+' '+(c.acts||[]).map(q=>q.act||'').join(' ');
+  const big=act.some(c=>/throw|strike|run|fall|jump/.test(actStr(c))||c.to!=null||c.tx!=null)||cast.some(c=>c.pose==='run'||c.pose==='walk'&&c.dx);
+  const k=li%4;let z,cx,cy,dut=0;const ps=cast.map(PP);
+  if(big||k===3||cast.some(c=>c.pose==='lie')&&!spk.length){const x0=Math.min(...ps.map(p=>p.x)),x1=Math.max(...ps.map(p=>p.x));
+    z=Math.max(1,Math.min(big?1.15:1.3,1000/(x1-x0+460)));cx=(x0+x1)/2;cy=Math.min(...ps.map(p=>p.hy))+340;}
+  else{const f=spk[0]||act[0]||cast[0],p=PP(f);
+    if(k===1&&cast.length>1){const o=cast.filter(c=>c!==f).map(PP).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
+      z=Math.max(1.2,Math.min(1.6,900/(Math.abs(o.x-p.x)+420)));cx=p.x*.62+o.x*.38;cy=Math.min(p.hy,o.hy)+250;}
+    else{z=2.75*Math.sqrt(.8/p.s);cx=p.x;cy=p.hy+150;dut=(li%2?.06:-.06);}}
+  z*=1+.08*u;cx+=Math.sin(T*.5)*10;return[z,cx,cy,dut];}
+  cam=function(z,cx,cy,rot=0){const T=window.__T;if(S()&&T!=null&&TL&&SJ){const li=curLine(T),J=(SJ.lines||[])[li]||{};const D=director(li,T);if(D){z=D[0];cx=D[1];cy=D[2];rot+=D[3]||0;}if(J.cam2){const t0=J.cam2at?wordTime(li,J.cam2at):TL.lines[li].s+.5;if(t0!=null){const b=ss(t0-.1,t0+.7,T);z=lerp(z,J.cam2[0]*(z/((J.cam||[1])[0]||1)),b);cx=lerp(cx,J.cam2[1],b);cy=lerp(cy,J.cam2[2],b);}}cx+=Math.sin(T*.7)*7;cy+=Math.cos(T*.53)*6;const k=hitK(T);z*=1+.09*k;cx+=Math.sin(T*73)*20*k;cy+=Math.cos(T*61)*15*k;rot+=Math.sin(T*47)*.012*k;}return _cam(z,cx,cy,rot);};
   window.render=function(t){window.__T=t;return _render(t);};
   vignette=function(a){_vig2(a);const T=window.__T;if(S()&&T!=null){const k=hitK(T);if(k>.55){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(255,250,235,${(k-.55)*.9})`;g.fillRect(0,0,W,H);g.restore();}}};}
 
@@ -340,3 +377,27 @@ async function flowRender(t){g.setTransform(1,0,0,1,0,0);g.filter='none';const n
     g.beginPath();g.moveTo(540,560);g.lineTo(540,690);g.moveTo(500,600);g.lineTo(580,600);g.stroke();g.font='700 150px CZ';g.fillText('CHOSEN',540,850);g.fillRect(250,880,580,4);g.font='700 44px CZ';g.fillText(SJ.ref||'',540,960);
     g.font='800 46px MS';g.fillStyle='#ffd54a';g.fillText('FOLLOW FOR A BIBLE STORY EVERY DAY',540,1070);g.font='600 44px HG';g.fillStyle='#ddd';g.fillText('Chosen clothing · link in bio',540,1150);g.restore();}}
 {const _r=window.render;window.render=function(t){if(SJ&&SJ.bg){window.__T=t;return flowRender(t);}return _r(t);};}
+
+// ---------- ANIME ACTION look (Michael 2026-11-29 reference: night palette, glowing auras, embers, gray bystanders,
+// sweat drops, dutch-angle close-ups, speed lines on impacts). Only for "style":"anime". Cast flags: "hero":1 keeps full colour,
+// "aura":"evil"|"holy" adds a glow; everyone else is drawn in grays.
+{const _fx=figX;const GR=h=>{let c=String(h).replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);if(isNaN(n))return h;
+  const v=Math.round(((n>>16&255)*.3+(n>>8&255)*.59+(n&255)*.11)*.85+20).toString(16).padStart(2,'0');return '#'+v+v+v;};
+  figX=function(x,y,s,o,t){const ST=S();if(!ST||!ST.anime)return _fx(x,y,s,o,t);
+    if(o.gray){o={...o};for(const k of['robe','mantle','sash','skin','hairCol','beardCol','clothCol','hoodCol','band','hoodie'])if(o[k])o[k]=GR(o[k]);if(!o.skin)o.skin=GR('#d9a27a');}
+    if(o.aura){const ev=o.aura==='evil',col=ev?'rgba(176,70,255,':'rgba(255,214,90,';
+      g.save();g.translate(x,y);g.scale(s,s);g.globalCompositeOperation='lighter';
+      const gl=g.createRadialGradient(0,-560,60,0,-560,640);gl.addColorStop(0,col+'.28)');gl.addColorStop(1,col+'0)');g.fillStyle=gl;g.fillRect(-700,-1250,1400,1300);
+
+      g.restore();for(const bl of[60,22]){g.save();const m=g.getTransform();g.setTransform(m.a,m.b,m.c,m.d,m.e+20000,m.f);g.shadowOffsetX=-20000;g.shadowColor=col+'1)';g.shadowBlur=bl+12*Math.sin(t*9);_fx(x,y,s,o,t);g.restore();}_fx(x,y,s,o,t);}
+    else _fx(x,y,s,o,t);
+    if(o.sweat&&!o.lie){const dx=x+(o.look>=0?112:-112)*s,dy=y-(818+Math.abs(Math.sin(t*2))*10)*s,r=15*s;g.save();g.fillStyle='#bfe6ff';g.strokeStyle=ST.line;g.lineWidth=5*s;
+      g.beginPath();g.moveTo(dx,dy-r*2.4);g.quadraticCurveTo(dx+r*1.2,dy-r*.2,dx,dy+r);g.quadraticCurveTo(dx-r*1.2,dy-r*.2,dx,dy-r*2.4);g.fill();g.stroke();g.restore();}};}
+{const _v=vignette;vignette=function(a){_v(a);const ST=S(),T=window.__T;if(!ST||!ST.anime||T==null)return;g.save();g.setTransform(1,0,0,1,0,0);
+  g.globalCompositeOperation='lighter';
+  for(let i=0;i<46;i++){const sp=60+(i%7)*25,x=((i*263.7)%W)+Math.sin(T*1.3+i)*40,y=H+100-((T*sp+i*131)%(H+250)),r=2.5+(i%4)*1.6,fl=.55+.45*Math.sin(T*7+i*2.3);
+    g.fillStyle=`rgba(255,${120+(i%3)*40},40,${.75*fl})`;g.shadowColor='rgba(255,140,40,1)';g.shadowBlur=14;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  g.globalCompositeOperation='source-over';g.shadowBlur=0;
+  const k=hitK(T);if(k>.12){g.strokeStyle=`rgba(255,255,255,${Math.min(.75,k)})`;g.lineCap='round';for(let i=0;i<70;i++){const an=i*2.399+Math.floor(T*12)*.37,r0=330+(i*53%220);
+    g.lineWidth=2+(i%4)*2;g.beginPath();g.moveTo(W/2+Math.cos(an)*r0,H*.45+Math.sin(an)*r0);g.lineTo(W/2+Math.cos(an)*1500,H*.45+Math.sin(an)*1500);g.stroke();}}
+  g.restore();};}
