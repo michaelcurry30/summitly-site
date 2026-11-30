@@ -15,7 +15,13 @@ const STYLES={
   cine:{line:'#0e0d12',lw:1,cel:.32,cap:'cine',grade:'teal'},
   soft:{line:'#4d3346',lw:.8,cel:.12,cap:'soft',grade:'pastel',blush:1},
   line:{line:'#26221f',lw:1.3,cel:.13,cap:'gold',grade:'bold',mono:1},
-  anime:{line:'#0a0a12',lw:1.4,cel:.34,cap:'cine',grade:'night',director:1,anime:1}};
+  anime:{line:'#0a0a12',lw:1.4,cel:.34,cap:'cine',grade:'night',director:1,anime:1},
+  // action-style channel variants (Michael 2026-11-29: "make my videos look like this from now on"); same look, own colour mood each
+  anime_blue:{line:'#0a0a12',lw:1.4,cel:.34,cap:'glow',grade:'night',director:1,anime:1},
+  anime_gold:{line:'#140c04',lw:1.4,cel:.32,cap:'gold',grade:'amber',director:1,anime:1},
+  anime_ember:{line:'#120606',lw:1.4,cel:.34,cap:'cine',grade:'ember',director:1,anime:1},
+  anime_jade:{line:'#04100c',lw:1.4,cel:.32,cap:'serif',grade:'jade',director:1,anime:1},
+  anime_rose:{line:'#170812',lw:1.3,cel:.3,cap:'soft',grade:'rose',director:1,anime:1}};
 function S(){if(window.__ST!==undefined)return window.__ST;const k=new URLSearchParams(location.search).get('style')||(SJ&&SJ.style);if(!k&&!SJ)return null;return window.__ST=STYLES[k]||null;}
 function shade(hex,k){let c=String(hex).replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);if(isNaN(n))return hex;
   const r=Math.round((n>>16)*(1-k*1.1)),gg=Math.round(((n>>8)&255)*(1-k)),b=Math.round((n&255)*(1-k*.75));return `rgb(${Math.max(0,r)},${Math.max(0,gg)},${Math.max(0,b)})`;}
@@ -192,6 +198,9 @@ function grade(kind){g.save();g.setTransform(1,0,0,1,0,0);
   else if(kind==='paper'){g.globalCompositeOperation='multiply';g.fillStyle='rgba(248,232,200,.4)';g.fillRect(0,0,W,H);g.globalAlpha=.3;g.fillStyle=noise();g.fillRect(0,0,W,H);}
   else if(kind==='pastel'){g.globalCompositeOperation='soft-light';g.fillStyle='rgba(180,150,255,.25)';g.fillRect(0,0,W,H);}
   else if(kind==='night'){const vg=g.createRadialGradient(W/2,H*.45,H*.3,W/2,H*.5,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(5,5,30,.5)');g.fillStyle=vg;g.fillRect(0,0,W,H);}
+  else if(kind==='amber'||kind==='ember'||kind==='jade'||kind==='rose'){const C={amber:'rgba(255,170,60,.32)',ember:'rgba(255,70,40,.3)',jade:'rgba(40,200,160,.28)',rose:'rgba(255,110,190,.28)'}[kind];
+    g.globalCompositeOperation='soft-light';g.fillStyle=C;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+    const vg=g.createRadialGradient(W/2,H*.45,H*.3,W/2,H*.5,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,5,20,.5)');g.fillStyle=vg;g.fillRect(0,0,W,H);}
   else if(kind==='warm'){g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,170,70,.25)';g.fillRect(0,0,W,H);}
   
   g.restore();}
@@ -352,8 +361,8 @@ function director(li,T){const J=(SJ.lines||[])[li]||{};if(!S().director||J.cam2|
     z=Math.max(1,Math.min(big?1.15:1.3,1000/(x1-x0+460)));cx=(x0+x1)/2;cy=Math.min(...ps.map(p=>p.hy))+340;}
   else{const f=spk[0]||act[0]||cast[0],p=PP(f);
     if(k===1&&cast.length>1){const o=cast.filter(c=>c!==f).map(PP).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
-      z=Math.max(1.2,Math.min(1.6,900/(Math.abs(o.x-p.x)+420)));cx=p.x*.62+o.x*.38;cy=Math.min(p.hy,o.hy)+250;}
-    else{z=2.75*Math.sqrt(.8/p.s);cx=p.x;cy=p.hy+150;dut=(li%2?.06:-.06);}}
+      z=Math.max(1.1,Math.min(1.4,900/(Math.abs(o.x-p.x)+420)));cx=p.x*.62+o.x*.38;cy=Math.min(p.hy,o.hy)+250;}
+    else{z=1.75*Math.sqrt(.8/p.s);cx=p.x;cy=p.hy+300;dut=(li%2?.045:-.045);}}
   z*=1+.08*u;cx+=Math.sin(T*.5)*10;return[z,cx,cy,dut];}
   cam=function(z,cx,cy,rot=0){const T=window.__T;if(S()&&T!=null&&TL&&SJ){const li=curLine(T),J=(SJ.lines||[])[li]||{};const D=director(li,T);if(D){z=D[0];cx=D[1];cy=D[2];rot+=D[3]||0;}if(J.cam2){const t0=J.cam2at?wordTime(li,J.cam2at):TL.lines[li].s+.5;if(t0!=null){const b=ss(t0-.1,t0+.7,T);z=lerp(z,J.cam2[0]*(z/((J.cam||[1])[0]||1)),b);cx=lerp(cx,J.cam2[1],b);cy=lerp(cy,J.cam2[2],b);}}cx+=Math.sin(T*.7)*7;cy+=Math.cos(T*.53)*6;const k=hitK(T);z*=1+.09*k;cx+=Math.sin(T*73)*20*k;cy+=Math.cos(T*61)*15*k;rot+=Math.sin(T*47)*.012*k;}return _cam(z,cx,cy,rot);};
   window.render=function(t){window.__T=t;return _render(t);};

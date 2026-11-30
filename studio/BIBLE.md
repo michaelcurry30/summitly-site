@@ -12,11 +12,11 @@ Store (bio link): https://wearchosenclothing.com
 ## Channels (each has its own series so no two channels tell the same story)
 | channel | Metricool blogId | id prefix | "style" (REQUIRED) | series (pick stories ONLY from this list's theme) |
 |---|---|---|---|---|
-| Rep Atlas (YT + IG rep_atlas) | 8097005 | br | bold | Old Testament heroes: David, Daniel, Joseph, Gideon, Samson, Elijah, Jonah, Joshua, Nehemiah |
-| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | gold | Miracles of Jesus (Gospels) |
-| animatedstickhabit (YT + IG) | 7993679 | bk | story | Parables and teachings of Jesus |
-| What If Daily (YT + IG whatif.daily.3d) | 7996103 | bw | cine | Beginnings: Creation, Eden, Noah, Babel, Abraham, Isaac, Jacob, Moses and the Exodus |
-| Satisfy Lab (YT + IG satisfylabasmr_1) | 8048779 | bt | soft | Women of faith and the early church: Ruth, Esther, Hannah, Deborah, Mary, Martha, Acts, Paul |
+| Rep Atlas (YT + IG rep_atlas) | 8097005 | br | anime_ember | Old Testament heroes: David, Daniel, Joseph, Gideon, Samson, Elijah, Jonah, Joshua, Nehemiah |
+| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | anime_gold | Miracles of Jesus (Gospels) |
+| animatedstickhabit (YT + IG) | 7993679 | bk | anime_jade | Parables and teachings of Jesus |
+| What If Daily (YT + IG whatif.daily.3d) | 7996103 | bw | anime_blue | Beginnings: Creation, Eden, Noah, Babel, Abraham, Isaac, Jacob, Moses and the Exodus |
+| Satisfy Lab (YT + IG satisfylabasmr_1) | 8048779 | bt | anime_rose | Women of faith and the early church: Ruth, Esther, Hannah, Deborah, Mary, Martha, Acts, Paul |
 Check the LOG below and never repeat a story already told on any channel.
 
 ## Bible accuracy (most important rule)
@@ -27,6 +27,16 @@ Check the LOG below and never repeat a story already told on any channel.
 
 ## Script (<id>.json) — copy studio/nytoon/bs01.json as the model
 `{"id","style":"<channel style from the table>","voice":"am_michael","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}`
+ACTION STYLE (Michael 2026-11-29: "make my videos look like this from now on", after approving the David vs Goliath sample
+studio/nytoon/zz02.json): every channel uses an anime_* style (table above): glowing auras, embers, gray bystanders, sweat drops,
+auto camera (medium close-ups on the speaker, two-shots, wides, tilted angles, hard cuts) - NOT too close (Michael: "don't zoom that close").
+In every script:
+- "hero":1 on the main good character of the line (keeps full colour); everyone else is drawn gray automatically.
+- "aura":"holy" on God's people at their big moment (gold glow), "aura":"evil" on the villain/enemy (purple glow). Not on ordinary people.
+- TALKING: when a character speaks, make that line their exact words (WEB) and add "voice" for that character: young man am_puck,
+  villain/giant/king am_onyx, older man bm_george, Jesus am_adam, woman af_heart, young woman af_bella, angel/God's voice bm_fable.
+  The narrator (script "voice", am_michael) tells the rest. Aim for 3-5 spoken lines per video. Mark the speaker "speak":1.
+- No "cam" on story lines (the engine frames shots itself); "cam2" only for a deliberate move. Model script: studio/nytoon/zz02.json.
 Styles: bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
 story = sepia storybook paper, serif captions with the spoken word highlighted; cine = dark teal-orange cinematic, white caps + gold script line;
 soft = pastel + sparkles, coloured pill captions. Captions emphasise capitalised names (God, David...) automatically; to choose the
@@ -89,7 +99,7 @@ Formats that win on Shorts: stakes in numbers ("300 vs an army"), shocking contr
 "nobody tells you" curiosity, a question the viewer must answer. Keep every claim true to the text (check the passage).
 Once a channel uses up its rows, write new ones in the same style and add them here.
 
-### Rep Atlas (bold)
+### Rep Atlas (anime_ember)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | 300 men vs an army too big to count | God cut his army from 32,000 to 300. On purpose. | Judges 7 | Would you go with 300? 🙋 or 😬 |
@@ -102,7 +112,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | Sold by his brothers. Ruled Egypt. | His own brothers sold him as a slave. | Genesis 37-45 | Could you forgive like Joseph? 🤝 |
 | A sword in one hand, a brick in the other | They rebuilt the whole city wall in 52 days. Under threat. | Nehemiah 4-6 | What are you building right now? 🏗️ |
 
-### Focus Forge (gold)
+### Focus Forge (anime_gold)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | Dead 4 days. Then Jesus said 3 words. | "Lazarus, come out!" | John 11 | Type AMEN if you believe 🙏 |
@@ -116,7 +126,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | She touched his clothes and was healed | Twelve years sick. One touch. | Mark 5:25-34 | What would you reach out for? ✋ |
 | The stone was rolled away | The tomb was sealed. Guards outside. Three days later... | Matthew 28 | Do you believe he rose? ✝️ |
 
-### animatedstickhabit (story)
+### animatedstickhabit (anime_jade)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | The day Jesus flipped the tables | He made a whip. And the tables went flying. | John 2:13-17 | Did you know Jesus did this? 😳 |
@@ -129,7 +139,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | He built bigger barns. He died that night. | He said: relax, eat, drink, be merry. God said: tonight. | Luke 12:13-21 | What are you storing up? 🏚️ |
 | Two men prayed. Only one went home right with God. | One bragged. One couldn't even look up. | Luke 18:9-14 | Which prayer sounds like yours? 🙏 |
 
-### What If Daily (cine)
+### What If Daily (anime_blue)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | She looked back once. Pillar of salt. | Fire fell from the sky. They were told: don't look back. | Genesis 19 | Would you have looked back? 👀 |
@@ -143,7 +153,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | 40 days on a mountain. They made a golden calf. | Moses came down... and smashed the stone tablets. | Exodus 32 | Why do we forget so fast? 🐂 |
 | A baby in a basket on the river | Pharaoh ordered every baby boy thrown in the Nile. One mother had a plan. | Exodus 2 | Would you be that brave? 🧺 |
 
-### Satisfy Lab (soft)
+### Satisfy Lab (anime_rose)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | Singing at midnight. Then the prison shook. | Beaten. Chained. And they started singing. | Acts 16:16-34 | Could you praise in your worst night? 🎶 |
