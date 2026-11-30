@@ -13,7 +13,7 @@ Store (bio link): https://wearchosenclothing.com
 | channel | Metricool blogId | id prefix | "style" (REQUIRED) | series (pick stories ONLY from this list's theme) |
 |---|---|---|---|---|
 | Rep Atlas (YT + IG rep_atlas) | 8097005 | br | bold | Old Testament heroes: David, Daniel, Joseph, Gideon, Samson, Elijah, Jonah, Joshua, Nehemiah |
-| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | line | Miracles of Jesus (Gospels) |
+| Focus Forge (YT + IG focusforge_3030) | 7858926 | bf | gold | Miracles of Jesus (Gospels) |
 | animatedstickhabit (YT + IG) | 7993679 | bk | story | Parables and teachings of Jesus |
 | What If Daily (YT + IG whatif.daily.3d) | 7996103 | bw | cine | Beginnings: Creation, Eden, Noah, Babel, Abraham, Isaac, Jacob, Moses and the Exodus |
 | Satisfy Lab (YT + IG satisfylabasmr_1) | 8048779 | bt | soft | Women of faith and the early church: Ruth, Esther, Hannah, Deborah, Mary, Martha, Acts, Paul |
@@ -27,7 +27,7 @@ Check the LOG below and never repeat a story already told on any channel.
 
 ## Script (<id>.json) — copy studio/nytoon/bs01.json as the model
 `{"id","style":"<channel style from the table>","voice":"am_michael","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}`
-Styles: line = white line-art people (no skin/robe colours, thick dark outlines) on bright painted scenery + gold word-pop captions (Michael's 2nd reference clip, 2026-11-29; Focus Forge); bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
+Styles: bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
 story = sepia storybook paper, serif captions with the spoken word highlighted; cine = dark teal-orange cinematic, white caps + gold script line;
 soft = pastel + sparkles, coloured pill captions. Captions emphasise capitalised names (God, David...) automatically; to choose the
 emphasised words yourself add `"hl":["giant","faith"]` to a line. with 8-10 lines, ~30-40 s (see GROWTH RULES under Posting):
@@ -47,15 +47,6 @@ ACTION + TALKING (Michael 2026-11-28: "talk with their mouths moving, more actio
 - Use pose "walk" with "dx" for people moving across the screen. Everyone blinks and breathes automatically.
 - Full example with all of this: studio/nytoon/bs01b.json (David throws the stone on "slung", it lands on "struck", Goliath falls on "fell").
 No JS to write: every id without its own function uses the generic story() engine. Never edit bible.html, bible_eps.js or bible_story.js in a scheduled run.
-
-
-CAMERA + BUBBLES (Michael 2026-11-29: "I want it exactly like these" - his references cut between close-ups, two-shots and wides):
-- The engine now directs the camera itself for every story line: talking character -> big face close-up; every 2nd talking line ->
-  two-shot; throw/strike/run/fall lines and every 4th line -> wide shot fitting everyone; hard cut on every new line + slow push-in.
-  So DON'T write "cam" on story lines any more (it is ignored). Use "cam2" only for a deliberate move inside a line (e.g. tilt up to Goliath),
-  or "wide":1 on a line that must keep a plain wide framing. Put the speaker of each line in "cast" with "speak":1 so the close-up finds them.
-- Spoken quotes: add "say":"Lazarus, come out!" (max ~5 words) to the line where it's said -> comic speech bubble pops at the top. 1-3 per video,
-  only for the most quotable words of the passage (WEB wording).
 
 ## Pipeline (studio/nytoon/, server: `cd studio && python3 -m http.server 8766 &`)
 1. `python3 vo.py <id> && python3 align.py <id>`
@@ -111,7 +102,7 @@ Once a channel uses up its rows, write new ones in the same style and add them h
 | Sold by his brothers. Ruled Egypt. | His own brothers sold him as a slave. | Genesis 37-45 | Could you forgive like Joseph? 🤝 |
 | A sword in one hand, a brick in the other | They rebuilt the whole city wall in 52 days. Under threat. | Nehemiah 4-6 | What are you building right now? 🏗️ |
 
-### Focus Forge (line)
+### Focus Forge (gold)
 | title | opener (first 2 s) | ref | Q |
 |---|---|---|---|
 | Dead 4 days. Then Jesus said 3 words. | "Lazarus, come out!" | John 11 | Type AMEN if you believe 🙏 |
