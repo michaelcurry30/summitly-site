@@ -410,3 +410,22 @@ async function flowRender(t){g.setTransform(1,0,0,1,0,0);g.filter='none';const n
   const k=hitK(T);if(k>.12){g.strokeStyle=`rgba(255,255,255,${Math.min(.75,k)})`;g.lineCap='round';for(let i=0;i<70;i++){const an=i*2.399+Math.floor(T*12)*.37,r0=330+(i*53%220);
     g.lineWidth=2+(i%4)*2;g.beginPath();g.moveTo(W/2+Math.cos(an)*r0,H*.45+Math.sin(an)*r0);g.lineTo(W/2+Math.cos(an)*1500,H*.45+Math.sin(an)*1500);g.stroke();}}
   g.restore();};}
+
+// ---------- REALISM pass for the anime_* styles (Michael 2026-11-30: "make the videos look more realistic"):
+// depth-of-field blur on the scenery, contact shadows under feet, warm key light from the top-left with cool shadow
+// side, bloom on bright areas, fine film grain. Cartoon drawing stays; the lighting is what reads as "real".
+{const _sc=scene;scene=function(name,t,L){const ST=S();if(!ST||!ST.anime)return _sc(name,t,L);g.save();g.filter='blur(2.2px) saturate(1.08)';_sc(name,t,L);g.restore();};
+ const _f2=figX;figX=function(x,y,s,o,t){const ST=S();if(ST&&ST.anime&&!o.lie&&!o.angel){g.save();const sh=g.createRadialGradient(x,y+6*s,10*s,x,y+6*s,190*s);
+   sh.addColorStop(0,'rgba(0,0,10,.45)');sh.addColorStop(1,'rgba(0,0,10,0)');g.fillStyle=sh;g.beginPath();g.ellipse(x,y+6*s,190*s,38*s,0,0,7);g.fill();g.restore();}
+   return _f2(x,y,s,o,t);};
+ const GN=document.createElement('canvas');GN.width=256;GN.height=256;{const q=GN.getContext('2d'),im=q.createImageData(256,256);
+   for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}q.putImageData(im,0,0);}
+ const _v2=vignette;vignette=function(a){const ST=S(),T=window.__T;if(ST&&ST.anime&&T!=null){g.save();g.setTransform(1,0,0,1,0,0);
+   // bloom
+   g.globalCompositeOperation='screen';g.globalAlpha=.22;g.filter='blur(22px) brightness(1.15)';g.drawImage(g.canvas,0,0);g.filter='none';
+   // key light top-left, cool shadow bottom-right
+   g.globalAlpha=1;g.globalCompositeOperation='soft-light';const kl=g.createLinearGradient(0,0,W,H);kl.addColorStop(0,'rgba(255,236,200,.55)');kl.addColorStop(.55,'rgba(128,128,128,0)');kl.addColorStop(1,'rgba(20,30,80,.55)');g.fillStyle=kl;g.fillRect(0,0,W,H);
+   // film grain
+   g.globalCompositeOperation='overlay';g.globalAlpha=.07;const ox=(T*997|0)%256,oy=(T*571|0)%256;g.translate(-ox,-oy);g.fillStyle=g.createPattern(GN,'repeat');g.fillRect(0,0,W+256,H+256);
+   g.restore();}
+   _v2(a);};}

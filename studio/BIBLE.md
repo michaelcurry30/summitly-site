@@ -36,6 +36,8 @@ In every script:
 - TALKING: when a character speaks, make that line their exact words (WEB) and add "voice" for that character: young man am_puck,
   villain/giant/king am_onyx, older man bm_george, Jesus am_adam, woman af_heart, young woman af_bella, angel/God's voice bm_fable.
   The narrator (script "voice", am_michael) tells the rest. Aim for 3-5 spoken lines per video. Mark the speaker "speak":1.
+- REALISM (Michael 2026-11-30): the anime_* styles add depth-of-field blur, contact shadows, key light, bloom and film grain automatically.
+  Prefer real places over plain backdrops (hills, desert, city, temple, sea, night...) and keep characters on the ground line.
 - No "cam" on story lines (the engine frames shots itself); "cam2" only for a deliberate move. Model script: studio/nytoon/zz02.json.
 Styles: bold = bright colours, thick lines, white caps + glowing keyword; gold = golden-sunset grade, gold word-pop captions;
 story = sepia storybook paper, serif captions with the spoken word highlighted; cine = dark teal-orange cinematic, white caps + gold script line;
@@ -66,7 +68,7 @@ No JS to write: every id without its own function uses the generic story() engin
 5. `ffmpeg -i out/<id>_v.mp4 -i out/<id>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../media/bible/<id>.mp4`
 
 ## Posting (Metricool createScheduledPost)
-3 cartoon videos a day per channel (Michael 2026-11-28): 09:00 morning, 16:00 afternoon, 19:30 evening. No 3D/Flow videos (Michael keeps his computer off; FLOW.md is retired). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
+4 videos a day per channel (Michael 2026-11-30: "4 instead of three, I am in a rush to get views"): 09:00 morning, 12:30 midday, 16:00 afternoon, 19:30 evening. No 3D/Flow videos (Michael keeps his computer off; FLOW.md is retired). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
 Media: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commit sha>/media/bible/<id>.mp4
 Caption: `<hook without *> ✝️` · blank · one line with the verse reference and a question for comments (e.g. "1 Samuel 17. What giant are you facing?") · blank ·
 `✝️ Wear your faith: Chosen clothing → link in bio` · blank · hashtags: Instagram EXACTLY 4-5 (Instagram's hard limit is 5 since Dec 2025): #biblestory #jesus #faith #christian + one story tag (#davidandgoliath). YouTube caption: #shorts #bible #biblestory (YouTube shows the first 3 above the title).
