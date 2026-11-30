@@ -1,0 +1,10 @@
+{"id":"f3d01","voice":"am_adam","speed":1.05,"lines":[
+{"vo":"Dead four days. Then Jesus said three words.","set":"cave","cast":[{"c":"JESUS","x":-1.4,"z":0,"face":"LAZARUS","anim":"point","at":"three"},{"c":"MARY","x":-2.6,"z":0.6,"ry":20},{"c":"LAZARUS","x":1.2,"z":-4.4,"anim":"idle"}],"shot":"close","on":"JESUS","fx":["glow"]},
+{"vo":"Lord, if you would have been here, my brother wouldn't have died.","voice":"af_heart","set":"town","cast":[{"c":"MARTHA","x":0.4,"z":0,"face":"JESUS","speak":1,"anim":"sad"},{"c":"JESUS","x":-0.7,"z":0.3,"face":"MARTHA"}],"shot":"medium","on":"MARTHA"},
+{"vo":"Jesus wept.","set":"town","cast":[{"c":"JESUS","x":0,"z":0,"anim":"sad"},{"c":"MARY","x":-1,"z":-0.4,"anim":"sad"},{"c":"CROWD","x":1.4,"z":-1},{"c":"CROWD2","x":2.3,"z":-1.4}],"shot":"close","on":"JESUS"},
+{"vo":"He came to the tomb. A cave, with a stone across the entrance.","set":"cave","cast":[{"c":"JESUS","x":-3,"z":2,"dx":1.4,"dz":-1.2},{"c":"MARY","x":-4.2,"z":2.4,"dx":1.2,"dz":-1}],"shot":"wide"},
+{"vo":"Take away the stone.","voice":"am_eric","set":"cave","cast":[{"c":"JESUS","x":-1.4,"z":0,"face":"LAZARUS","speak":1,"anim":"point"},{"c":"MAN","x":2.2,"z":-3,"ry":-90},{"c":"MAN2","x":3.4,"z":-3.2,"ry":-90},{"c":"LAZARUS","x":40,"z":40}],"shot":"medium","on":"JESUS","fx":["roll"],"hit":"stone"},
+{"vo":"Lazarus, come out!","voice":"am_eric","set":"cave","cast":[{"c":"JESUS","x":-1.4,"z":0,"face":"LAZARUS","speak":1,"anim":"point"},{"c":"LAZARUS","x":40,"z":40}],"shot":"low","on":"JESUS","fx":["glow","flash","shake"],"hit":"out"},
+{"vo":"And the man who had been dead came out, wrapped in grave clothes.","set":"cave","cast":[{"c":"LAZARUS","x":1.2,"z":-4.2,"dx":0,"dz":2.6},{"c":"MARY","x":-2.4,"z":0.8,"anim":"cheer","at":"came"},{"c":"JESUS","x":-1.4,"z":0,"face":"LAZARUS"}],"shot":"wide","fx":["roll"]},
+{"vo":"Dead four days. Three words. That is the power of Jesus.","set":"cave","cast":[{"c":"JESUS","x":-1.4,"z":0,"ry":20,"anim":"nod"},{"c":"LAZARUS","x":1.2,"z":-1.6,"face":"JESUS"},{"c":"MARY","x":-2.4,"z":0.8,"anim":"cheer"}],"shot":"medium","on":"JESUS","fx":["glow"]}
+]}

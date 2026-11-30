@@ -67,6 +67,28 @@ No JS to write: every id without its own function uses the generic story() engin
 4. `python3 bible_sfx.py <id> && python3 ../bhc/sound.py "$(cat out/<id>_sfx.json)" out/<id>.wav out/<id>_vo.wav`
 5. `ffmpeg -i out/<id>_v.mp4 -i out/<id>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../media/bible/<id>.mp4`
 
+## 3D VIDEOS (Michael 2026-11-30: "I want the videos like this on all channels" - replaces the cartoon pipeline)
+Realistic 3D humans (motion-captured bodies, Bible clothing, faces with eyes/nose/lips, real fingers), real 3D sets with sun + shadows,
+bold 2-word captions (white + coloured last word), CHOSEN end card. Format: "you are there" storytelling or the story told dramatically,
+characters SPEAK their exact WEB words in their own voices. Examples: studio/nytoon/jx02 (Jericho, custom), studio/nytoon/f3d01.json (Lazarus, generic).
+Setup once per run: `npm install three@0.160.0 --no-save --prefix studio/three3d` (models are in studio/three3d/models). Server on :8766 as usual.
+Script studio/nytoon/<id>.json (id = channel prefix + "3d" + 2 digits, e.g. br3d02, bf3d02, bk3d01, bw3d01, bt3d01):
+{"id","voice":"am_adam","speed":1.05,"lines":[ 8-10 lines, 25-35 s ]}. Each line:
+- "vo": narration, or a character's exact words with "voice" (Jesus am_eric, woman af_heart, young woman af_bella, villain/king am_onyx,
+  older man bm_george, young man am_puck, angel/God bm_fable). Narrator = script voice am_adam (voice 2, Michael's pick).
+- "set": desert | hills | field | town | house | sea | boat | temple | palace | cave | mountain | river | prison. Add "night":1 for night.
+- "cast": [{"c":NAME,"x":m,"z":m,"ry":deg or "face":OTHER_NAME,"anim":..., "at":"word", "dx","dz" (walk by metres), "speak":1}].
+  NAMES (costumes ready): JESUS DAVID GOLIATH MOSES NOAH ABRAHAM PETER PAUL JOHN DISCIPLE MARY MARTHA WOMAN RAHAB ESTHER RUTH HANNAH GIRL BOY
+  LAZARUS DANIEL JONAH ELIJAH SAMSON JOSEPH KING PHARAOH SOLDIER PRIEST PHARISEE SHEPHERD MAN MAN2 ELDER ANGEL CROWD (CROWD2, SOLDIER2... for more).
+  anim: idle walk run nod no sad fear sneak cheer point fall talk. "at":"word" starts it on that spoken word. Keep cast 1-5 per line, x -4..4, z -5..3.
+  On "boat" stand on the deck (x -2.5..2.5, z -.6..6). On "cave" the tomb mouth is at x 1.2, z -4.4.
+- "shot": wide | medium | close | low | high | aerial, "on": NAME to frame. Cut shot types often (close for speakers).
+- "fx": glow (light from heaven on the speaker), flash, shake, storm (boat/sea), rain, stone (cast[0] throws at cast[1]), roll (tomb stone). "hit":"word".
+Pipeline: `python3 vo.py <id> && python3 align.py <id>`; stills `node st.mjs "b3d.html?ep=<id>" 1.5,<mid>,<mid>,<end> x` and LOOK at them
+(faces visible, nobody blocking the camera, right set); render `node st.mjs "b3d.html?ep=<id>" render out/<id>_v.mp4` (~10 min);
+mux `ffmpeg -i out/<id>_v.mp4 -i out/<id>_vo.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart ../../media/bible/<id>.mp4`.
+Post exactly as "Posting" (with #Jesus). If a 3D render fails twice, make that slot's video with the cartoon pipeline instead so no slot stays empty.
+
 ## Posting (Metricool createScheduledPost)
 4 videos a day per channel (Michael 2026-11-30: "4 instead of three, I am in a rush to get views"): 09:00 morning, 12:30 midday, 16:00 afternoon, 19:30 evening. No 3D/Flow videos (Michael keeps his computer off; FLOW.md is retired). America/Chicago. YouTube + Instagram only (never TikTok/Facebook). autoPublish true.
 Media: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commit sha>/media/bible/<id>.mp4
