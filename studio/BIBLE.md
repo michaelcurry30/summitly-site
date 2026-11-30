@@ -26,7 +26,7 @@ Check the LOG below and never repeat a story already told on any channel.
 - No denominational arguments, no politics, no mocking anyone. Respectful, hopeful tone.
 
 ## Script (<id>.json) — copy studio/nytoon/bs01.json as the model
-`{"id","style":"<channel style from the table>","voice":"am_michael","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}`
+`{"id","style":"<channel style from the table>","voice":"am_adam","speed":1.0,"ref":"1 SAMUEL 17","hook":"... *one* word starred","lines":[...]}`
 ACTION STYLE (Michael 2026-11-29: "make my videos look like this from now on", after approving the David vs Goliath sample
 studio/nytoon/zz02.json): every channel uses an anime_* style (table above): glowing auras, embers, gray bystanders, sweat drops,
 auto camera (medium close-ups on the speaker, two-shots, wides, tilted angles, hard cuts) - NOT too close (Michael: "don't zoom that close").
@@ -34,8 +34,8 @@ In every script:
 - "hero":1 on the main good character of the line (keeps full colour); everyone else is drawn gray automatically.
 - "aura":"holy" on God's people at their big moment (gold glow), "aura":"evil" on the villain/enemy (purple glow). Not on ordinary people.
 - TALKING: when a character speaks, make that line their exact words (WEB) and add "voice" for that character: young man am_puck,
-  villain/giant/king am_onyx, older man bm_george, Jesus am_adam, woman af_heart, young woman af_bella, angel/God's voice bm_fable.
-  The narrator (script "voice", am_michael) tells the rest. Aim for 3-5 spoken lines per video. Mark the speaker "speak":1.
+  villain/giant/king am_onyx, older man bm_george, Jesus am_eric, woman af_heart, young woman af_bella, angel/God's voice bm_fable.
+  The narrator (script "voice", am_adam = voice 2, Michael picked it 2026-11-30) tells the rest. Aim for 3-5 spoken lines per video. Mark the speaker "speak":1.
 - REALISM (Michael 2026-11-30): the anime_* styles add depth-of-field blur, contact shadows, key light, bloom and film grain automatically.
   Prefer real places over plain backdrops (hills, desert, city, temple, sea, night...) and keep characters on the ground line.
 - No "cam" on story lines (the engine frames shots itself); "cam2" only for a deliberate move. Model script: studio/nytoon/zz02.json.
