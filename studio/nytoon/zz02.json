@@ -1,0 +1,11 @@
+{"id":"zz02","voice":"am_michael","speed":1.05,"ref":"1 SAMUEL 17","style":"anime","lines":[
+{"vo":"A teenager. A sling. A nine-foot giant.","scene":"night","title":"1 SAMUEL 17","cast":[{"c":"GOLIATH","x":700,"s":1.12,"pose":"fight","aura":"evil","act":"shout","at":"giant"},{"c":"DAVID","x":250,"s":0.74,"pose":"stand","hero":1}],"hit":"giant"},
+{"vo":"Choose a man for yourselves, and let him come down to me!","voice":"am_onyx","scene":"night","cast":[{"c":"GOLIATH","x":620,"s":1.12,"pose":"fight","aura":"evil","speak":1,"acts":[{"act":"strike","at":"down"}]}],"hit":"down"},
+{"vo":"For forty days, the whole army of Israel shook with fear.","scene":"night","cast":[{"c":"KING","x":360,"s":0.8,"pose":"scared","act":"shake","at":"fear"},{"c":"SOLDIER","x":700,"s":0.78,"pose":"scared","act":"recoil","at":"shook"}]},
+{"vo":"Who is this Philistine, that he should defy the armies of the living God?","voice":"am_puck","scene":"night","cast":[{"c":"DAVID","x":420,"s":0.8,"pose":"talk","hero":1,"aura":"holy","speak":1,"act":"point","at":"living"},{"c":"SOLDIER","x":800,"s":0.76,"pose":"sad","flip":true}],"hit":"God"},
+{"vo":"Am I a dog, that you come to me with sticks?","voice":"am_onyx","scene":"night","cast":[{"c":"GOLIATH","x":600,"s":1.12,"pose":"fight","aura":"evil","speak":1,"act":"shout","at":"dog"}],"hit":"dog"},
+{"vo":"You come to me with a sword. But I come to you in the name of the Lord!","voice":"am_puck","scene":"night","cast":[{"c":"DAVID","x":540,"s":0.8,"pose":"point","hero":1,"aura":"holy","speak":1,"acts":[{"act":"raise","at":"Lord"}]}],"hit":"Lord"},
+{"vo":"David ran toward the giant, and slung one stone.","scene":"night","cast":[{"c":"DAVID","x":240,"s":0.72,"pose":"stand","hero":1,"aura":"holy","act":"throw","at":"slung","to":"stone","tx":800,"ty":480},{"c":"GOLIATH","x":830,"s":1.08,"pose":"fight","flip":true,"aura":"evil"}],"hit":"stone"},
+{"vo":"It sank into his forehead, and the giant fell on his face.","scene":"night","cast":[{"c":"GOLIATH","x":620,"s":1.08,"pose":"fight","aura":"evil","acts":[{"act":"recoil","at":"sank"},{"act":"fall","at":"fell"}]}],"hit":"fell"},
+{"vo":"The battle belongs to the Lord. All it took was a teenager, a sling, and a nine-foot giant.","scene":"night","cast":[{"c":"DAVID","x":540,"s":0.85,"pose":"raise","hero":1,"aura":"holy","act":"cheer","at":"Lord"}],"fx":["rays"]}
+]}
