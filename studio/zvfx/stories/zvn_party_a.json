@@ -1,0 +1,14 @@
+{"id":"zvn_party_a","voice":"am_michael","speed":1.08,"lines":[
+ {"text":"Everyone at this party thought they had the best fit.","clip":"media/zevra/flow/p1.mp4","from":0.0},
+ {"text":"Then he walked in.","clip":"media/zevra/flow/p1.mp4","from":2.6},
+ {"text":"The whole room went quiet.","img":"media/zevra/img/party.png"},
+ {"text":"One girl couldn't even hold it in.","clip":"media/zevra/flow/p1.mp4","from":5.0},
+ {"text":"But the loudest guy there wasn't impressed.","img":"media/zevra/img/rival.png"},
+ {"text":"He said his plain grey fit was cleaner.","clip":"media/zevra/flow/p2.mp4","from":0.3},
+ {"text":"Big mistake.","clip":"media/zevra/flow/p2.mp4","from":5.4},
+ {"text":"One slip. One orange soda. Game over.","clip":"media/zevra/flow/p3.mp4","from":0.4},
+ {"text":"The whole party lost it.","clip":"media/zevra/flow/p3.mp4","from":5.4},
+ {"text":"And the next time we saw him? He was wearing ZEVRA too.","clip":"media/zevra/flow/p4.mp4","from":0.6},
+ {"text":"Some people just wear clothes. Others move different.","img":"media/zevra/img/spotlight.png"},
+ {"text":"Get your fit at zevraathletics dot store.","clip":"media/zevra/flow/p4.mp4","from":3.8,"caption":"GET YOUR FIT @ ZEVRAATHLETICS.STORE"}
+]}
