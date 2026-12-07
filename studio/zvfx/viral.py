@@ -14,7 +14,10 @@ spec = {
   "accent": ["ZEVRA", "$41"],                 # words drawn in red
   "satisfying": false                         # true: no word captions
 }
-Effects: slow push-in on every clip, zoom punch + camera shake + bass boom on each punch,
+DEFAULT "seamless": true (Michael 2026-12-06): no hook box, no end text, no flashes/zooms/shakes/bar,
+hard-cut join so clips made with Flow Frames-to-Video (clip 2 starts on clip 1's last frame) play as ONE shot.
+Only word-by-word captions + a small corner watermark are added. "seamless": false enables the old effects:
+slow push-in on every clip, zoom punch + camera shake + bass boom on each punch,
 white flash + whoosh on every cut, word-by-word pop captions (accent words red), hook, end text,
 corner watermark, thin red progress bar, loudness -14 LUFS. 1080x1920, 30 fps.
 """
@@ -22,7 +25,7 @@ import json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "anton.ttf")
-W, H, FPS, XF = 1080, 1920, 30, 0.15
+W, H, FPS = 1080, 1920, 30
 RED = "&H001F3BFF"  # #FF3B1F in ASS BGR
 
 
@@ -104,6 +107,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main(spec_path):
     sp = json.load(open(spec_path))
     clips = sp["clips"]
+    seam = sp.get("seamless", True)
+    XF = 0.0 if seam else 0.15
     for c in clips:
         c.setdefault("in", 0.0)
         c.setdefault("out", dur(c["path"]) - 0.05)
@@ -134,12 +139,16 @@ def main(spec_path):
         L = lens[i]
         fc.append(f"[{i}:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,setpts=PTS-STARTPTS[c{i}]")
     prev = "c0"
-    for i in range(1, len(clips)):
-        off = round(starts[i], 3)
-        fc.append(f"[{prev}][c{i}]xfade=transition=fadewhite:duration={XF}:offset={off}[j{i}]")
-        prev = f"j{i}"
+    if seam and len(clips) > 1:
+        fc.append("".join(f"[c{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[j]"); prev = "j"
+    else:
+        for i in range(1, len(clips)):
+            off = round(starts[i], 3)
+            fc.append(f"[{prev}][c{i}]xfade=transition=fadewhite:duration={XF}:offset={off}[j{i}]")
+            prev = f"j{i}"
     # zoom: slow push-in + decaying punch; shake on punch
-    z = f"(1+0.06*t/{total:.3f}"
+    z = "(1" if seam else f"(1+0.06*t/{total:.3f}"
+    if seam: punches = []
     shx, shy = "0", "0"
     for p in punches:
         z += f"+if(gte(t,{p:.3f}),0.16*exp(-(t-{p:.3f})*5),0)"
@@ -152,17 +161,20 @@ def main(spec_path):
     ass_ig = os.path.join(tmp, "ig.ass")
     open(ass_ig, "w").write(build_ass(words, sp.get("hook"), sp.get("end_ig"), total, sp.get("accent", ["ZEVRA"])))
     wm = "drawtext=fontfile=%s:text='zevraathletics.store':fontsize=34:fontcolor=white@0.55:x=w-text_w-36:y=h-text_h-70" % FONT
-    bar = f"color=c=0xFF3B1F:s={W}x10:r={FPS}:d={total:.3f}[pb];[base][pb]overlay=x='-{W}+{W}*t/{total:.3f}':y={H}-10:shortest=1[v]"
+    bar = ("[base]null[v]" if seam else f"color=c=0xFF3B1F:s={W}x10:r={FPS}:d={total:.3f}[pb];[base][pb]overlay=x='-{W}+{W}*t/{total:.3f}':y={H}-10:shortest=1[v]")
 
     # --- audio: clip audio joined + whoosh on cuts + boom on punches
     afc = []
     for i in range(len(clips)):
         afc.append(f"[{i}:a]aresample=48000,asetpts=PTS-STARTPTS[a{i}]")
     pa = "a0"
-    for i in range(1, len(clips)):
-        afc.append(f"[{pa}][a{i}]acrossfade=d={XF}[aj{i}]"); pa = f"aj{i}"
+    if seam and len(clips) > 1:
+        afc.append("".join(f"[a{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=0:a=1[aj]"); pa = "aj"
+    else:
+        for i in range(1, len(clips)):
+            afc.append(f"[{pa}][a{i}]acrossfade=d={XF}[aj{i}]"); pa = f"aj{i}"
     sfx, k = [], 0
-    for i in range(1, len(clips)):
+    for i in (range(1, len(clips)) if not seam else []):
         d = int(max(0, starts[i] - 0.18) * 1000)
         afc.append(f"anoisesrc=d=0.45:c=pink:a=0.9:r=48000,highpass=f=600,lowpass=f=6000,afade=t=in:d=0.25,afade=t=out:st=0.25:d=0.2,volume=0.55,adelay={d}|{d}[s{k}]")
         sfx.append(f"[s{k}]"); k += 1
