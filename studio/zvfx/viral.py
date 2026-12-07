@@ -25,7 +25,8 @@ import json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "anton.ttf")
-W, H, FPS = 1080, 1920, 30
+W, H = 1080, 1920
+FPS = 24  # set from the first clip in main()
 RED = "&H001F3BFF"  # #FF3B1F in ASS BGR
 
 
@@ -107,6 +108,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main(spec_path):
     sp = json.load(open(spec_path))
     clips = sp["clips"]
+    global FPS
+    r = sh(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=r_frame_rate","-of","csv=p=0",clips[0]["path"]]).stdout.strip().split("/")
+    FPS = sp.get("fps") or round(int(r[0]) / int(r[1] or 1))
     seam = sp.get("seamless", True)
     XF = 0.0 if seam else 0.15
     for c in clips:
