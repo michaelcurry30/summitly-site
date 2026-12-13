@@ -22,3 +22,4 @@ dojo-q21 -> dojo-21
 dojo-q22 -> dojo-22
 dojo-q23 -> dojo-23
 dojo-q24 -> dojo-24
+dojo-q25 -> dojo-25
