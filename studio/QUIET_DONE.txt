@@ -12,3 +12,6 @@ quiet-q11 | cta: day one starts now · link in bio
 quiet-q12 | cta: don't just watch · track it · link in bio
 quiet-q13 | cta: start tonight · free tracker in bio
 quiet-q14 | cta: small steps add up · tracker in bio
+quiet-q15 | cta: habit tracker · link in bio
+quiet-q16 | cta: small steps add up · tracker in bio
+quiet-q17 | cta: start tonight · tracker in bio
