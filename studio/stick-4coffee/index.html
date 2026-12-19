@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Drink Less Coffee</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO DRINK LESS COFFEE. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // quit cold turkey: swipes the mug away, battery drains, yawns, nods, asleep on the desk
+  ySwipe: 1.0, yYawn: [4.2, 5.6], yNod: 6.4, ySleep: 8.8,
+  // energy drinks: a can every 1.15 s, jitters, panics, crashes to the floor
+  bCan: k => 1.0 + k * 1.15, NB: 6, bWired: 7.0, bPanic: 8.7, bCrash: 9.5,
+  // just willpower: stares at the mug, it calls him, snaps, drinks the whole pot, jitters
+  rHop: [2.2, 3.3, 5.0, 6.0, 6.8, 7.4, 7.9], rAsk: 3.8, rSnap: 8.3, rDrink: 8.6, rJit: 9.7,
+  // one less cup a week: week rows 4, 3, 2, 1 cups
+  pWeek: k => 1.0 + k * 3.3, pSip: (k, j) => 1.15 + k * 3.3 + j * .7,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['QUIT|COLD TURKEY', 'ENERGY|DRINKS', 'JUST|WILLPOWER', 'ONE LESS|CUP A WEEK'], s: 1.3,
+  hook: ['4 WAYS TO DRINK LESS COFFEE.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['CUT BACK <i class="fp-hl">ONE CUP</i>', '<i class="fp-hl">AT A TIME.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> HABIT TRACKER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset, TOP = -200;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE;
+const seat = o => Object.assign({ hip: [0, -104], lean: .2, tilt: .16, hr: [124, -238], hl: [98, -238], fr: [88, 0], fl: [70, 0], tail: .2, face: 'f', kneeUp: 1 }, o);
+P.cYawn = (u, a) => { const k = io(seg(u, 0, .25)), b = Math.sin(u * 3) * 4;
+  return seat({ lean: lerp(.2, .04, k), tilt: lerp(.16, -.22, k), hr: [lerp(124, 70, k), lerp(-238, -372 + b, k)], hl: [lerp(98, 20, k), lerp(-238, -366 - b, k)], face: 's' }); };
+P.cSip = (u, a) => { const k = io(seg(u, 0, .2)), g = Math.sin(u * 12) * 3 * seg(u, .2, .3);
+  return seat({ lean: lerp(.2, .06, k), tilt: lerp(.16, -.22, k), hr: [lerp(124, 84, k), lerp(-220, -318 + g, k)], hl: [98, -212], face: 'c' }); };
+P.cPanic = u => { const j = Math.sin(u * 40) * 4; return seat({ hip: [j, -104], lean: .06, tilt: -.02, hr: [84 + j, -330], hl: [30 + j, -326], face: 's', elbowOut: 1 }); };
+const ID = { rate: 10, face: 'n' };
+const k0 = [[0, 'qType', ID], [T.ySwipe - .12, 'qUp', {}, .1], [T.ySwipe, 'qSlam', {}, .1], [1.5, 'qType', { rate: 16, face: 'h' }, .15], [3.0, 'qType', { rate: 11, face: 'd' }, .2],
+  [T.yYawn[0], 'cYawn', {}, .2], [5.0, 'qType', { rate: 6, face: 'w' }, .25], [T.yYawn[1], 'cYawn', {}, .2], [T.yNod, 'qNod', { per: 1.1 }, .25], [T.ySleep, 'qSleep', {}, .15], [RS, 'qType', ID, .45]];
+const k1 = [[0, 'qType', ID]];
+for (let k = 0; k < T.NB; k++) { const a = T.bCan(k); k1.push([a, 'cSip', {}, .15], [a + .75, k < 3 ? 'qType' : 'qJitter', { rate: 22 + k * 5, face: 'h' }, .12]); }
+k1.push([T.bPanic, 'cPanic', {}, .12], [T.bCrash, 'qWreck', { face: 'x' }, .25], [RS, 'qType', ID, .45]);
+const k2 = [[0, 'qType', ID], [T.go, 'qStare', {}, .25], [T.rSnap, 'qGrab', { x: 270, y: -290, face: 's' }, .08], [T.rDrink, 'cSip', {}, .15], [T.rJit, 'qJitter', {}, .15], [RS, 'qType', ID, .45]];
+const k3 = [[0, 'qType', ID]];
+for (let k = 0; k < 4; k++) for (let j = 0; j < 4 - k; j++) { const a = T.pSip(k, j); k3.push([a, 'cSip', {}, .12], [a + .5, 'qType', { rate: 18, face: 'h' }, .12]); }
+k3.push([T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qRelax', {}, .3], [18.9, 'qPump', {}, .2], [20.0, 'qRelax', {}, .3], [21.0, 'qPump', {}, .2], [RS, 'qType', ID, .4]);
+const tl = [TL(k0), TL(k1), TL(k2), TL(k3)];
+const failT = [T.ySleep, T.bCrash, T.rSnap];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+
+// ---- props
+function mug(ctx, x, y, zz, rot = 0, full = 1, steam = 0, t = 0) {   // (x, y) = bottom centre
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.strokeStyle = '#f4f2ff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(22, -24, 11, -1.3, 1.3); ctx.stroke();
+  ctx.fillStyle = '#f4f2ff'; F.rr(ctx, -22, -46, 44, 46, 7); ctx.fill();
+  if (full > 0) { ctx.fillStyle = '#7a4a2a'; F.rr(ctx, -18, -44, 36, 8, 3); ctx.fill(); }
+  ctx.fillStyle = '#ff7ab8'; ctx.fillRect(-22, -28, 44, 8);
+  if (steam > 0) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { ctx.globalAlpha = steam * (.5 + .4 * Math.sin(t * 4 + k)); ctx.beginPath();
+      for (let j = 0; j <= 8; j++) ctx.lineTo(-12 + k * 12 + 5 * Math.sin(j * .9 + t * 6 + k), -54 - j * 6 * (0.7 + .3 * steam)); ctx.stroke(); } }
+  ctx.restore(); }
+function miniMug(ctx, x, y, zz, col = '#f4f2ff') { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(14, -14, 7, -1.3, 1.3); ctx.stroke();
+  ctx.fillStyle = col; F.rr(ctx, -13, -28, 26, 28, 5); ctx.fill(); ctx.fillStyle = '#7a4a2a'; ctx.fillRect(-10, -26, 20, 5); ctx.restore(); }
+function battery(ctx, x, y, lvl, t) {
+  ctx.save(); ctx.translate(x, y); const c = lvl > .5 ? '#4dff9a' : lvl > .2 ? '#ffd23f' : '#ff3b4e';
+  ctx.strokeStyle = '#e8eaff'; ctx.lineWidth = 6; F.rr(ctx, -50, -26, 92, 52, 10); ctx.stroke(); ctx.fillStyle = '#e8eaff'; F.rr(ctx, 44, -10, 10, 20, 3); ctx.fill();
+  ctx.globalAlpha = lvl > .08 ? 1 : (Math.sin(t * 18) > 0 ? 1 : .2); ctx.fillStyle = c; F.rr(ctx, -42, -18, Math.max(6, 76 * lvl), 36, 5); ctx.fill(); ctx.restore(); }
+function machine(ctx, x, y, zz, potIn, lit) {      // coffee machine on the desk, (x, y) bottom-left
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#3a3f5a'; F.rr(ctx, 0, -150, 96, 150, 10); ctx.fill(); ctx.fillStyle = '#2a2e44'; F.rr(ctx, 8, -110, 80, 100, 6); ctx.fill();
+  ctx.fillStyle = '#4a5072'; F.rr(ctx, -6, -160, 108, 24, 8); ctx.fill(); ctx.fillStyle = lit ? '#ff3b4e' : '#5a2a34'; ctx.beginPath(); ctx.arc(80, -130, 6, 0, TAU); ctx.fill();
+  ctx.restore(); if (potIn) pot(ctx, x + 48 * zz, y - 6 * zz, zz, 0); }
+function pot(ctx, x, y, zz, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = 'rgba(200,220,255,.35)'; F.rr(ctx, -30, -76, 60, 76, 12); ctx.fill(); ctx.fillStyle = '#6a3a1e'; F.rr(ctx, -26, -46, 52, 42, 8); ctx.fill();
+  ctx.strokeStyle = '#1a1c28'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(30, -64); ctx.quadraticCurveTo(52, -40, 30, -16); ctx.stroke();
+  ctx.fillStyle = '#1a1c28'; F.rr(ctx, -32, -84, 64, 12, 4); ctx.fill(); ctx.restore(); }
+function bolt(ctx, x, y, zz, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz); ctx.fillStyle = '#ffe14a';
+  ctx.beginPath(); ctx.moveTo(4, -22); ctx.lineTo(-10, 2); ctx.lineTo(0, 2); ctx.lineTo(-6, 22); ctx.lineTo(12, -6); ctx.lineTo(2, -6); ctx.closePath(); ctx.fill(); ctx.restore(); }
+const hold = (t, a, b, d = .14) => clamp(seg(t, a, a + d) - seg(t, b, b + d));
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const pos = { x: q.fx, y: q.fl, s, fx: 1 };
+  const D = F.desk(ctx, q, q.fx, q.fl, s, { top: TOP, laptop: i !== 2 });
+  if (i !== 2) F.laptopGlow(ctx, q, q.fx, q.fl, s, .5, TOP);
+  if (i === 0) battery(ctx, q.x0 + 380, q.labBot + 80, live ? 1 - seg(t, T.ySwipe, T.ySleep) : 1, t);
+  if (i === 2) machine(ctx, D.spot(228), D.top, z * .62, !(live && t > T.rSnap + .1), live && t > T.rSnap);
+  if (i === 3) {   // weekly cup chart + floor plant
+    const cx = q.x0 + 262, cy = q.labBot + 46;
+    ctx.save(); ctx.fillStyle = 'rgba(20,16,44,.85)'; F.rr(ctx, cx - 16, cy - 14, 210, 214, 14); ctx.fill(); ctx.strokeStyle = q.col; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    for (let k = 0; k < 4; k++) {
+      const shown = live && t > T.pWeek(k) - .1 ? 1 : 0;
+      ctx.save(); ctx.globalAlpha = shown ? .9 : .25; ctx.fillStyle = '#cfc6ff'; ctx.font = '800 26px BS'; ctx.textBaseline = 'middle'; ctx.fillText('W' + (k + 1), cx - 4, cy + 24 + k * 48); ctx.restore();
+      for (let j = 0; j < 4 - k; j++) { const a = T.pSip(k, j) + .3; if (!live || t < a) continue; miniMug(ctx, cx + 62 + j * 34, cy + 40 + k * 48, oBack(seg(t, a, a + .25), 2.2) * .95, '#f4f2ff'); }
+    }
+    F.plant(ctx, q.x0 + 330, q.fl, z * .42, live ? .1 + .9 * io(seg(t, 2, 14.5)) : .1 + .9 * (1 - r), q.col, t);
+  }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  if (i === 1 && live && t >= T.bCrash) { const u = oC(seg(t, T.bCrash, T.bCrash + .25)); n.x = lerp(q.fx, q.x0 + 220, u); n.y = lerp(q.fl, q.fl - 6, u); }
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    const desk0 = [D.spot(270), D.top];
+    let m = live ? seg(t, T.ySwipe + .1, T.ySwipe + .55) : 1 - r;
+    if (m < 1) mug(ctx, lerp(desk0[0], q.x1 + 60, oC(m)), desk0[1] - 260 * Math.sin(PI * m * .8) * (m > 0 ? 1 : 0), z * .8, m * 5, 1, m > 0 ? 0 : 1, t);
+    F.bubble(ctx, q.x0 + 300, q.labBot + 190, 'NO COFFEE!', seg(t, 1.4, 3.1), { size: 44, rot: -.05 });
+    if (live && (t > T.yNod || t > T.ySleep)) F.zzz(ctx, hc[0] + 60, hc[1] - 20, t, t > T.ySleep ? 1 : .6, z * .75);
+    F.impact(ctx, hc[0], hc[1], t, T.ySleep + .1, '#ffffff', z, .35, 8);
+  }
+  if (i === 1) {
+    for (let k = 0; k < T.NB; k++) {
+      const a = T.bCan(k), dk = [D.spot(238 + (k % 3) * 30), D.top - (k < 3 ? 66 * z * .62 : 0)];
+      const pile = [q.x0 + 330 + (k % 3) * 46 + (k > 2 ? 22 : 0), q.fl - 6 - (k > 2 ? 26 : 0)];
+      if (!live) { const g = r; can(ctx, dk[0], dk[1], z * .62 * g, 0); continue; }
+      if (t < a) { F.can(ctx, dk[0], dk[1], z * .62, 0, '#3fff8a'); continue; }
+      const h = seg(t, a, a + .15), th = seg(t, a + .75, a + 1.05);
+      if (th <= 0) { F.can(ctx, lerp(dk[0], hand[0], io(h)), lerp(dk[1], hand[1] + 26, io(h)), z * .62, lerp(0, -1.9, seg(t, a + .15, a + .3)), '#3fff8a'); }
+      else { const u = oC(th); F.can(ctx, lerp(hand[0], pile[0], u), lerp(hand[1] + 26, pile[1], u) - 120 * Math.sin(PI * th), z * .62, lerp(-1.9, PI / 2, u) + th * 3, '#3fff8a'); }
+    }
+    if (live && t > 4.4 && t < T.bCrash + 2) for (let k = 0; k < 3; k++) { const a = t * 5 + k * TAU / 3; bolt(ctx, hc[0] + 62 * Math.cos(a), hc[1] - 20 + 34 * Math.sin(a), z * .9 * (t > T.bCrash ? 1 - seg(t, T.bCrash, T.bCrash + 2) : 1), a); }
+    if (live && t > 3.5 && t < T.bCrash) F.sweat(ctx, hc, t, 1, 0, z);
+    F.bubble(ctx, q.x0 + 300, q.labBot + 190, 'TOO WIRED!', seg(t, T.bWired, T.bPanic + .2), { size: 44, rot: -.05, bg: '#3fa9ff', col: '#ffffff' });
+    F.impact(ctx, hc[0], q.fl - 40, t, T.bCrash + .2, '#ffffff', z, .4, 8);
+  }
+  if (i === 2) {
+    const mp = [D.spot(168), D.top];
+    let hop = 0; T.rHop.forEach(a => hop = Math.max(hop, Math.sin(PI * seg(t, a, a + .3))));
+    const call = live ? seg(t, T.go, T.rSnap) : 0;
+    if (live && t > 5 && t < T.rSnap) { ctx.save(); ctx.globalAlpha = .25 + .15 * Math.sin(t * 8); ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(mp[0], mp[1] - 40, 60, 0, TAU); ctx.fill(); ctx.restore(); }
+    mug(ctx, mp[0], mp[1] - 30 * hop * z, z * .8, (live ? .15 * hop * Math.sin(t * 30) : 0), 1, .5 + .5 * call, t);
+    if (live && t > T.rSnap + .1) { const u = io(seg(t, T.rSnap + .1, T.rSnap + .3)), home = [D.spot(228) + 48 * z * .62, D.top - 6 * z * .62];
+      pot(ctx, lerp(home[0], hand[0], u), lerp(home[1], hand[1] + 40, u), z * .62 * 1.1, t > T.rDrink + .1 && t < T.rJit ? -1.8 * io(seg(t, T.rDrink, T.rDrink + .2)) : 0); }
+    F.bubble(ctx, mp[0] + 30, mp[1] - 190, 'ONE SIP?', seg(t, T.rAsk, 5.8), { size: 42, rot: .05 });
+    if (live && t > 4.6 && t < T.rSnap) F.sweat(ctx, hc, t, 1, 0, z);
+    F.bubble(ctx, q.x0 + 300, q.labBot + 190, 'WHOLE POT!', seg(t, T.rDrink + .3, 11.2), { size: 44, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.rJit) for (let k = 0; k < 3; k++) { const a = -t * 6 + k * TAU / 3; bolt(ctx, hc[0] + 60 * Math.cos(a), hc[1] - 20 + 30 * Math.sin(a), z * .85, a); }
+    F.impact(ctx, hc[0] + 60, hc[1], t, T.rSnap, q.col, z, .35, 8);
+  }
+  if (i === 3) {
+    const dk = [D.spot(262), D.top];
+    let h = 0; for (let k = 0; k < 4; k++) for (let j = 0; j < 4 - k; j++) { const a = T.pSip(k, j); h = Math.max(h, hold(t, a, a + .5, .12)); }
+    if (!live) h = 0;
+    mug(ctx, lerp(dk[0], hand[0] - 4, h), lerp(dk[1], hand[1] + 30, h), z * .7, -1.2 * seg(h, .6, 1), 1, h > .5 ? 0 : .6, t);
+    for (let k = 0; k < 4; k++) { const e = T.pSip(k, 3 - k) + .8; F.tick(ctx, hc[0] + 80, hc[1] - 70, seg(t, e, e + 1), z * .8); }
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+const can = (ctx, x, y, zz, rot) => F.can(ctx, x, y, zz, rot, '#3fff8a');
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.ySleep + .1, .3, 7) : 0) + (i === 1 ? shk(t, T.bCrash + .2, .4, 10) : 0) + (i === 2 ? shk(t, T.rSnap, .3, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
