@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Stop Snacking On Junk</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO STOP SNACKING ON JUNK. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // hide the chips: grabs the bag, hides it in the drawer, glances, takes it back, eats it all, bag stuck on the head
+  yGrab: 1.0, yHide: 1.35, yType: 1.9, yLook: 3.6, yAsk: 4.4, yTake: 5.4, yEat: 5.9, yFast: 7.6, yStuck: 8.8,
+  // no snacks at all: growls, weak, laptop turns into a pizza, bites the laptop
+  bGrowl: [2.2, 3.4, 4.6, 5.8, 7.0, 8.0], bHungry: 5.0, bPizza: 7.2, bBite: 9.0,
+  // just willpower: stares at the cookie jar, it calls him, snaps, empties it
+  rHop: [2.2, 3.3, 5.0, 6.0, 6.8, 7.4, 7.9], rAsk: 3.8, rSnap: 8.3, rEat: 8.6, rEmpty: 10.2,
+  // keep fruit on the desk: grab a fruit, eat it, back to work, tick
+  pCyc: k => 1.0 + k * 2.6, NP: 5,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['HIDE|THE CHIPS', 'NO|SNACKS AT ALL', 'JUST|WILLPOWER', 'KEEP FRUIT|ON THE DESK'], s: 1.3,
+  hook: ['4 WAYS TO STOP SNACKING ON JUNK.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['MAKE THE <i class="fp-hl">HEALTHY SNACK</i>', '<i class="fp-hl">THE EASY ONE.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> SMALL STEPS ADD UP · <b>TRACKER IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset, TOP = -200;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE;
+const seat = o => Object.assign({ hip: [0, -104], lean: .2, tilt: .16, hr: [124, -238], hl: [98, -238], fr: [88, 0], fl: [70, 0], tail: .2, face: 'f', kneeUp: 1 }, o);
+/* hand down to the drawer under the desk */
+P.cDown = (u, a) => seat({ lean: .42, tilt: .3, hr: [200, -150], hl: [104, -224], face: a.face || 'd' });
+/* eating from a snack held in the left hand: right hand goes snack -> mouth (a.per s per bite) */
+P.cEat = (u, a) => { const per = a.per || .7, p = (u % per) / per, k = tri(p, .05, .5), c = Math.sin(u * 30) * 2 * k;
+  return seat({ lean: .14, tilt: -.05, hr: [lerp(112, 80, k), lerp(-238, -316, k) + c], hl: [100, -236], face: k > .5 ? 'c' : (a.face || 'h') }); };
+/* bag stuck on the head: both hands pulling at it, shaking */
+P.cStuck = u => { const j = Math.sin(u * 34) * 4; return seat({ hip: [j, -104], lean: .04, tilt: -.05, hr: [150 + j, -318], hl: [-56 + j, -314], face: 'n', elbowOut: 1 }); };
+P.cOuch = u => { const j = Math.sin(u * 30) * 3; return seat({ hip: [j, -104], lean: .1, tilt: -.1, hr: [132 + j, -296], hl: [168, -222], face: 's' }); };
+P.cPanic = u => { const j = Math.sin(u * 40) * 4; return seat({ hip: [j, -104], lean: .06, tilt: -.02, hr: [84 + j, -330], hl: [30 + j, -326], face: 's', elbowOut: 1 }); };
+const ID = { rate: 10, face: 'n' };
+const k0 = [[0, 'qType', ID], [T.yGrab, 'qGrab', { x: 290, y: -226, face: 'd' }, .1], [T.yHide, 'cDown', { face: 'd' }, .2], [T.yType, 'qType', { rate: 15, face: 'h' }, .2],
+  [T.yLook, 'qType', { rate: 8, face: 'd' }, .2], [T.yTake, 'cDown', { face: 'h' }, .2], [T.yEat, 'cEat', { per: .75 }, .2], [T.yFast, 'cEat', { per: .4, face: 'c' }, .1], [T.yStuck, 'cStuck', {}, .15], [RS, 'qType', ID, .45]];
+const k1 = [[0, 'qType', ID], [T.go, 'qType', { rate: 12, face: 'n' }, .15], [3.0, 'qType', { rate: 9, face: 'd' }, .2], [5.0, 'qType', { rate: 5, face: 'w' }, .2], [T.bPizza, 'qStare', { k0: .3 }, .3],
+  [T.bBite, 'qGrab', { x: 210, y: -330, face: 'c' }, .08], [T.bBite + .5, 'cOuch', {}, .15], [RS, 'qType', ID, .45]];
+const k2 = [[0, 'qType', ID], [T.go, 'qStare', {}, .25], [T.rSnap, 'qGrab', { x: 190, y: -240, face: 's' }, .08], [T.rEat, 'cEat', { per: .32, face: 'h' }, .15], [T.rEmpty, 'cEat', { per: 1.4, face: 'w' }, .2], [RS, 'qType', ID, .45]];
+const k3 = [[0, 'qType', ID]];
+for (let k = 0; k < T.NP; k++) { const c = T.pCyc(k); k3.push([c, 'qGrab', { x: 220, y: -236, face: 'h' }, .1], [c + .3, 'cEat', { per: .5, face: 'h' }, .15], [c + 1.3, 'qType', { rate: 16, face: 'h' }, .2]); }
+k3.push([T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qRelax', {}, .3], [18.9, 'qPump', {}, .2], [20.0, 'qRelax', {}, .3], [21.0, 'qPump', {}, .2], [RS, 'qType', ID, .4]);
+const tl = [TL(k0), TL(k1), TL(k2), TL(k3)];
+const failT = [T.yStuck, T.bBite, T.rSnap];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+
+// ---- props
+function chips(ctx, x, y, zz, rot = 0, open = 0) {   // chip bag, (x, y) bottom centre
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-30, -70); ctx.lineTo(30, -70); ctx.lineTo(26, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ff3b4e'; ctx.fillRect(-28, -48, 56, 16); ctx.fillStyle = '#c99a10'; for (let k = 0; k < 6; k++) ctx.fillRect(-30 + k * 10, open ? -74 : -76, 6, 8);
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -20, 8, 0, TAU); ctx.fill(); ctx.restore(); }
+function chip(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 11, 8, .4, 0, TAU); ctx.fill(); ctx.restore(); }
+function cookie(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#d9a066'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#5a3a1e'; [[-5, -4], [5, 2], [-2, 6], [6, -6]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a, b, 2.6, 0, TAU); ctx.fill(); }); ctx.restore(); }
+function jar(ctx, x, y, zz, n, rot = 0, glow = 0) {     // cookie jar, (x, y) bottom centre, n cookies
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  if (glow > 0) { ctx.globalAlpha = glow; ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(0, -40, 66, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
+  for (let k = 0; k < n; k++) cookie(ctx, -16 + (k % 3) * 16, -12 - Math.floor(k / 3) * 16, 1);
+  ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-34, -70); ctx.lineTo(-34, -6); ctx.quadraticCurveTo(-34, 0, -28, 0); ctx.lineTo(28, 0); ctx.quadraticCurveTo(34, 0, 34, -6); ctx.lineTo(34, -70); ctx.stroke();
+  ctx.fillStyle = '#ff3b4e'; F.rr(ctx, -38, -84, 76, 14, 6); ctx.fill(); ctx.fillRect(-8, -94, 16, 10); ctx.restore(); }
+function fruit(ctx, x, y, k, zz, bite = 0) {    // k: 0 apple, 1 banana, 2 orange, 3 pear, 4 grapes
+  if (zz <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  switch (k % 5) {
+    case 0: ctx.fillStyle = '#ff3b4e'; ctx.beginPath(); ctx.arc(-6, 0, 14, 0, TAU); ctx.arc(6, 0, 14, 0, TAU); ctx.fill(); ctx.fillStyle = '#4dff9a'; ctx.beginPath(); ctx.ellipse(6, -16, 7, 4, -.5, 0, TAU); ctx.fill(); break;
+    case 1: ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, -26, 28, .5, PI - .5); ctx.stroke(); break;
+    case 2: ctx.fillStyle = '#ff9a3f'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, TAU); ctx.fill(); ctx.fillStyle = '#4dff9a'; ctx.fillRect(-2, -20, 4, 6); break;
+    case 3: ctx.fillStyle = '#b8e04a'; ctx.beginPath(); ctx.arc(0, 4, 14, 0, TAU); ctx.arc(0, -10, 9, 0, TAU); ctx.fill(); break;
+    default: ctx.fillStyle = '#b26bff'; [[-8, -8], [8, -8], [0, -8], [-4, 4], [4, 4], [0, 14]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a, b, 7, 0, TAU); ctx.fill(); });
+  }
+  if (bite > 0) { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(14, -6, 10 * bite + 2, 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function bowl(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#3fa9ff'; ctx.beginPath(); ctx.moveTo(-50, -30); ctx.quadraticCurveTo(0, 26, 50, -30); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#2a6aa8'; ctx.fillRect(-50, -32, 100, 5); ctx.restore(); }
+function pizza(ctx, x, y, zz, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(-26, -30); ctx.lineTo(26, -30); ctx.lineTo(0, 34); ctx.fill();
+  ctx.fillStyle = '#c9925a'; F.rr(ctx, -30, -38, 60, 12, 6); ctx.fill(); ctx.fillStyle = '#ff3b4e'; [[-8, -16], [8, -12], [0, 4]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a, b, 6, 0, TAU); ctx.fill(); }); ctx.restore(); }
+function growl(ctx, x, y, t, k, zz) { if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 5 * zz; ctx.lineCap = 'round'; ctx.globalAlpha = k;
+  for (let j = 0; j < 3; j++) { ctx.beginPath(); for (let i = 0; i <= 10; i++) ctx.lineTo(x + (30 + j * 16) * zz + 5 * zz * Math.sin(i * 1.4 + t * 30), y + (-24 + i * 5) * zz); ctx.stroke(); } ctx.restore(); }
+const near = (t, a, d = .35) => t >= a && t < a + d;
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const pos = { x: q.fx, y: q.fl, s, fx: 1 };
+  const D = F.desk(ctx, q, q.fx, q.fl, s, { top: TOP, laptop: i < 2 });
+  if (i < 2) F.laptopGlow(ctx, q, q.fx, q.fl, s, .5, TOP);
+  if (i === 0) { const op = live ? Math.max(tri(t, T.yHide, T.yHide + .55), tri(t, T.yTake - .05, T.yTake + .5)) : 0;   // drawer under the desk top
+    ctx.fillStyle = '#2a2e44'; F.rr(ctx, D.spot(230) + 40 * op, D.top + 16 * s, 110 * s, 52 * s, 6); ctx.fill(); ctx.fillStyle = '#9aa0bf'; F.rr(ctx, D.spot(270) + 40 * op, D.top + 36 * s, 30 * s, 8 * s, 4); ctx.fill(); }
+  if (i === 1) { const pa = live ? seg(t, T.bPizza, T.bPizza + .6) * (t < T.bBite + .1 ? 1 : 0) : 0;   // hallucinated pizza on the laptop screen
+    if (pa > 0) { ctx.save(); ctx.globalAlpha = pa * .3; ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.arc(D.spot(190), D.top - 60 * s, 80, 0, TAU); ctx.fill(); ctx.restore(); }
+    pizza(ctx, D.spot(196), D.top - 64 * s, z * .9 * (1 + .06 * Math.sin(t * 8)), pa); }
+  if (i === 3) {   // fruit chart (eaten today) + paper
+    const cx = q.x0 + 206, cy = q.labBot + 60;
+    ctx.save(); ctx.fillStyle = 'rgba(20,16,44,.85)'; F.rr(ctx, cx - 14, cy - 40, 196, 76, 14); ctx.fill(); ctx.strokeStyle = q.col; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    for (let k = 0; k < T.NP; k++) { const a = T.pCyc(k) + 1.3; ctx.save(); ctx.globalAlpha = .18; fruit(ctx, cx + 18 + k * 36, cy, k, .8); ctx.restore();
+      if (live && t > a) fruit(ctx, cx + 18 + k * 36, cy, k, .8 * oBack(seg(t, a, a + .25), 2.2)); }
+    F.paper(ctx, D.spot(150), D.top - 4, z * .7, -.05, 0, 3);
+  }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), handB = W2(n, sk.armB ? sk.armB[2] : sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    const desk0 = [D.spot(290), D.top], drw = [D.spot(285), D.top + 60 * s];
+    let bp, rot = 0, zz = z * .62, show = true;
+    if (!live) { bp = desk0; zz *= r; }
+    else if (t < T.yGrab + .12) bp = desk0;
+    else if (t < T.yHide + .3) { const u = io(seg(t, T.yHide, T.yHide + .3)); bp = [lerp(hand[0], drw[0], u), lerp(hand[1] + 30, drw[1], u)]; }
+    else if (t < T.yTake + .15) show = false;
+    else if (t < T.yStuck) { const u = io(seg(t, T.yTake + .15, T.yEat + .1)); bp = [lerp(drw[0], hand[0] + 6, u), lerp(drw[1], hand[1] + 36, u)]; if (t > T.yEat) bp = [hand[0] + 6, hand[1] + 36]; }
+    else bp = null;
+    if (live && t >= T.yStuck) { const u = oBack(seg(t, T.yStuck, T.yStuck + .25)); chips(ctx, hc[0] + 2, hc[1] - 44 * z, z * .95 * u + .3 * (1 - u), PI + Math.sin(t * 30) * .05, 1); }
+    else if (show && bp) chips(ctx, bp[0], bp[1], zz, rot, t > T.yEat ? 1 : 0);
+    if (live && t > T.yEat && t < T.yStuck) { const per = t < T.yFast ? .75 : .4, base = t < T.yFast ? T.yEat : T.yFast, p = ((t - base) % per) / per; if (p > .05 && p < .5) chip(ctx, hand[0] + 4, hand[1] - 4, z * .8);
+      for (let k = 0; k < 4; k++) { const pp = (t * 1.6 + k / 4) % 1; ctx.save(); ctx.globalAlpha = (1 - pp) * (t > T.yFast ? 1 : .5); chip(ctx, hc[0] + 30 + 60 * pp * (k % 2 ? 1 : -.6), hc[1] + 30 + 140 * pp * pp, z * .5); ctx.restore(); } }
+    F.bubble(ctx, q.x0 + 330, q.labBot + 190, 'JUST ONE...', seg(t, T.yAsk, T.yTake + .4), { size: 44, rot: -.05 });
+    F.impact(ctx, hc[0], hc[1], t, T.yStuck + .05, '#ffffff', z, .35, 8);
+    if (live && t > T.yStuck + .3) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 1) {
+    let g = 0; T.bGrowl.forEach((a, k) => g = Math.max(g, tri(t, a, a + .7) * (.6 + .08 * k)));
+    const belly = W2(n, [40, -150]);
+    growl(ctx, n.x + 40 * s, q.fl - 150 * s, t, live ? Math.min(1, g) : 0, z * .8);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 190, 'SO HUNGRY...', seg(t, T.bHungry, T.bPizza + .2), { size: 42, rot: -.05 });
+    if (live && t > 5.5 && t < T.bBite) F.sweat(ctx, hc, t, .8, 0, z);
+    if (live && t > T.bBite + .05) { ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.globalAlpha = .9; const cx0 = D.spot(196), cy0 = D.top - 64 * s;   // cracked screen
+      [[-30, -40], [24, -30], [30, 26], [-26, 30]].forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(cx0 + a * .6, cy0 + b * .6); ctx.lineTo(cx0 + a, cy0 + b); ctx.stroke(); }); ctx.restore();
+      F.bubble(ctx, q.x0 + 300, q.labBot + 100, 'OUCH!', seg(t, T.bBite + .3, T.bBite + 2.2), { size: 48, rot: -.05, bg: '#3fa9ff', col: '#ffffff' }); }
+    F.impact(ctx, D.spot(196), D.top - 64 * s, t, T.bBite + .05, '#ffffff', z, .4, 8);
+  }
+  if (i === 2) {
+    const jp = [D.spot(190), D.top];
+    let hop = 0; T.rHop.forEach(a => hop = Math.max(hop, Math.sin(PI * seg(t, a, a + .3))));
+    const left = live ? (t < T.rEat ? 9 : Math.max(0, 9 - Math.floor((t - T.rEat) / .32))) : 9;
+    if (!live || t < T.rSnap + .1) jar(ctx, jp[0], jp[1] - 30 * hop * z * .6, z * .75, left, live ? .15 * hop * Math.sin(t * 30) : 0, live && t > 5 ? .2 + .12 * Math.sin(t * 8) : 0);
+    else { const u = io(seg(t, T.rSnap + .1, T.rSnap + .3)); jar(ctx, lerp(jp[0], handB[0] + 10, u), lerp(jp[1], handB[1] + 40, u), z * .75, left, lerp(0, t > T.rEmpty ? -.5 : -.2, u), 0); }
+    if (live && t > T.rEat && t < T.rEmpty + 3) { const per = t < T.rEmpty ? .32 : 1.4; for (let k = 0; k < 5; k++) { const pp = (t * (t < T.rEmpty ? 2.2 : .8) + k / 5) % 1; ctx.save(); ctx.globalAlpha = (1 - pp);
+      cookie(ctx, hc[0] + 20 + 90 * pp * (k % 2 ? 1 : -.5), hc[1] + 20 - 80 * Math.sin(PI * pp * .6) + 160 * pp * pp, z * .35); ctx.restore(); } }
+    F.bubble(ctx, jp[0] + 40, jp[1] - 200, 'ONE COOKIE?', seg(t, T.rAsk, 5.8), { size: 40, rot: .05 });
+    if (live && t > 4.6 && t < T.rSnap) F.sweat(ctx, hc, t, 1, 0, z);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 190, 'ALL GONE!', seg(t, T.rEmpty, 12.0), { size: 44, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, hc[0] + 60, hc[1], t, T.rSnap, q.col, z, .35, 8);
+  }
+  if (i === 3) {
+    const bp = [D.spot(232), D.top];
+    for (let k = T.NP - 1; k >= 0; k--) { const c = T.pCyc(k), home = [bp[0] - 30 + (k % 3) * 30, bp[1] - 26 - (k > 2 ? 22 : 0)];
+      if (!live) { fruit(ctx, home[0], home[1], k, z * .55 * r); continue; }
+      if (t < c + .1) fruit(ctx, home[0], home[1], k, z * .55);
+      else if (t < c + 1.3) { const u = io(seg(t, c + .1, c + .3)), b = clamp((t - c - .3) / 1.0); fruit(ctx, lerp(home[0], hand[0] + 4, u), lerp(home[1], hand[1] + 8, u), k, z * .55 * (1 - .5 * b), b); } }
+    bowl(ctx, bp[0], bp[1], z * .62);
+    for (let k = 0; k < T.NP; k++) F.tick(ctx, hc[0] + 80, hc[1] - 70, seg(t, T.pCyc(k) + 1.35, T.pCyc(k) + 2.3), z * .8);
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.yStuck + .05, .3, 8) : 0) + (i === 1 ? shk(t, T.bBite + .05, .4, 10) : 0) + (i === 2 ? shk(t, T.rSnap, .3, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
