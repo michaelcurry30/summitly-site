@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Waits for Monday vs Starts Today</title>
+<style>
+@font-face{font-family:PM;src:url(kit/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:MS;src:url(kit/fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "WAITS FOR MONDAY vs STARTS TODAY" — white stick figures on black, side-by-side comparison, no VO.
+window.STAGE_W=1080;window.STAGE_H=1920;window.DURATION=16;window.FPS=30;
+const cv=document.getElementById('c'),g=cv.getContext('2d',{willReadFrequently:true});
+const W=1080,H=1920,FL=1260,PI=Math.PI,D=PI/180;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),io=x=>{x=cl(x);return x*x*(3-2*x)},oC=x=>1-Math.pow(1-cl(x),3),lerp=(a,b,p)=>a+(b-a)*p;
+const T={b0:2.4,b1:12.4,nB:30,look:12.55,end:13.1,cta:14.3,dur:16};
+// ---- stick figure (angles in degrees from straight down; + = toward facing side) ----
+function dir(a){return[Math.sin(a*D),Math.cos(a*D)]}
+function limb(x,y,a1,l1,a2,l2,f,col,w){const d1=dir(a1),k=[x+f*d1[0]*l1,y+d1[1]*l1],d2=dir(a2),e=[k[0]+f*d2[0]*l2,k[1]+d2[1]*l2];
+  g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.lineTo(e[0],e[1]);g.stroke();return e;}
+function fig(p){const s=p.s||1,f=p.f||1,col='#f4f4f6',far='#b9bac2',w=30*s;
+  const hip=[p.x,p.hy],tA=(p.lean||0),sh=[hip[0]+f*Math.sin(tA*D)*150*s,hip[1]-Math.cos(tA*D)*150*s];
+  g.save();g.shadowColor='rgba(255,255,255,.28)';g.shadowBlur=18*s;
+  // far limbs
+  limb(hip[0],hip[1],p.lb[0],120*s,p.lb[1],122*s,f,far,w);limb(sh[0],sh[1],p.ab[0],92*s,p.ab[1],88*s,f,far,w);
+  // torso
+  g.strokeStyle=col;g.lineWidth=w*1.08;g.lineCap='round';g.beginPath();g.moveTo(hip[0],hip[1]);g.lineTo(sh[0],sh[1]);g.stroke();
+  limb(hip[0],hip[1],p.lf[0],120*s,p.lf[1],122*s,f,col,w);
+  const hand=limb(sh[0],sh[1],p.af[0],92*s,p.af[1],88*s,f,col,w);
+  const hc=[sh[0]+f*Math.sin((tA+(p.head||0))*D)*78*s,sh[1]-Math.cos((tA+(p.head||0))*D)*78*s];
+  const gr=g.createRadialGradient(hc[0]-14*s,hc[1]-16*s,6*s,hc[0],hc[1],50*s);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d6d7de');
+  g.fillStyle=gr;g.beginPath();g.arc(hc[0],hc[1],48*s,0,7);g.fill();g.restore();return{hand,hc,sh};}
+// ---- poses ----
+function standPose(x,f){return{x,f,hy:FL-238,lean:2,lf:[4,0],lb:[-4,0],af:[8,4],ab:[-8,-4]}}
+function builder(t){const x=660,f=1;
+  if(t<T.b0||t>=T.b1){const q=t>=T.b1?io(sg(t,T.b1,T.b1+.5)):0;const p=standPose(x,f);p.af=[lerp(8,150,q),lerp(4,175,q)];p.head=-6*q;return{p,carry:false};}
+  const u=(t-T.b0)/((T.b1-T.b0)/T.nB),ph=u%1;let dn=ph<.42?io(ph/.42):1-io((ph-.42)/.58);
+  const p={x,f,hy:FL-238+dn*70,lean:dn*58,lf:[4+dn*38,-dn*30],lb:[-6+dn*30,-dn*36],af:[lerp(70,10,dn),lerp(90,0,dn)],ab:[lerp(40,4,dn),lerp(60,0,dn)],head:-dn*20};
+  return{p,carry:ph>.35,n:Math.floor(u)};}
+function waiter(t){const x=300,f=1,look=io(sg(t,T.look,T.look+.45));
+  const scroll=Math.sin(t*9)*3*(1-look);
+  return{x,f,hy:FL-30,lean:-8+look*6,lf:[118,40],lb:[112,36],af:[lerp(70,30,look),lerp(150,40,look)+scroll],ab:[60,140],head:lerp(28,-4,look)};}
+// ---- scene ----
+const BW=62,BH=30,COLS=4,WX=760;
+function brick(x,y,a=1){g.save();g.globalAlpha=a;g.fillStyle='#e9e6df';g.fillRect(x,y,BW-4,BH-4);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,y+BH-10,BW-4,6);g.restore();}
+function wallPos(i){const r=Math.floor(i/COLS),c=i%COLS;return[WX+c*BW+(r%2?BW/2:0),FL-(r+1)*BH];}
+function text(s,x,y,size,col,font='PM',sp=.28,a=1){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;g.font=`${font==='MS'?'800 ':''}${size}px ${font}`;g.textAlign='center';g.textBaseline='middle';
+  if('letterSpacing' in g)g.letterSpacing=`${sp*size}px`;g.fillText(s,x,y);g.restore();}
+function scene(t,refl){
+  // calendar behind the waiter
+  const flips=Math.floor(Math.max(0,t-1.6)/1.25),fl=((Math.max(0,t-1.6))%1.25)/1.25;
+  g.fillStyle='#16161a';g.strokeStyle='#3a3a42';g.lineWidth=4;g.fillRect(150,700,170,190);g.strokeRect(150,700,170,190);
+  g.fillStyle='#c8463d';g.fillRect(150,700,170,40);
+  if(!refl){text(flips%2?'MON':'MON',235,820,52,'#e8e8ec','MS',.02);text('NEXT WEEK',235,866,20,'#8a8a94','PM',.12);
+    if(t>1.6&&fl<.25&&t<T.look){g.save();g.globalAlpha=1-fl*4;g.fillStyle='#e8e8ec';g.fillRect(155,745,160,140*(1-fl*4));g.restore();}}
+  // phone glow
+  const w=fig(waiter(t));
+  if(t<T.look+.2){g.save();g.fillStyle='rgba(120,170,255,.9)';g.translate(w.hand[0],w.hand[1]);g.rotate(-.5);g.fillRect(-14,-26,28,48);g.restore();
+    g.save();const gr=g.createRadialGradient(w.hand[0],w.hand[1],0,w.hand[0],w.hand[1],120);gr.addColorStop(0,'rgba(90,140,255,.25)');gr.addColorStop(1,'rgba(90,140,255,0)');g.fillStyle=gr;g.fillRect(w.hand[0]-120,w.hand[1]-120,240,240);g.restore();}
+  // wall
+  const B=builder(t),done=t>=T.b1?T.nB:t<T.b0?0:Math.min(T.nB,B.n);
+  for(let i=0;i<done;i++){const[px,py]=wallPos(i);brick(px,py);}
+  const bp=fig(B.p);if(B.carry&&t<T.b1){brick(bp.hand[0]-BW/2+4,bp.hand[1]-BH/2,1);}
+}
+window.seek=function(t){
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#09090b';g.fillRect(0,0,W,H);
+  const bg=g.createRadialGradient(540,1150,60,540,1150,900);bg.addColorStop(0,'#26262c');bg.addColorStop(1,'#09090b');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // floor + reflection
+  g.save();g.translate(0,2*FL);g.scale(1,-1);g.globalAlpha=.07;scene(t,true);g.restore();
+  const fg=g.createLinearGradient(0,FL,0,H);fg.addColorStop(0,'rgba(9,9,11,.55)');fg.addColorStop(1,'#09090b');g.fillStyle=fg;g.fillRect(0,FL,W,H-FL);
+  g.fillStyle='#3a3a42';g.fillRect(0,FL,W,3);
+  scene(t,false);
+  // text
+  const a0=1;
+  text('SAME GOAL. DIFFERENT START.',540,300,34,'#9a9aa4','PM',.22,a0*(1-io(sg(t,T.end-.3,T.end))));
+  text('WAITS FOR MONDAY',250,560,30,'#e8e8ec','PM',.2,1);
+  text('STARTS TODAY',820,560,30,'#e8e8ec','PM',.2,1);
+  const day=t<T.b0?1:Math.min(90,1+Math.floor(89*sg(t,T.b0,T.b1)));
+  text('DAY',540,1430,26,'#7a7a84','PM',.3,a0);text(String(day),540,1490,64,'#f4f4f6','MS',.04,a0);
+  if(t>T.b1)text(day>=90?'90 DAYS DONE':'',880,1340,26,'#7fe0a0','PM',.2,io(sg(t,T.b1+.2,T.b1+.6)));
+  if(t>T.look+.3)text('STILL WAITING',250,1340,26,'#ff8a72','PM',.2,io(sg(t,T.look+.3,T.look+.7)));
+  const e=io(sg(t,T.end,T.end+.5));
+  text('YOU DON\'T NEED MONDAY.',540,300,52,'#ffffff','MS',.04,e);
+  text('YOU NEED DAY ONE.',540,372,52,'#ffd34d','MS',.04,io(sg(t,T.end+.35,T.end+.85)));
+  text('TRACK DAY ONE · LINK IN BIO',540,1640,28,'#e8e8ec','PM',.18,io(sg(t,T.cta,T.cta+.5)));
+  text('ANIMATED STICK HABIT',540,1830,18,'#5a5a64','PM',.4,1);
+};
+window.ready=document.fonts.load('800 40px MS').then(()=>document.fonts.load('40px PM')).then(()=>{window.seek(0)});
+</script></body></html>

@@ -1,0 +1,4 @@
+{"voice":"af_heart","speed":1.08,"vo":[],
+ "sfx":[{"t":0.0,"name":"whoosh_short","gain":-14},{"t":2.4,"name":"pop","gain":-10},{"t":12.4,"name":"impact_hard","gain":-9},{"t":12.55,"name":"uhoh","gain":-14},
+        {"t":13.1,"name":"impact_hard","gain":-10},{"t":13.45,"name":"impact_hard","gain":-12},{"t":14.3,"name":"chime_up","gain":-8}],
+ "music":{"mood":"calm","bpm":96,"key":"A minor","gain":-6}}

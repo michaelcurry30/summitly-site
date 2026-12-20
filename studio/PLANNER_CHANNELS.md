@@ -7,9 +7,9 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 
 | channel | Metricool blogId | YouTube | Instagram | format bible |
 |---|---|---|---|---|
-| Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | FOURPANEL_BIBLE.md (+ STICK_BIBLE.md) |
-| Quiet Progress | 7996103 | "Quiet Progress" @quietprogress.habits (UCglq9PCr4ucU5dt3Xc2Blfg) | (old whatif.daily.3d account) | QUIET_BIBLE.md |
-| Habit Dojo | 8048779 | "Habit Dojo" @thehabitdojo (UC5Shye3WbdJhHRCkoy3UnmQ) | habit.dojo | DOJO_BIBLE.md |
+| Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | VS_BIBLE.md STICK (from 2026-12-20) |
+| Quiet Progress | 7996103 | "Quiet Progress" @quietprogress.habits (UCglq9PCr4ucU5dt3Xc2Blfg) | (old whatif.daily.3d account) | VS_BIBLE.md GLOW (from 2026-12-20) |
+| Habit Dojo | 8048779 | "Habit Dojo" @thehabitdojo (UC5Shye3WbdJhHRCkoy3UnmQ) | habit.dojo | VS_BIBLE.md GLOW (from 2026-12-20; NO ninja videos) |
 
 ## Honesty: there is NO free product in the store right now
 Never say "free" (no "free habit tracker", "free tracker in bio"). Use one of these CTAs (rotate):

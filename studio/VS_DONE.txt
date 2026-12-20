@@ -1,0 +1,2 @@
+vs-monday | STICK | Animated Stick Habit | Waits for Monday vs Starts Today
+glow-alarm | GLOW | Quiet Progress | Motivation vs Discipline at 7:00 AM
