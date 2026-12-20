@@ -1,11 +1,13 @@
 # VS BIBLE (2026-12-19): "X vs Y" comparison videos, the new style on all 3 planner channels
 
 Michael sent reference grids on 2026-12-19 and asked for these two looks (our own characters, never copies):
-- **STICK** (Animated Stick Habit): white glowing stick figures on near-black, spaced IBM Plex Mono captions,
+- **STICK** (One Habit Away, brand 7858926): white glowing stick figures on near-black, spaced IBM Plex Mono captions,
   left person = the bad habit, right person = the good habit. Reference build: `vs-monday/` (WAITS FOR MONDAY vs STARTS TODAY).
-- **GLOW** (Quiet Progress + Habit Dojo): soft glowing cartoon characters, purple = the weak side (Motivation, Overthinker,
+- **GLOW** (Daily Discipline, brand 8097005): soft glowing cartoon characters, purple = the weak side (Motivation, Overthinker,
   Snoozer...), yellow = the strong side (Discipline, Doer...). Night-blue room. Reference build: `glow-alarm/`
   (MOTIVATION vs DISCIPLINE at 7:00 AM). Michael does NOT like the old ninja/dojo videos: never make them again.
+
+Animated Stick Habit keeps its neon four-panel videos (FOURPANEL_BIBLE.md), not these.
 
 Every video: 1080x1920, 30 fps, 14–17 s, no voice-over, sound.json (sfx from kit/sound/sfx only + calm music, gain -6),
 page contract from studio/render.mjs (STAGE_W/H, DURATION, FPS, ready, seek(t)), deterministic (no Math.random without a seed).

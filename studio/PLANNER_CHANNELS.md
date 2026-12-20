@@ -5,11 +5,14 @@ Michael (2026-12-13) went back to the habit-planner setup: Gumroad store https:/
 Ultimate Bundle $12.99). Posts at 09:00, 16:00 and 21:00 America/Chicago on every channel. This file overrides
 CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 channels.
 
-| channel | Metricool blogId | YouTube | Instagram | format bible |
+| channel | Metricool blogId | YouTube | Instagram | format |
 |---|---|---|---|---|
-| Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | VS_BIBLE.md STICK (from 2026-12-20) |
-| Quiet Progress | 7996103 | "Quiet Progress" @quietprogress.habits (UCglq9PCr4ucU5dt3Xc2Blfg) | (old whatif.daily.3d account) | VS_BIBLE.md GLOW (from 2026-12-20) |
-| Habit Dojo (YouTube renamed "Daily Discipline" 2026-12-19) | 8048779 | "Daily Discipline" @thehabitdojo (UC5Shye3WbdJhHRCkoy3UnmQ) | habit.dojo | VS_BIBLE.md GLOW (from 2026-12-20; NO ninja videos) |
+| Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | FOURPANEL_BIBLE.md (neon four-panel, Michael wants it to KEEP this look) |
+| Daily Discipline | 8097005 | "Daily Discipline" @dailydiscipline.habits (UCXL4qy2pJKIHhdmuB6DEZiQ, 48 subs, ex CozyWrap1) | dailydiscipline.daily (ex rep_atlas/zevraathletics) | VS_BIBLE.md GLOW: Motivation vs Discipline series |
+| One Habit Away | 7858926 | "One Habit Away" @onehabitaway.habits (UCc11X5RnLJFjK3pGdEoBBeg, ex ZEVRA Training) | onehabitaway.habits (ex cozywrapshop) | VS_BIBLE.md STICK: white stick X vs Y |
+
+2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Quiet Progress (7996103),
+Habit Dojo (8048779, its YouTube still shows "Daily Discipline" until a rename is allowed ~Dec 27) get NO posts now.
 
 ## Honesty: there is NO free product in the store right now
 Never say "free" (no "free habit tracker", "free tracker in bio"). Use one of these CTAs (rotate):
