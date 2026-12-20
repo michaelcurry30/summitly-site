@@ -17,3 +17,5 @@ quiet-q16 | cta: small steps add up · tracker in bio
 quiet-q17 | cta: start tonight · tracker in bio
 o1w-q18 (= quiet-q18 spec) | Only 1 Works | cta: track your habits · link in bio
 o1w-q19 (= quiet-q19 spec) | Only 1 Works | cta: get the habit planner · link in bio
+qp-q18 | Quiet Progress YouTube (7996103) | cta: track your habits · link in bio
+qp-q19 | Quiet Progress YouTube (7996103) | cta: get the habit planner · link in bio
