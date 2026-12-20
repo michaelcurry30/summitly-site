@@ -3,11 +3,11 @@
 from the 5-scene template (hook / problem / roof WORD CUT / fix / payoff + endCardPlanner). Run measure first."""
 import json, re, sys, importlib.util, subprocess, os
 EC = {
- 'a': ('<div data-max="160"><i class="cy">START</i></div><div data-max="160">TONIGHT</div>', [.35, .7], '<span class="chip dark" style="font-size:40px">FREE TRACKER · LINK IN <b>BIO</b></span>'),
- 'b': ('<div data-max="140">DON’T WATCH IT.</div><div data-max="160"><i class="cy">TRACK</i> <i class="cy">IT.</i></div>', [.35, .5, .65, 1.15, 1.35], '<span class="chip dark" style="font-size:46px">FREE TRACKER IN <b>BIO</b></span>'),
- 'c': ('<div data-max="140">DAY ONE</div><div data-max="160"><i class="cy">STARTS</i> <i class="cy">NOW</i></div>', [.35, .55, .8, 1.0], '<span class="chip dark" style="font-size:40px">FREE TRACKER · LINK IN <b>BIO</b></span>'),
- 'd': ('<div data-max="140">SMALL STEPS</div><div data-max="160"><i class="cy">ADD</i> <i class="cy">UP</i></div>', [.35, .55, .85, 1.0], '<span class="chip dark" style="font-size:46px">FREE TRACKER IN <b>BIO</b></span>'),
- 'e': ('<div data-max="120">STOP WASTING</div><div data-max="140"><i class="cy">YOUR</i> <i class="cy">POTENTIAL</i></div>', [.35, .6, .9, 1.15], '<span class="chip dark" style="font-size:34px">FREE PLANNER PAGES · LINK IN <b>BIO</b></span>'),
+ 'a': ('<div data-max="160"><i class="cy">START</i></div><div data-max="160">TONIGHT</div>', [.35, .7], '<span class="chip dark" style="font-size:40px">HABIT PLANNER · LINK IN <b>BIO</b></span>'),
+ 'b': ('<div data-max="140">DON’T WATCH IT.</div><div data-max="160"><i class="cy">TRACK</i> <i class="cy">IT.</i></div>', [.35, .5, .65, 1.15, 1.35], '<span class="chip dark" style="font-size:46px">PLANNER IN <b>BIO</b></span>'),
+ 'c': ('<div data-max="140">DAY ONE</div><div data-max="160"><i class="cy">STARTS</i> <i class="cy">NOW</i></div>', [.35, .55, .8, 1.0], '<span class="chip dark" style="font-size:40px">HABIT PLANNER · LINK IN <b>BIO</b></span>'),
+ 'd': ('<div data-max="140">SMALL STEPS</div><div data-max="160"><i class="cy">ADD</i> <i class="cy">UP</i></div>', [.35, .55, .85, 1.0], '<span class="chip dark" style="font-size:46px">PLANNER IN <b>BIO</b></span>'),
+ 'e': ('<div data-max="120">STOP WASTING</div><div data-max="140"><i class="cy">YOUR</i> <i class="cy">POTENTIAL</i></div>', [.35, .6, .9, 1.15], '<span class="chip dark" style="font-size:34px">HABIT PLANNERS · LINK IN <b>BIO</b></span>'),
 }
 def words(h): return len(re.sub(r'<[^>]+>', ' ', h).split())
 def beats(a, b, n): return [round(a + i * (b - a) / max(1, n - 1), 2) for i in range(n)] if n > 1 else [round(a, 2)]
@@ -78,7 +78,7 @@ const SC = [
   {{ a: A.prob, b: A.roof, env: E.e2, whip: 'left', envOpt: {P.get('envOpt2', '() => ({})')}, cam: t => ({{ x: lerp(540, 600, seg(t, A.prob, A.roof)), y: 1120, z: lerp(1.18, 1.28, io(seg(t, A.prob, A.roof))) + .04 * tri(t, K.pk, K.pk + .3), r: -1.5 }}), draw: drawProb }},
   {{ a: A.roof, b: A.fix, env: E.roof, whip: 'up', cam: t => {{ const push = io(seg(t, A.roof + .1, K.TH)) * .07, punch = .05 * tri(t, K.TH, K.TH + .25);
       return {{ x: lerp(545, 575, seg(t, A.roof, A.fix)), y: lerp(900, 880, seg(t, A.roof, A.fix)), z: 1.2 + push + punch }}; }},
-    draw(ctx, t) {{ WC.draw(ctx, t, {{ in: A.roof + .05, mode: '{P.get('cutmode', 'drop')}', h: 240, cut: K.TH, wob: .6, kick: 1.2, fadeAt: A.fix - .1 }}); D(ctx, nin(t, roofTL(t), Object.assign({{ ground: 1500 }}, roofTr(t)))); }} }},
+    draw(ctx, t) {{ WC.draw(ctx, t, {{ in: A.roof + .05, mode: '{P.get('cutmode', 'drop')}', h: 240, cut: K.TH, wob: .6, kick: {P.get('kick', 1.2)}, fadeAt: A.fix - .1 }}); D(ctx, nin(t, roofTL(t), Object.assign({{ ground: 1500 }}, roofTr(t)))); }} }},
   {{ a: A.fix, b: A.pay, env: E.e4, whip: 'left', envOpt: {P.get('envOpt4', '() => ({})')}, cam: t => ({{ x: lerp(560, 620, seg(t, A.fix, A.pay)), y: 1120, z: lerp(1.25, 1.33, io(seg(t, A.fix, A.pay))) + .03 * tri(t, K.f2, K.f2 + .3) }}), draw: drawFix }},
   {{ a: A.pay, b: DUR + 1, env: E.mtn, whip: 'left', cam: t => ({{ x: 540, y: lerp(960, 985, seg(t, A.pay, EC0)), z: lerp(1.16, 1.24, io(seg(t, A.pay, EC0))) + .03 * tri(t, {pay2t}, {pay2t} + .3) }}),
     envOpt: t => ({{ rise: .3 + .6 * io(seg(t, A.pay, EC0 - .2)) }}),
@@ -89,7 +89,7 @@ function seek(t) {{
   W.seek(t, SC, {{ shake: [sh[0], sh[1] + imp(K.pk, 6) + imp(K.f2, 4)], flash: WC.flash(t, K.TH), flashColor: '#ff6fae' }});
   S.kinShow(hookH, t, 0, A.prob - .15, {{ hold0: true, beats: {json.dumps(hookB)} }});
   S.kinShow(probH, t, {s1 + .02:.2f}, A.roof - .3, {{ beats: {json.dumps(probB)} }});
-  S.kinShow(ninH, t, {sn + .02:.2f}, K.TH + .1, {{ beats: {json.dumps(ninB)}, style: 'slam' }});
+  S.kinShow(ninH, t, {sn + .02:.2f}, K.TH + {P.get('ninout', .1)}, {{ beats: {json.dumps(ninB)}, style: 'slam' }});
   S.kinShow(fixH, t, {s3 + .02:.2f}, A.pay - .15, {{ beats: {json.dumps(fixB)} }});
   S.kinShow(pay1, t, {s4 + .02:.2f}, EC0 - .3, {{ beats: {json.dumps(payB)}, style: 'slam' }});
   S.kinShow(pay2, t, {pay2t}, EC0 - .3, {{ beats: {json.dumps(beats(pay2t, pay2t + .3, words(H[5])))}, style: 'slam' }});

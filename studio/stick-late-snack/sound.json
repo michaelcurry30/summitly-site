@@ -1,0 +1,210 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "cast": {
+  "NINJA": {
+   "voice": "blend:am_michael:0.6,am_puck:0.4",
+   "speed": 1.0
+  }
+ },
+ "vo": [
+  {
+   "t": 0.15,
+   "text": "Eleven P M. Still awake. Why am I so hungry?"
+  },
+  {
+   "t": 3.4,
+   "text": "Chips. Soda. One more bite. Late-night cravings."
+  },
+  {
+   "t": 6.5,
+   "text": "Gotcha.",
+   "who": "NINJA"
+  },
+  {
+   "t": 7.5,
+   "text": "Track every snack for one week. Spot the pattern."
+  },
+  {
+   "t": 10.45,
+   "text": "Track it, then you beat it."
+  },
+  {
+   "t": 11.95,
+   "text": "Day one starts now. Grab the habit planner, link in bio."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.05,
+   "name": "whoosh_long",
+   "gain": -9,
+   "align": "start"
+  },
+  {
+   "t": 1.0,
+   "name": "impact_soft",
+   "gain": -14
+  },
+  {
+   "t": 1.6,
+   "name": "uhoh",
+   "gain": -12
+  },
+  {
+   "t": 3.3,
+   "name": "whoosh_long",
+   "gain": -8
+  },
+  {
+   "t": 3.6,
+   "name": "pop",
+   "gain": -14
+  },
+  {
+   "t": 4.2,
+   "name": "pop",
+   "gain": -14
+  },
+  {
+   "t": 4.8,
+   "name": "pop",
+   "gain": -14
+  },
+  {
+   "t": 5.5,
+   "name": "impact_soft",
+   "gain": -10
+  },
+  {
+   "t": 6.3,
+   "name": "whoosh_long",
+   "gain": -8
+  },
+  {
+   "t": 6.43,
+   "name": "land",
+   "gain": -8
+  },
+  {
+   "t": 6.7,
+   "name": "shing",
+   "gain": -6
+  },
+  {
+   "t": 6.95,
+   "name": "riser",
+   "gain": -12,
+   "align": "end"
+  },
+  {
+   "t": 7.2,
+   "name": "whoosh_short",
+   "gain": -8
+  },
+  {
+   "t": 7.2,
+   "name": "slice",
+   "gain": -5
+  },
+  {
+   "t": 7.2,
+   "name": "impact_hard",
+   "gain": -11
+  },
+  {
+   "t": 7.6,
+   "name": "whoosh_long",
+   "gain": -8
+  },
+  {
+   "t": 8.2,
+   "name": "chime_up",
+   "gain": -12
+  },
+  {
+   "t": 8.8,
+   "name": "ui_tap",
+   "gain": -15
+  },
+  {
+   "t": 9.2,
+   "name": "ui_tap",
+   "gain": -15
+  },
+  {
+   "t": 9.8,
+   "name": "chime_up",
+   "gain": -11,
+   "pitch": 2
+  },
+  {
+   "t": 10.25,
+   "name": "whoosh_long",
+   "gain": -8
+  },
+  {
+   "t": 10.47,
+   "name": "pop",
+   "gain": -13
+  },
+  {
+   "t": 11.0,
+   "name": "shing",
+   "gain": -10
+  },
+  {
+   "t": 11.65,
+   "name": "whoosh_short",
+   "gain": -7
+  },
+  {
+   "t": 11.9,
+   "name": "sting",
+   "gain": -6
+  },
+  {
+   "t": 12.05,
+   "name": "land",
+   "gain": -10
+  },
+  {
+   "t": 12.85,
+   "name": "pop",
+   "gain": -11
+  }
+ ],
+ "music": [
+  {
+   "mood": "hype",
+   "bpm": 118,
+   "key": "A minor",
+   "from": 0,
+   "to": 7.6,
+   "hit": 7.2,
+   "stops": [
+    [
+     6.75,
+     7.18
+    ]
+   ],
+   "gain": -10
+  },
+  {
+   "mood": "chill",
+   "bpm": 90,
+   "key": "C major",
+   "from": 7.6,
+   "to": 10.25,
+   "gain": -11
+  },
+  {
+   "mood": "hype",
+   "bpm": 118,
+   "key": "C major",
+   "from": 10.25,
+   "hit": 11.65,
+   "gain": -11
+  }
+ ]
+}
