@@ -8,7 +8,7 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 | channel | Metricool blogId | YouTube | Instagram | format |
 |---|---|---|---|---|
 | Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | FOURPANEL_BIBLE.md (neon four-panel, Michael wants it to KEEP this look) |
-| Only 1 Works | 8097005 (Instagram + YouTube, same video) | "Only 1 Works" @only1works.habits (UCXL4qy2pJKIHhdmuB6DEZiQ, 48 subs) | dailydiscipline.daily (to be renamed only1works) | FOURPANEL_BIBLE.md, made by the Animated Stick Habit task |
+| Only 1 Works | 8097005 (Instagram + YouTube, same video) | "Only 1 Works" @only1works.habits (UCXL4qy2pJKIHhdmuB6DEZiQ, 48 subs) | only1works.habits | NINJA_PLANNER.md: blue cyan-headband stick ninja, habit + tracking it, planner end card (own task) |
 | One Habit Away | 7858926 | "One Habit Away" @onehabitaway.habits (UCc11X5RnLJFjK3pGdEoBBeg, ex ZEVRA Training) | onehabitaway.habits (ex cozywrapshop) | VS_BIBLE.md STICK: white stick X vs Y |
 
 2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Quiet Progress (7996103),
