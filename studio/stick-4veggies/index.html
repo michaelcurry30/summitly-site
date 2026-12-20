@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Eat More Veggies</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO EAT MORE VEGGIES. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // only salad from now on: a salad bowl that keeps refilling and growing, eats faster, so full, falls off the stool
+  sRefill: k => 2.0 + k * 1.2, sFull: 7.0, sFall: 8.8,
+  // blend it all together: drop veggie after veggie in a blender, blend, pour, sip, EW, face down on the desk
+  bDrop: k => 1.2 + k * 0.9, bBlend: 5.9, bPour: 7.2, bSip: 7.6, bEw: 8.1, bSlump: 8.6,
+  // buy them, never eat them: scrolls while the veggies rot, flies, doorbell, pizza
+  rLater: 2.0, rFly: 5.0, rBell: 8.3, rGrab: 8.7,
+  // one veggie every meal: a broccoli on the plate, eat it, tick the calendar
+  meal: k => 1.0 + k * 1.0,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['ONLY SALAD|FROM NOW ON', 'BLEND IT|ALL TOGETHER', 'BUY THEM,|NEVER EAT THEM', 'ONE VEGGIE|EVERY MEAL'], s: 1.3,
+  hook: ['4 WAYS TO EAT MORE VEGGIES.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['ADD <i class="fp-hl">ONE VEGGIE</i>', 'TO <i class="fp-hl">EVERY MEAL.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> GO GET YOUR PLANNER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset, TOP = -200;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE;
+const seat = o => Object.assign({ hip: [0, -104], lean: .2, tilt: .16, hr: [124, -238], hl: [98, -238], fr: [88, 0], fl: [70, 0], tail: .2, face: 'f', kneeUp: 1 }, o);
+// ---- project poses
+P.fWreck = (u, a) => { const tw = Math.sin(u * 20) * 3 * (1 - seg(u, 0, 1.5));
+  return { hip: [-90, -34], lean: 1.5, tilt: .2, hr: [110 + tw, -120], hl: [150, 4], fr: [-250, -80], fl: [-262, 0], tail: .05, face: 'x', kneeBack: 1 }; };
+P.vSit = (u, a) => { const b = Math.sin(u * 2.2); return seat({ hip: [0, -104 + b], hr: [118, -214 + b], hl: [94, -212 + b], face: a.face || 'n', lean: .16 }); };
+const eatC = (u, per) => .5 - .5 * Math.cos(TAU * u / per);
+P.vEat = (u, a) => { const c = eatC(u, a.per || .6), j = a.jit ? Math.sin(u * 40) * 3 : 0;
+  return seat({ hip: [j, -104], lean: lerp(.24, .08, c), tilt: lerp(.2, -.12, c), hr: [lerp(132, 66, c), lerp(-214, -300, c)], hl: [96, -212], face: a.face || (c > .6 ? 'c' : 'h') }); };
+P.vFull = (u, a) => { const b = Math.sin(u * 3); return seat({ hip: [0, -104], lean: -.14 + .02 * b, tilt: -.08, hr: [34, -150], hl: [14, -146], face: 'w', elbowOut: 1 }); };
+P.vSip = (u, a) => { const k = io(seg(u, 0, .2)); return seat({ hip: [0, -104], lean: lerp(.2, -.05, k), tilt: lerp(.16, -.4, k), hr: [lerp(150, 58, k), lerp(-214, -312, k)], hl: [98, -212], face: 'c' }); };
+P.vGag = (u, a) => { const j = Math.sin(u * 38) * 4; return seat({ hip: [j, -104], lean: -.16, tilt: .1, hr: [40 + j, -280], hl: [20 + j, -270], face: 'x', elbowOut: 1 }); };
+const ID = { face: 'n' };
+const k0 = [[0, 'vSit', ID], [T.go, 'vEat', { per: .55, face: 'h' }, .2], [4.2, 'vEat', { per: .4, face: 'd' }, .1], [6.0, 'vEat', { per: .32, face: 'w', jit: 1 }, .1],
+  [T.sFull, 'vFull', {}, .25], [T.sFall, 'fWreck', {}, .3], [RS, 'vSit', ID, .45]];
+const k1 = [[0, 'vSit', ID]];
+for (let k = 0; k < 5; k++) k1.push([T.bDrop(k) - .25, 'qGrab', { x: 220, y: -330, face: 'h' }, .15], [T.bDrop(k) + .25, 'vSit', { face: 'h' }, .2]);
+k1.push([T.bBlend, 'qGrab', { x: 214, y: -236, face: 'h' }, .15], [T.bPour, 'vSit', { face: 'n' }, .2], [T.bSip, 'vSip', {}, .2], [T.bEw, 'vGag', {}, .1], [T.bSlump, 'qSleep', { face: 'x' }, .2], [RS, 'vSit', ID, .45]);
+const k2 = [[0, 'vSit', ID], [T.go, 'qScroll', { d0: 0, rate: .08, face: 'g' }, .3], [T.rBell, 'qPanicSit', {}, .1], [T.rGrab, 'vEat', { per: .5, face: 'h' }, .2], [RS, 'vSit', ID, .45]];
+const k3 = [[0, 'vSit', ID]];
+for (let k = 0; k < 12; k++) { const m = T.meal(k); k3.push([m + .1, 'vEat', { per: .55 }, .15], [m + .65, 'vSit', { face: 'h' }, .15]); }
+k3.push([T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qRelax', {}, .3], [18.9, 'qPump', {}, .2], [20.0, 'qRelax', {}, .3], [21.0, 'qPump', {}, .2], [RS, 'vSit', ID, .4]);
+const tl = [TL(k0), TL(k1), TL(k2), TL(k3)];
+const failT = [T.sFall, T.bSlump, T.rBell];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+
+// ---- props (all bottoms sit on the desk top y)
+const mixC = (a, b, k) => { const A = a.match(/\w\w/g).map(h => parseInt(h, 16)), B = b.match(/\w\w/g).map(h => parseInt(h, 16)); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+function broccoli(ctx, x, y, zz, rot = 0, rotK = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = mixC('#8ee07a', '#8a7a4a', rotK); F.rr(ctx, -7, -26, 14, 26, 5); ctx.fill();
+  ctx.fillStyle = mixC('#2ecc5a', '#6b5a2e', rotK); [[-14, -32, 15], [14, -32, 15], [0, -44, 17]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, TAU); ctx.fill(); });
+  ctx.restore(); }
+function carrot(ctx, x, y, zz, rot = 0, rotK = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = mixC('#ff8a2a', '#7a5a3a', rotK); ctx.beginPath(); ctx.moveTo(-12, -46); ctx.lineTo(12, -46); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = mixC('#3fdc6a', '#6b5a2e', rotK); ctx.fillRect(-7, -60, 5, 14); ctx.fillRect(2, -60, 5, 14);
+  ctx.restore(); }
+function plate(ctx, x, y, zz) { ctx.save(); ctx.fillStyle = '#e9e6ff'; ctx.beginPath(); ctx.ellipse(x, y - 4 * zz, 56 * zz, 10 * zz, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#c9c4ea'; ctx.beginPath(); ctx.ellipse(x, y - 6 * zz, 36 * zz, 5 * zz, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+function bowl(ctx, x, y, zz, heap, t) {      // big salad bowl, heap 0..1.6 = how high the salad is piled
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  const H = 20 + 70 * heap; ctx.fillStyle = '#2ecc5a';
+  for (let k = 0; k < 9; k++) { const a = -1.2 + k * .3, r = 22 + 6 * hash(k * 1.9); ctx.beginPath(); ctx.arc(Math.sin(a) * 50, -50 - H * Math.cos(a * .8) * .8, r, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#ff5a5a'; [[-24, -62 - H * .6], [20, -70 - H * .7]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a, b, 9, 0, TAU); ctx.fill(); });
+  ctx.fillStyle = '#ffd23f'; F.rr(ctx, -80, -58, 160, 10, 5); ctx.fill();
+  ctx.fillStyle = '#e8b830'; ctx.beginPath(); ctx.moveTo(-80, -52); ctx.quadraticCurveTo(-74, 0, -30, 0); ctx.lineTo(30, 0); ctx.quadraticCurveTo(74, 0, 80, -52); ctx.closePath(); ctx.fill();
+  ctx.restore(); }
+function blender(ctx, x, y, zz, fill, col, shake) {
+  ctx.save(); ctx.translate(x + shake, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#3a4060'; F.rr(ctx, -34, -34, 68, 34, 8); ctx.fill(); ctx.fillStyle = '#ff3b4e'; ctx.beginPath(); ctx.arc(0, -17, 6, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(200,230,255,.25)'; ctx.beginPath(); ctx.moveTo(-28, -36); ctx.lineTo(-38, -150); ctx.lineTo(38, -150); ctx.lineTo(28, -36); ctx.closePath(); ctx.fill();
+  if (fill > 0) { const h = 110 * fill; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-28, -38); ctx.lineTo(-28 - 10 * h / 112, -38 - h); ctx.lineTo(28 + 10 * h / 112, -38 - h); ctx.lineTo(28, -38); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(220,240,255,.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-28, -36); ctx.lineTo(-38, -150); ctx.lineTo(38, -150); ctx.lineTo(28, -36); ctx.stroke();
+  ctx.fillStyle = '#3a4060'; F.rr(ctx, -42, -162, 84, 14, 5); ctx.fill();
+  ctx.restore(); }
+function glass(ctx, x, y, zz, fill, col) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  if (fill > 0) { ctx.fillStyle = col; ctx.fillRect(-16, -4 - 52 * fill, 32, 52 * fill); }
+  ctx.strokeStyle = 'rgba(220,240,255,.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-18, -62); ctx.lineTo(-16, 0); ctx.lineTo(16, 0); ctx.lineTo(18, -62); ctx.stroke(); ctx.restore(); }
+function pizzaBox(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#c9925a'; F.rr(ctx, -70, -16, 140, 16, 4); ctx.fill();
+  ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.ellipse(0, -18, 58, 10, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ff3b4e'; [[-26, -19], [6, -21], [30, -17]].forEach(([a, b]) => { ctx.beginPath(); ctx.ellipse(a, b, 9, 4, 0, 0, TAU); ctx.fill(); });
+  ctx.restore(); }
+function slice(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.moveTo(-16, -10); ctx.lineTo(18, -14); ctx.lineTo(0, 22); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ff3b4e'; ctx.beginPath(); ctx.arc(1, -4, 4, 0, TAU); ctx.fill(); ctx.fillStyle = '#c9925a'; ctx.fillRect(-17, -16, 36, 6); ctx.restore(); }
+function flies(ctx, x, y, t, n, zz) { ctx.save(); for (let k = 0; k < n; k++) { const a = t * (3 + k) + k * 2.1, fx = x + Math.cos(a) * (30 + 12 * k) * zz, fy = y + Math.sin(a * 1.3) * 22 * zz;
+  ctx.fillStyle = '#d8dcf0'; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(fx - 4, fy - 5, 5, 3, -.5, 0, TAU); ctx.ellipse(fx + 4, fy - 5, 5, 3, .5, 0, TAU); ctx.fill();
+  ctx.globalAlpha = 1; ctx.fillStyle = '#12131c'; ctx.beginPath(); ctx.arc(fx, fy, 4, 0, TAU); ctx.fill(); } ctx.restore(); }
+function stink(ctx, x, y, t, k, zz) { if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#9ad36a'; ctx.lineWidth = 4 * zz; ctx.lineCap = 'round'; ctx.globalAlpha = k * .8;
+  for (let j = -1; j <= 1; j++) { ctx.beginPath(); for (let u = 0; u <= 1; u += .1) ctx.lineTo(x + j * 22 * zz + Math.sin(u * 9 + t * 4 + j) * 6 * zz, y - u * 70 * zz); ctx.stroke(); } ctx.restore(); }
+const VEG = [broccoli, carrot, broccoli, carrot, broccoli];
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const X = q.fx + 20, pos = { x: X, y: q.fl, s, fx: 1 };
+  const D = F.desk(ctx, q, X, q.fl, s, { top: TOP, laptop: false });
+  const spot = D.spot, top = D.top;
+  if (i === 0) { let heap = 1; for (let k = 0; k < 5; k++) heap += live ? .12 * oBack(seg(t, T.sRefill(k), T.sRefill(k) + .3)) : 0;
+    bowl(ctx, spot(200), top, z * .62 * (1 + .25 * (heap - 1)), heap, t); }
+  if (i === 1) { const nIn = live ? [0, 1, 2, 3, 4].filter(k => t > T.bDrop(k) + .2).length : 0;
+    const fill = live ? (t < T.bPour ? .15 * nIn : lerp(.75, .3, oC(seg(t, T.bPour, T.bPour + .4)))) : 0;
+    const col = t > T.bBlend + .2 ? '#6b7a2e' : '#3fbf5a', sh = live && t > T.bBlend && t < T.bPour - .1 ? Math.sin(t * 70) * 4 : 0;
+    blender(ctx, spot(232), top, z * .7, fill, col, sh);
+    { const left = live ? 5 - [0, 1, 2, 3, 4].filter(k => t > T.bDrop(k) - .3).length : 5; ctx.save();
+      for (let k = 0; k < left; k++) VEG[k](ctx, spot(92) + (k - 2) * 9 * z, top - 26 * z, z * .42, (k - 2) * .18);
+      ctx.fillStyle = '#c9925a'; F.rr(ctx, spot(92) - 34 * z, top - 34 * z, 68 * z, 34 * z, 5 * z); ctx.fill(); ctx.fillStyle = '#e8c08a'; ctx.fillRect(spot(92) - 34 * z, top - 22 * z, 68 * z, 6 * z); ctx.restore(); }
+    for (let k = 0; k < 5; k++) { const a = T.bDrop(k); if (!live || t < a - .1 || t > a + .3) continue; const u = seg(t, a - .1, a + .3);
+      VEG[k](ctx, spot(232), lerp(top - 175 * s, top - 60 * s, iC(u)), z * .55, u * 3); }
+    if (live && t > T.bBlend && t < T.bPour) F.impact(ctx, spot(232), top - 120 * s, t, T.bBlend + .05 + Math.floor((t - T.bBlend) / .4) * .4, '#ffffff', z * .5, .3, 6); }
+  if (i === 2) { const rk = live ? seg(t, 2.0, 7.0) : 0; plate(ctx, spot(150), top, z * .8);
+    broccoli(ctx, spot(130), top - 6, z * .6, -.2 - .5 * rk, rk); carrot(ctx, spot(170), top - 6, z * .55, .3 + .6 * rk, rk);
+    if (live && t > T.rBell) pizzaBox(ctx, lerp(q.x1 + 120, spot(262), oC(seg(t, T.rBell, T.rBell + .35))), top, z * .5); }
+  if (i === 3) { plate(ctx, spot(150), top, z * .8);
+    const n = live ? [...Array(12).keys()].filter(k => t > T.meal(k) + .85).length : 0;
+    F.calendar(ctx, q.x0 + 330, q.labBot + 40, 150, 180, 3, 4, k => k < n ? 'v' : '', k => live ? seg(t, T.meal(k) + .85, T.meal(k) + 1.1) : 0, { col: q.col }); }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  if (i === 0 && live && t >= T.sFall) { const u = oC(seg(t, T.sFall, T.sFall + .3)); n.x = lerp(X, q.x0 + 318, u); n.y = lerp(q.fl, q.fl - 6, u); n.s = s * lerp(1, .75, u); }
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    if (live && t > T.go && t < T.sFull) broccoli(ctx, hand[0] + 6, hand[1] + 4, z * .4, .3);
+    for (let k = 0; k < 5; k++) F.impact(ctx, spot(200), top - 110 * s, t, T.sRefill(k), '#2ecc5a', z * .5, .3, 6);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'MORE!', seg(t, 3.2, 4.4), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'SO FULL...', seg(t, T.sFull + .1, T.sFall), { size: 44, rot: -.05, bg: '#ffd23f' });
+    if (live && t > 5.5 && t < T.sFall) F.sweat(ctx, hc, t, 1, 0, z);
+    F.impact(ctx, hc[0], q.fl - 40, t, T.sFall + .3, '#ffffff', z, .4, 8);
+    if (live && t > T.sFall + .6) for (let k = 0; k < 3; k++) { const a = t * 3 + k * TAU / 3; F.sparkle(ctx, hc[0] + 50 * Math.cos(a), hc[1] - 60 + 14 * Math.sin(a), 13, '#ffd23f', .9); }
+  }
+  if (i === 1) {
+    for (let k = 0; k < 5; k++) { const a = T.bDrop(k); if (live && t > a - .3 && t < a - .1) VEG[k](ctx, hand[0], hand[1] + 10, z * .55, 0); }
+    if (live && t >= T.bPour && t < T.bEw) glass(ctx, t < T.bSip ? spot(170) : hand[0] + 4, t < T.bSip ? top : hand[1] + 30, z * .7, t < T.bSip ? oC(seg(t, T.bPour, T.bPour + .35)) : lerp(1, .6, seg(t, T.bSip, T.bEw)), '#6b7a2e');
+    if (live && t >= T.bEw) glass(ctx, spot(170), top, z * .7, .6, '#6b7a2e');
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'HEALTHY!', seg(t, T.bBlend + .1, T.bPour + .2), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'EW!', seg(t, T.bEw, T.bEw + 1.4), { size: 56, rot: -.05, bg: '#6b7a2e', col: '#ffffff' });
+    F.impact(ctx, hc[0], hc[1], t, T.bEw, '#9ad36a', z, .4, 8);
+    stink(ctx, spot(170), top - 70 * s, t, live && t > T.bEw ? 1 : 0, z * .8);
+  }
+  if (i === 2) {
+    if (live && t > T.go - .1 && t < T.rBell) F.phone(ctx, hand[0] + 4, hand[1] - 10, -.3, 1, { held: 1, s: z * .9 });
+    if (live && t > T.rGrab) slice(ctx, hand[0] + 6, hand[1] + 6, z * .7);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'LATER...', seg(t, T.rLater, T.rLater + 1.6), { size: 44, rot: -.05 });
+    stink(ctx, spot(150), top - 60 * s, t, live ? seg(t, 4.5, 6.0) : 0, z * .8);
+    if (live && t > T.rFly) flies(ctx, spot(150), top - 110 * s, t, Math.min(4, 1 + Math.floor((t - T.rFly) / 1.2)), z * .8);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 110, 'PIZZA!', seg(t, T.rBell + .1, T.rBell + 1.6), { size: 50, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, spot(262), top - 30, t, T.rBell + .35, '#ffffff', z * .7, .35, 6);
+  }
+  if (i === 3) {
+    for (let k = 0; k < 12; k++) { const m = T.meal(k);
+      if (live && t > m - .2 && t < m + .3) broccoli(ctx, spot(150), lerp(top - 120, top - 6, oC(seg(t, m - .2, m))), z * .5, 0);
+      if (live && t >= m + .3 && t < m + .6) broccoli(ctx, hand[0] + 6, hand[1] + 4, z * .4, .3);
+      if (live && t > m + .8 && t < m + 1.6) F.tick(ctx, hc[0] + 80, hc[1] - 70, seg(t, m + .8, m + 1.6), z * .8); }
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.sFall + .3, .35, 9) : 0) + (i === 1 ? shk(t, T.bEw, .3, 8) + shk(t, T.bSlump + .2, .25, 6) : 0) + (i === 2 ? shk(t, T.rBell, .3, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
