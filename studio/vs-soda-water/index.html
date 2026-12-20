@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Grabs a Soda vs Drinks Water</title>
+<style>
+@font-face{font-family:PM;src:url(kit/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:MS;src:url(kit/fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// One Habit Away — STICK style "X vs Y" (VS_BIBLE.md). White stick figures on black, no VO.
+window.STAGE_W=1080;window.STAGE_H=1920;window.DURATION=16;window.FPS=30;
+const cv=document.getElementById('c'),g=cv.getContext('2d',{willReadFrequently:true});
+const W=1080,H=1920,FL=1260,PI=Math.PI,D=PI/180;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),io=x=>{x=cl(x);return x*x*(3-2*x)},oC=x=>1-Math.pow(1-cl(x),3),lerp=(a,b,p)=>a+(b-a)*p;
+function dir(a){return[Math.sin(a*D),Math.cos(a*D)]}
+function limb(x,y,a1,l1,a2,l2,f,col,w){const d1=dir(a1),k=[x+f*d1[0]*l1,y+d1[1]*l1],d2=dir(a2),e=[k[0]+f*d2[0]*l2,k[1]+d2[1]*l2];
+  g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.lineTo(e[0],e[1]);g.stroke();return e;}
+function fig(p){const s=p.s||1,f=p.f||1,col='#f4f4f6',far='#b9bac2',w=30*s;
+  const hip=[p.x,p.hy],tA=(p.lean||0),sh=[hip[0]+f*Math.sin(tA*D)*150*s,hip[1]-Math.cos(tA*D)*150*s];
+  g.save();g.shadowColor='rgba(255,255,255,.28)';g.shadowBlur=18*s;
+  const hb=limb(sh[0],sh[1],p.ab[0],92*s,p.ab[1],88*s,f,far,w);limb(hip[0],hip[1],p.lb[0],120*s,p.lb[1],122*s,f,far,w);
+  g.strokeStyle=col;g.lineWidth=w*1.08;g.lineCap='round';g.beginPath();g.moveTo(hip[0],hip[1]);g.lineTo(sh[0],sh[1]);g.stroke();
+  limb(hip[0],hip[1],p.lf[0],120*s,p.lf[1],122*s,f,col,w);
+  const hand=limb(sh[0],sh[1],p.af[0],92*s,p.af[1],88*s,f,col,w);
+  const hc=[sh[0]+f*Math.sin((tA+(p.head||0))*D)*78*s,sh[1]-Math.cos((tA+(p.head||0))*D)*78*s];
+  const gr=g.createRadialGradient(hc[0]-14*s,hc[1]-16*s,6*s,hc[0],hc[1],50*s);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d6d7de');
+  g.fillStyle=gr;g.beginPath();g.arc(hc[0],hc[1],48*s,0,7);g.fill();g.restore();return{hand,hb,hc,sh};}
+// hip height that keeps the front foot on the floor
+function legHy(a1,a2){return FL+4-(120*Math.cos(a1*D)+122*Math.cos(a2*D))}
+function text(s,x,y,size,col,font='PM',sp=.28,a=1){if(a<=0||!s)return;g.save();g.globalAlpha=Math.min(1,a);g.fillStyle=col;
+  const set=z=>{g.font=`${font==='MS'?'800 ':''}${z}px ${font}`;if('letterSpacing' in g)g.letterSpacing=`${sp*z}px`;};
+  set(size);let wd=g.measureText(s).width;if(wd>900){size=size*900/wd;set(size);}
+  g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y);g.restore();}
+function backdrop(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#09090b';g.fillRect(0,0,W,H);
+  const bg=g.createRadialGradient(540,1150,60,540,1150,900);bg.addColorStop(0,'#26262c');bg.addColorStop(1,'#09090b');g.fillStyle=bg;g.fillRect(0,0,W,H);}
+function floorAndScene(t){g.save();g.translate(0,2*FL);g.scale(1,-1);g.globalAlpha=.07;scene(t,true);g.restore();
+  const fg=g.createLinearGradient(0,FL,0,H);fg.addColorStop(0,'rgba(9,9,11,.55)');fg.addColorStop(1,'#09090b');g.fillStyle=fg;g.fillRect(0,FL,W,H-FL);
+  g.fillStyle='#3a3a42';g.fillRect(0,FL,W,3);scene(t,false);}
+// GRABS A SODA vs DRINKS WATER: same thirsty day, 4 cans and a crash vs 8 glasses and still standing tall.
+const T={b0:2.4,b1:12.0,nC:4,nG:8,end:13.0,cta:14.2};
+const LX=330,RX=750;
+function cyc(t,n){if(t<T.b0||t>=T.b1)return{n:t>=T.b1?n:0,ph:0,act:false};const u=n*sg(t,T.b0,T.b1);return{n:Math.floor(u),ph:u%1,act:true};}
+function sipQ(ph){return ph<.3?io(ph/.3):ph<.7?1:1-io((ph-.7)/.3)}
+function soda(t){const c=cyc(t,T.nC),q=c.act?sipQ(c.ph):0,slump=io(sg(t,7,T.b1+.6));
+  const a1=8+slump*8,a2=3-slump*17;
+  return{x:LX,f:1,hy:legHy(a1,a2),lean:2+slump*22,lf:[a1,a2],lb:[-8+slump*4,-3-slump*12],
+    af:[lerp(lerp(10,2,slump),60,q),lerp(lerp(5,0,slump),175,q)],ab:[-16+slump*4,-10+slump*4],head:lerp(slump*30,-14,q)};}
+function water(t){const c=cyc(t,T.nG),q=c.act?sipQ(c.ph):0,win=io(sg(t,T.b1,T.b1+.5));
+  return{x:RX,f:-1,hy:FL-237,lean:2,lf:[8,3],lb:[-8,-3],af:[lerp(lerp(10,60,q),135,win),lerp(lerp(5,175,q),160,win)],ab:[lerp(-16,115,win),lerp(-10,145,win)],head:lerp(-14*q,-8,win)};}
+function can(x,y,crushed,rot=0){g.save();g.translate(x,y);g.rotate(rot);
+  if(crushed){g.fillStyle='#7a7a84';g.beginPath();g.moveTo(-14,0);g.lineTo(14,0);g.lineTo(10,-14);g.lineTo(15,-24);g.lineTo(-13,-26);g.lineTo(-9,-13);g.closePath();g.fill();}
+  else{g.fillStyle='#d8433a';g.fillRect(-14,-48,28,48);g.fillStyle='#f4f4f6';g.fillRect(-14,-32,28,8);g.fillStyle='#b9bac2';g.fillRect(-12,-52,24,5);}
+  g.restore();}
+function glass(x,y,level,rot=0){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='rgba(110,180,255,.75)';const h=46*level;g.fillRect(-14,-h,28,h);
+  g.strokeStyle='#e8e8ec';g.lineWidth=3;g.beginPath();g.moveTo(-16,-52);g.lineTo(-14,0);g.lineTo(14,0);g.lineTo(16,-52);g.stroke();g.restore();}
+function table(x0,x1){g.fillStyle='#3a3a42';g.fillRect(x0,1100,x1-x0,10);g.fillRect(x0+10,1110,8,FL-1110);g.fillRect(x1-18,1110,8,FL-1110);}
+function scene(t,refl){
+  table(80,240);const cc=cyc(t,T.nC).n;for(let i=0;i<T.nC;i++)can(100+i*40,1100,i<cc);
+  table(860,1000);const gn=cyc(t,T.nG).n,lv=1-0.85*gn/T.nG;
+  g.save();g.strokeStyle='#e8e8ec';g.lineWidth=4;g.fillStyle='rgba(110,180,255,.7)';g.fillRect(902,1100-120*lv,56,120*lv);
+  g.beginPath();g.moveTo(898,1100);g.lineTo(898,970);g.lineTo(962,970);g.lineTo(962,1100);g.stroke();
+  g.beginPath();g.moveTo(962,1000);g.quadraticCurveTo(992,1010,962,1060);g.stroke();g.restore();
+  const sc=cyc(t,T.nC),sq=sc.act?sipQ(sc.ph):0,s=fig(soda(t));g.save();g.translate(s.hand[0],s.hand[1]);g.rotate(-sq*1.2);can(0,24,false);g.restore();
+  const wc=cyc(t,T.nG),wq=wc.act?sipQ(wc.ph):0,w=fig(water(t));g.save();g.translate(w.hand[0],w.hand[1]);g.rotate(wq*1.2);glass(0,26,t>=T.b1?.15:lerp(.9,.25,wc.act&&wc.ph>.3?sg(wc.ph,.3,.7):0));g.restore();}
+window.seek=function(t){backdrop();floorAndScene(t);
+  text('SAME THIRST. DIFFERENT DRINK.',540,300,34,'#9a9aa4','PM',.22,1-io(sg(t,T.end-.3,T.end)));
+  text('GRABS A SODA',290,560,30,'#e8e8ec','PM',.2,1);
+  text('DRINKS WATER',790,560,30,'#e8e8ec','PM',.2,1);
+  const hr=t<T.b0?9:Math.min(17,9+Math.floor(8*sg(t,T.b0,T.b1))),hs=(hr>12?hr-12:hr)+(hr>=12?' PM':' AM');
+  text('CANS '+cyc(t,T.nC).n,290,1395,26,'#e8e8ec','PM',.2,1);
+  text('GLASSES '+cyc(t,T.nG).n,790,1395,26,'#e8e8ec','PM',.2,1);
+  text('TIME',540,1460,26,'#7a7a84','PM',.3,1);text(hs,540,1525,64,'#f4f4f6','MS',.04,1);
+  text('STILL GOING',790,1340,26,'#7fe0a0','PM',.2,io(sg(t,T.b1+.2,T.b1+.6)));
+  text('CRASHED',290,1340,26,'#ff8a72','PM',.2,io(sg(t,T.b1+.4,T.b1+.8)));
+  text('SODA BORROWS ENERGY.',540,300,52,'#ffffff','MS',.04,io(sg(t,T.end,T.end+.5)));
+  text('WATER KEEPS YOU GOING.',540,372,52,'#ffd34d','MS',.04,io(sg(t,T.end+.35,T.end+.85)));
+  text('SMALL STEPS ADD UP · TRACKER IN BIO',540,1660,28,'#e8e8ec','PM',.18,io(sg(t,T.cta,T.cta+.5)));
+  text('ONE HABIT AWAY',540,1830,18,'#5a5a64','PM',.4,1);
+};
+window.ready=document.fonts.load('800 40px MS').then(()=>document.fonts.load('40px PM')).then(()=>{window.seek(0)});
+</script></body></html>

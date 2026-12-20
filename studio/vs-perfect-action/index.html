@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Perfectionist vs Action Taker</title>
+<style>
+@font-face{font-family:PM;src:url(kit/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:MS;src:url(kit/fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// One Habit Away — STICK style "X vs Y" (VS_BIBLE.md). White stick figures on black, no VO.
+window.STAGE_W=1080;window.STAGE_H=1920;window.DURATION=16;window.FPS=30;
+const cv=document.getElementById('c'),g=cv.getContext('2d',{willReadFrequently:true});
+const W=1080,H=1920,FL=1260,PI=Math.PI,D=PI/180;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),io=x=>{x=cl(x);return x*x*(3-2*x)},oC=x=>1-Math.pow(1-cl(x),3),lerp=(a,b,p)=>a+(b-a)*p;
+function dir(a){return[Math.sin(a*D),Math.cos(a*D)]}
+function limb(x,y,a1,l1,a2,l2,f,col,w){const d1=dir(a1),k=[x+f*d1[0]*l1,y+d1[1]*l1],d2=dir(a2),e=[k[0]+f*d2[0]*l2,k[1]+d2[1]*l2];
+  g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.lineTo(e[0],e[1]);g.stroke();return e;}
+function fig(p){const s=p.s||1,f=p.f||1,col='#f4f4f6',far='#b9bac2',w=30*s;
+  const hip=[p.x,p.hy],tA=(p.lean||0),sh=[hip[0]+f*Math.sin(tA*D)*150*s,hip[1]-Math.cos(tA*D)*150*s];
+  g.save();g.shadowColor='rgba(255,255,255,.28)';g.shadowBlur=18*s;
+  const hb=limb(sh[0],sh[1],p.ab[0],92*s,p.ab[1],88*s,f,far,w);limb(hip[0],hip[1],p.lb[0],120*s,p.lb[1],122*s,f,far,w);
+  g.strokeStyle=col;g.lineWidth=w*1.08;g.lineCap='round';g.beginPath();g.moveTo(hip[0],hip[1]);g.lineTo(sh[0],sh[1]);g.stroke();
+  limb(hip[0],hip[1],p.lf[0],120*s,p.lf[1],122*s,f,col,w);
+  const hand=limb(sh[0],sh[1],p.af[0],92*s,p.af[1],88*s,f,col,w);
+  const hc=[sh[0]+f*Math.sin((tA+(p.head||0))*D)*78*s,sh[1]-Math.cos((tA+(p.head||0))*D)*78*s];
+  const gr=g.createRadialGradient(hc[0]-14*s,hc[1]-16*s,6*s,hc[0],hc[1],50*s);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d6d7de');
+  g.fillStyle=gr;g.beginPath();g.arc(hc[0],hc[1],48*s,0,7);g.fill();g.restore();return{hand,hb,hc,sh};}
+// hip height that keeps the front foot on the floor
+function legHy(a1,a2){return FL+4-(120*Math.cos(a1*D)+122*Math.cos(a2*D))}
+function text(s,x,y,size,col,font='PM',sp=.28,a=1){if(a<=0||!s)return;g.save();g.globalAlpha=Math.min(1,a);g.fillStyle=col;
+  const set=z=>{g.font=`${font==='MS'?'800 ':''}${z}px ${font}`;if('letterSpacing' in g)g.letterSpacing=`${sp*z}px`;};
+  set(size);let wd=g.measureText(s).width;if(wd>900){size=size*900/wd;set(size);}
+  g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y);g.restore();}
+function backdrop(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#09090b';g.fillRect(0,0,W,H);
+  const bg=g.createRadialGradient(540,1150,60,540,1150,900);bg.addColorStop(0,'#26262c');bg.addColorStop(1,'#09090b');g.fillStyle=bg;g.fillRect(0,0,W,H);}
+function floorAndScene(t){g.save();g.translate(0,2*FL);g.scale(1,-1);g.globalAlpha=.07;scene(t,true);g.restore();
+  const fg=g.createLinearGradient(0,FL,0,H);fg.addColorStop(0,'rgba(9,9,11,.55)');fg.addColorStop(1,'#09090b');g.fillStyle=fg;g.fillRect(0,FL,W,H-FL);
+  g.fillStyle='#3a3a42';g.fillRect(0,FL,W,3);scene(t,false);}
+// PERFECTIONIST vs ACTION TAKER: one keeps redrawing the plan, the other lays 30 bricks.
+const T={b0:2.4,b1:12.4,nB:30,nD:8,look:12.55,end:13.1,cta:14.3};
+function standPose(x,f){return{x,f,hy:FL-237,lean:2,lf:[8,3],lb:[-8,-3],af:[10,5],ab:[-16,-10]}}
+function builder(t){const x=660,f=1;
+  if(t<T.b0||t>=T.b1){const q=t>=T.b1?io(sg(t,T.b1,T.b1+.5)):0;const p=standPose(x,f);p.af=[lerp(10,135,q),lerp(5,160,q)];p.ab=[lerp(-16,115,q),lerp(-10,145,q)];p.head=-6*q;return{p,carry:false};}
+  const u=(t-T.b0)/((T.b1-T.b0)/T.nB),ph=u%1;let dn=ph<.42?io(ph/.42):1-io((ph-.42)/.58);
+  const p={x,f,hy:FL-238+dn*70,lean:dn*58,lf:[4+dn*38,-dn*30],lb:[-6+dn*30,-dn*36],af:[lerp(70,10,dn),lerp(90,0,dn)],ab:[lerp(40,4,dn),lerp(60,0,dn)],head:-dn*20};
+  return{p,carry:ph>.35,n:Math.floor(u)};}
+const DP=(T.b1-T.b0)/T.nD;
+function draft(t){if(t<T.b0)return{n:0,ph:0};if(t>=T.b1)return{n:T.nD,ph:.4};const u=(t-T.b0)/DP;return{n:Math.floor(u),ph:u%1};}
+function perfectionist(t){const x=400,f=-1,d=draft(t),act=t>=T.b0&&t<T.b1;
+  const er=act&&d.ph>.82,wr=act&&d.ph<=.7;const sad=io(sg(t,T.look,T.look+.45));
+  const w1=wr?Math.sin(t*14)*5:er?Math.sin(t*34)*12:0,w2=wr?Math.sin(t*14+1)*8:er?Math.sin(t*34+1)*18:0;
+  const up=t<T.b0?io(sg(t,1.6,T.b0)):t>=T.b1?1-io(sg(t,T.b1,T.b1+.5)):1;
+  return{x,f,hy:FL-237,lean:2+sad*8,lf:[8,3],lb:[-8,-3],af:[lerp(10,70,up)+w1,lerp(5,102,up)+w2],ab:[-16,-10],head:lerp(0,22,sad)};}
+const BX=90,BY=720,BWd=210,BHt=230;
+function board(t,refl){g.fillStyle='#16161a';g.strokeStyle='#5a5a64';g.lineWidth=5;g.fillRect(BX,BY,BWd,BHt);g.strokeRect(BX,BY,BWd,BHt);
+  g.fillStyle='#3a3a42';g.fillRect(BX+30,BY+BHt,8,FL-BY-BHt);g.fillRect(BX+BWd-38,BY+BHt,8,FL-BY-BHt);
+  if(refl)return;const d=draft(t);if(t<T.b0)return;
+  const prog=t>=T.b1?.45:io(sg(d.ph,0,.7)),a=t>=T.b1?1:1-io(sg(d.ph,.82,1));
+  g.save();g.globalAlpha*=a;g.strokeStyle='#e8e8ec';g.lineWidth=5;g.lineCap='round';
+  const L=[[BX+24,BY+70,BX+120,BY+70],[BX+24,BY+105,BX+170,BY+105],[BX+24,BY+140,BX+140,BY+140],[BX+24,BY+175,BX+95,BY+175]];
+  L.forEach((l,i)=>{const p=cl(prog*4-i);if(p>0){g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(lerp(l[0],l[2],p),l[3]);g.stroke();}});
+  g.restore();text('PLAN v'+(Math.min(d.n,T.nD-1)+1+(t>=T.b1?1:0)),BX+BWd/2,BY+32,22,'#ffd34d','PM',.12,1);}
+const BW=62,BH=30,COLS=4,WX=760;
+function brick(x,y,a=1){g.save();g.globalAlpha*=a;g.fillStyle='#e9e6df';g.fillRect(x,y,BW-4,BH-4);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,y+BH-10,BW-4,6);g.restore();}
+function wallPos(i){const r=Math.floor(i/COLS),c=i%COLS;return[WX+c*BW+(r%2?BW/2:0)-(r%2?BW:0)*(c===COLS-1?0:0),FL-(r+1)*BH];}
+function bricksDone(t){const B=builder(t);return t>=T.b1?T.nB:t<T.b0?0:Math.min(T.nB,B.n);}
+function scene(t,refl){board(t,refl);fig(perfectionist(t));
+  const B=builder(t),done=bricksDone(t);for(let i=0;i<done;i++){const[px,py]=wallPos(i);brick(px,py);}
+  const bp=fig(B.p);if(B.carry&&t<T.b1)brick(bp.hand[0]-BW/2+4,bp.hand[1]-BH/2,1);}
+window.seek=function(t){backdrop();floorAndScene(t);
+  text('SAME IDEA. DIFFERENT HABIT.',540,300,34,'#9a9aa4','PM',.22,1-io(sg(t,T.end-.3,T.end)));
+  text('PERFECTIONIST',250,560,30,'#e8e8ec','PM',.2,1);
+  text('ACTION TAKER',830,560,30,'#e8e8ec','PM',.2,1);
+  const d=draft(t),dr=t<T.b0?0:Math.min(T.nD,d.n+(t>=T.b1?0:1));
+  text('DRAFTS '+dr,250,1395,26,'#e8e8ec','PM',.2,1);
+  text('BRICKS '+bricksDone(t),840,1395,26,'#e8e8ec','PM',.2,1);
+  const day=t<T.b0?1:Math.min(30,1+Math.floor(29*sg(t,T.b0,T.b1)));
+  text('DAY',540,1460,26,'#7a7a84','PM',.3,1);text(String(day),540,1525,64,'#f4f4f6','MS',.04,1);
+  text('WALL BUILT',840,1340,26,'#7fe0a0','PM',.2,io(sg(t,T.b1+.2,T.b1+.6)));
+  text('STILL NOT READY',250,1340,26,'#ff8a72','PM',.2,io(sg(t,T.look+.3,T.look+.7)));
+  text('DONE BEATS PERFECT.',540,300,52,'#ffffff','MS',.04,io(sg(t,T.end,T.end+.5)));
+  text('START IMPERFECT.',540,372,52,'#ffd34d','MS',.04,io(sg(t,T.end+.35,T.end+.85)));
+  text('START TONIGHT · TRACKER IN BIO',540,1660,28,'#e8e8ec','PM',.18,io(sg(t,T.cta,T.cta+.5)));
+  text('ONE HABIT AWAY',540,1830,18,'#5a5a64','PM',.4,1);
+};
+window.ready=document.fonts.load('800 40px MS').then(()=>document.fonts.load('40px PM')).then(()=>{window.seek(0)});
+</script></body></html>

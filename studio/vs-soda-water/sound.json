@@ -1,0 +1,98 @@
+{
+ "voice": "af_heart",
+ "speed": 1.08,
+ "vo": [],
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "whoosh_short",
+   "gain": -14
+  },
+  {
+   "t": 3.12,
+   "name": "fizz",
+   "gain": -14
+  },
+  {
+   "t": 5.52,
+   "name": "fizz",
+   "gain": -14
+  },
+  {
+   "t": 7.92,
+   "name": "fizz",
+   "gain": -14
+  },
+  {
+   "t": 10.32,
+   "name": "fizz",
+   "gain": -14
+  },
+  {
+   "t": 3.6,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 4.8,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 6.0,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 7.2,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 8.4,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 9.6,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 10.8,
+   "name": "soft_tap",
+   "gain": -18
+  },
+  {
+   "t": 12.0,
+   "name": "impact_hard",
+   "gain": -9
+  },
+  {
+   "t": 12.4,
+   "name": "fall",
+   "gain": -14
+  },
+  {
+   "t": 13.0,
+   "name": "impact_hard",
+   "gain": -10
+  },
+  {
+   "t": 13.35,
+   "name": "impact_hard",
+   "gain": -12
+  },
+  {
+   "t": 14.2,
+   "name": "chime_up",
+   "gain": -8
+  }
+ ],
+ "music": {
+  "mood": "calm",
+  "bpm": 96,
+  "key": "A minor",
+  "gain": -6
+ }
+}

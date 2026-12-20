@@ -1,2 +1,5 @@
 vs-monday | STICK | Animated Stick Habit | Waits for Monday vs Starts Today
 glow-alarm | GLOW | Quiet Progress | Motivation vs Discipline at 7:00 AM
+vs-scroller-reader | STICK | One Habit Away | Scroller vs Reader (same 30 minutes)
+vs-perfect-action | STICK | One Habit Away | Perfectionist vs Action Taker (done beats perfect)
+vs-soda-water | STICK | One Habit Away | Grabs a Soda vs Drinks Water (same thirst)

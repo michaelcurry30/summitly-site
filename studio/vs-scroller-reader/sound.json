@@ -1,0 +1,7 @@
+{"voice":"af_heart","speed":1.08,"vo":[],
+ "sfx":[{"t":0.0,"name":"whoosh_short","gain":-14},{"t":2.4,"name":"pop","gain":-10},
+        {"t":4.2,"name":"notif_ding","gain":-17},{"t":7.6,"name":"notif_ding","gain":-17},{"t":10.4,"name":"notif_ding","gain":-17},
+        {"t":5.0,"name":"soft_tap","gain":-18},{"t":8.0,"name":"soft_tap","gain":-18},{"t":11.0,"name":"soft_tap","gain":-18},
+        {"t":12.0,"name":"impact_hard","gain":-9},{"t":12.15,"name":"uhoh","gain":-14},
+        {"t":13.0,"name":"impact_hard","gain":-10},{"t":13.35,"name":"impact_hard","gain":-12},{"t":14.2,"name":"chime_up","gain":-8}],
+ "music":{"mood":"calm","bpm":96,"key":"A minor","gain":-6}}
