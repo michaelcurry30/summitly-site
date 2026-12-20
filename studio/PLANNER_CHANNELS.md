@@ -8,8 +8,7 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 | channel | Metricool blogId | YouTube | Instagram | format |
 |---|---|---|---|---|
 | Animated Stick Habit | 7993679 | "Animated Stick Habit" @animatedstickhabit (UCP9jaAyuVRZD-7T7ZldKXVA) | animatedstickhabit | FOURPANEL_BIBLE.md (neon four-panel, Michael wants it to KEEP this look) |
-| Only 1 Works (YouTube only) | 8097005 (YouTube provider ONLY) | "Only 1 Works" @only1works.habits (UCXL4qy2pJKIHhdmuB6DEZiQ, 48 subs) | (none: 8097005 IG is Daily Discipline) | FOURPANEL_BIBLE.md, made by the Animated Stick Habit task |
-| Daily Discipline (Instagram only) | 8097005 (Instagram provider ONLY) | NOT on YouTube (Michael 2026-12-19) | dailydiscipline.daily (ex rep_atlas/zevraathletics) | VS_BIBLE.md GLOW: Motivation vs Discipline series |
+| Only 1 Works | 8097005 (Instagram + YouTube, same video) | "Only 1 Works" @only1works.habits (UCXL4qy2pJKIHhdmuB6DEZiQ, 48 subs) | dailydiscipline.daily (to be renamed only1works) | FOURPANEL_BIBLE.md, made by the Animated Stick Habit task |
 | One Habit Away | 7858926 | "One Habit Away" @onehabitaway.habits (UCc11X5RnLJFjK3pGdEoBBeg, ex ZEVRA Training) | onehabitaway.habits (ex cozywrapshop) | VS_BIBLE.md STICK: white stick X vs Y |
 
 2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Quiet Progress (7996103),
@@ -37,3 +36,6 @@ Media URL: https://raw.githubusercontent.com/michaelcurry30/summitly-site/<commi
 Before posting, call getBrandSettings and post only to the networks that brand has connected (on 2026-12-13: 7993679 IG+YT,
 8048779 IG only, 7996103 none). If a brand has nothing connected, still make and commit the video, skip posting,
 and say so in the final message.
+
+
+Rule (Michael 2026-12-19): every channel posts the SAME video to its Instagram and its YouTube at the same time. Daily Discipline / Motivation vs Discipline is stopped.
