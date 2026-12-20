@@ -69,3 +69,6 @@ node make_dojo.mjs <name> --queue N ; node render.mjs <name> ; node kit/check_ov
 ```
 → `out/<name>-sound.mp4` (18–24 s, loops). check_overlap zone `dojo`: text x 100–980, y 220–1500, not x > 860 & y > 1150.
 Made: dojo-01 (morning, q01), dojo-02 (focus, q02), dojo-03 (scrolling, q03). Next queue index: 3.
+
+## Ninja planner shorts done (Only 1 Works, NINJA_PLANNER.md)
+late-snack, dishes, floss. Tip: in spec js draw ellipses/curves as lineTo polygons (ctx.ellipse / quadraticCurveTo strokes failed render.mjs's determinism check).

@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Floss Every Night</title>
+<script src="variant.js"></script>
+<script src="kit/stick.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// STICK NINJA — "FLOSS EVERY NIGHT" (planner channel). Short (≈15.11 s). Built from gen_short.py template. Ending: lesson + endCardPlanner (CTA d).
+const EC0 = 11.05, DUR = 15.11;
+const A = {"hook": 0, "prob": 2.58, "roof": 5.15, "fix": 6.45, "pay": 9.02};
+const K = {"TH": 6.05, "land": 5.28, "EC0": 11.05, "DUR": 15.11, "h1": 1.6, "pk": 4.78, "f1": 7.05, "f2": 8.65};
+const SCENES = { hook: [0, A.prob], prob: [A.prob, A.roof], roof: [A.roof, A.fix], fix: [A.fix, A.pay], pay: [A.pay, DUR] };
+const S = Stick, { seg, oC, io, oBack, lerp, clamp, tri, hash } = S;
+const stage = S.stage();
+const E = { e1: S.env(stage, 'bath'), e2: S.env(stage, 'bath'), roof: S.env(stage, 'rooftop'), e4: S.env(stage, 'library', { day: true }), mtn: S.env(stage, 'mountain') };
+const W = S.world(stage);
+const hookH = S.kin(stage, '<div data-max="130">BRUSHED MY TEETH.</div><div data-max="150">SKIPPED THE <i class="pk">FLOSS.</i> <i class="pk">AGAIN.</i></div>', { top: 262 });
+const probH = S.kin(stage, '<div data-max="130">TOO TIRED. TOO LATE.</div><div data-max="150">I’LL FLOSS <i class="pk">TOMORROW.</i></div>', { top: 262 });
+const ninH = S.kin(stage, '<div data-max="180"><i class="cy">ENOUGH.</i></div>', { top: 262 });
+const fixH = S.kin(stage, '<div data-max="120">FLOSS JUST ONE TOOTH.</div><div data-max="130">EVERY NIGHT, <i class="cy">CHECK</i> <i class="cy">IT</i> <i class="cy">OFF.</i></div>', { top: 262 });
+const pay1 = S.kin(stage, '<div data-max="150">ONE TOOTH TODAY,</div>', { top: 290 });
+const pay2 = S.kin(stage, '<div data-max="160"><i class="or">ALL</i> <i class="or">OF</i> <i class="or">THEM</i> <i class="or">SOON.</i></div>', { top: 470 });
+S.safeGuide(stage);
+const endCard = S.endCardPlanner(stage, { dur: +(DUR - EC0).toFixed(2), head: '<div data-max="140">SMALL STEPS</div><div data-max="160"><i class="cy">ADD</i> <i class="cy">UP</i></div>', beats: [0.35, 0.55, 0.85, 1.0], chip: '<span class="chip dark" style="font-size:46px">PLANNER IN <b>BIO</b></span>' });
+const D = S.ninja.draw, nin = (t, J, o) => S.ninja.pose(t, Object.assign({ J }, o));
+const sk = n => S.ninja.skel(n), W2 = (n, p) => S.ninja.toWorld(n, p), hand = n => W2(n, sk(n).armF[2]);
+function glow(ctx, x, y, r, col, k) {
+  if (k <= 0) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace('A', (.5 * k).toFixed(3))); g.addColorStop(1, col.replace('A', '0'));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+const EW = { color: '#ff9ec7', color2: '#ff6fae', side: '#6a1736', depth: 16 };
+const HA = -64, TS = K.TH - S.ninja.SLASH.uAt(HA);
+const roofTr = S.track([[A.roof, 160, 1500, 1.2, 0], [K.land, 200, 1500, 1.2, 0], [TS - .02, 200, 1500, 1.2, 0], [TS + .62, 640, 1500, 1.2, 260], [99, 640, 1500, 1.2, 0]]);
+const roofTL = S.ninja.timeline([[A.roof, 'jump', { ph: .5 }], [K.land, 'crouch', {}, .1], [TS, 'slash', {}, .08], [TS + 1.25, 'ready', {}, .25]]);
+const hitN = nin(K.TH, roofTL(K.TH), roofTr(K.TH)), RC = S.ninja.reach(hitN);
+const WC = S.wordcut(Object.assign({ text: 'TOMORROW', x: RC.cx + RC.R * Math.cos(HA * Math.PI / 180), y: RC.cy + RC.R * Math.sin(HA * Math.PI / 180), size: 120, angle: HA + 90, seed: 7 }, EW));
+const payTL = S.ninja.timeline([[A.pay, 'walk'], [A.pay + .5, 'idle', {}, .2], [A.pay + .6, 'flourish', { aim: -8 }, .1], [9.77 + .4, 'proud', {}, .25]]);
+const payTr = S.track([[A.pay, 250, 1500, 1.15, 0], [A.pay + .5, 470, 1500, 1.15, 0]]);
+
+function flossBox(ctx, x, y, s) { if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#e9f1ff'; ctx.beginPath(); ctx.roundRect(-34, -84, 68, 84, 14); ctx.fill();
+  ctx.fillStyle = '#3ee6ff'; ctx.beginPath(); ctx.roundRect(-34, -84, 68, 26, [14, 14, 0, 0]); ctx.fill();
+  ctx.fillStyle = '#f4f8ff'; for (let i = 0; i < 12; i++) { const u = i / 12, w = (i + 1) / 12, P = q => [2 * (1 - q) * q * 26 + q * q * 10, (1 - q) * (1 - q) * -84 + 2 * (1 - q) * q * -118 + q * q * -136], p0 = P(u), p1 = P(w); bar(ctx, p0[0], p0[1], p1[0], p1[1], 3.5); } ctx.restore(); }
+function bar(ctx, x1, y1, x2, y2, w) { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1e-6, a = Math.atan2(dy, dx), r = w / 2; ctx.beginPath();
+  for (let i = 0; i <= 8; i++) { const q = a + Math.PI / 2 + i / 8 * Math.PI; ctx.lineTo(x1 + r * Math.cos(q), y1 + r * Math.sin(q)); }
+  for (let i = 0; i <= 8; i++) { const q = a - Math.PI / 2 + i / 8 * Math.PI; ctx.lineTo(x2 + r * Math.cos(q), y2 + r * Math.sin(q)); } ctx.closePath(); ctx.fill(); }
+function redX(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#ff4d6d';
+  const a = Math.min(1, k * 2), b = Math.max(0, k * 2 - 1); bar(ctx, -40, -40, -40 + 80 * a, -40 + 80 * a, 16);
+  if (b > 0) bar(ctx, 40, -40, 40 - 80 * b, -40 + 80 * b, 16); ctx.restore(); }
+const hookTL = S.ninja.timeline([[0, 'eat', { face: 'f' }], [K.h1, 'shrug', {}, .12]]);
+function drawHook(ctx, t) { const n = nin(t, hookTL(t), { x: 400, y: 1500, s: 1 });
+  flossBox(ctx, 660, 1232, oBack(seg(t, .9, 1.2), 2)); redX(ctx, 660, 1180, .9, seg(t, K.h1, K.h1 + .35));
+  D(ctx, n); if (t < K.h1) { const h = hand(n); S.brush(ctx, h[0] + 4, h[1] - 6, .55, -70); } }
+const probTL = S.ninja.timeline([[A.prob, 'slump'], [K.pk, 'facepalm', {}, .12]]);
+function drawProb(ctx, t) {
+  flossBox(ctx, 960, 1232, 1);
+  ['MON', 'TUE', 'WED'].forEach((d, i) => { const o = [.3, .9, 1.5][i], k = oBack(seg(t, A.prob + o, A.prob + o + .25), 2); if (k <= 0) return;
+    const x = 600 + i * 150, y = 1010; S.calPage(ctx, x, y, .5 * k, d, { rot: (i - 1) * 4 }); redX(ctx, x + 58, y + 66, .42, seg(t, A.prob + o + .2, A.prob + o + .45)); });
+  D(ctx, nin(t, probTL(t), { x: 330, y: 1500, s: 1 })); }
+const fixTL = S.ninja.timeline([[A.fix, 'type', { face: 'f', dx: 130, dy: -236 }], [K.f2, 'cheer', {}, .12]]);
+function drawFix(ctx, t) {
+  ctx.fillStyle = '#2a2f55'; ctx.fillRect(640, 1262, 380, 20); ctx.fillRect(660, 1282, 20, 218); ctx.fillRect(980, 1282, 20, 218);
+  const k = oBack(seg(t, A.fix + .1, K.f1), 2);
+  if (k > 0) { ctx.save(); ctx.translate(820, 1250); ctx.scale(k, k); ctx.rotate(-.04); ctx.fillStyle = '#fff6e8'; ctx.beginPath(); ctx.roundRect(-150, -260, 300, 250, 12); ctx.fill();
+    ctx.fillStyle = '#ff9ec7'; ctx.fillRect(-150, -260, 300, 34);
+    const n = Math.floor(7 * seg(t, K.f1, K.f2) + .001);
+    for (let i = 0; i < 7; i++) { const cx = -120 + (i % 4) * 80, cy = -180 + Math.floor(i / 4) * 90;
+      ctx.strokeStyle = '#c9bfae'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 26, cy - 26, 52, 52, 8); ctx.stroke();
+      if (i < n) { ctx.strokeStyle = '#1fb46a'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - 14, cy + 2); ctx.lineTo(cx - 3, cy + 13); ctx.lineTo(cx + 16, cy - 12); ctx.stroke(); } }
+    ctx.restore(); }
+  D(ctx, nin(t, fixTL(t), { x: 560, y: 1500, s: 1 }));
+  S.check(ctx, 960, 980, .6, seg(t, K.f2, K.f2 + .35));
+  S.sparks(ctx, t, K.f2, 960, 980, { n: 12, seed: 14, speed: 500, dir: -Math.PI / 2, spread: 2.4, life: .4, g: 900 }); }
+
+const span = (k, a, b) => seg(k, a, b);
+const SC = [
+  { a: 0, b: A.prob, env: E.e1, envOpt: () => ({ lamp: .6 }), cam: t => ({ x: lerp(560, 620, seg(t, 0, A.prob)), y: 1150, z: lerp(1.3, 1.42, io(seg(t, 0, A.prob))) + .03 * tri(t, K.h1, K.h1 + .3) }), draw: drawHook },
+  { a: A.prob, b: A.roof, env: E.e2, whip: 'left', envOpt: () => ({}), cam: t => ({ x: lerp(540, 600, seg(t, A.prob, A.roof)), y: 1120, z: lerp(1.18, 1.28, io(seg(t, A.prob, A.roof))) + .04 * tri(t, K.pk, K.pk + .3), r: -1.5 }), draw: drawProb },
+  { a: A.roof, b: A.fix, env: E.roof, whip: 'up', cam: t => { const push = io(seg(t, A.roof + .1, K.TH)) * .07, punch = .05 * tri(t, K.TH, K.TH + .25);
+      return { x: lerp(545, 575, seg(t, A.roof, A.fix)), y: lerp(900, 880, seg(t, A.roof, A.fix)), z: 1.2 + push + punch }; },
+    draw(ctx, t) { WC.draw(ctx, t, { in: A.roof + .05, mode: 'drop', h: 240, cut: K.TH, wob: .6, kick: 0.7, fadeAt: A.fix - .1 }); D(ctx, nin(t, roofTL(t), Object.assign({ ground: 1500 }, roofTr(t)))); } },
+  { a: A.fix, b: A.pay, env: E.e4, whip: 'left', envOpt: () => ({}), cam: t => ({ x: lerp(560, 620, seg(t, A.fix, A.pay)), y: 1120, z: lerp(1.25, 1.33, io(seg(t, A.fix, A.pay))) + .03 * tri(t, K.f2, K.f2 + .3) }), draw: drawFix },
+  { a: A.pay, b: DUR + 1, env: E.mtn, whip: 'left', cam: t => ({ x: 540, y: lerp(960, 985, seg(t, A.pay, EC0)), z: lerp(1.16, 1.24, io(seg(t, A.pay, EC0))) + .03 * tri(t, 9.77, 9.77 + .3) }),
+    envOpt: t => ({ rise: .3 + .6 * io(seg(t, A.pay, EC0 - .2)) }),
+    draw(ctx, t) { D(ctx, nin(t, payTL(t), Object.assign({ vx: t < A.pay + .5 ? 300 : 0 }, payTr(t)))); S.sparks(ctx, t, 9.77, 470, 1000, { n: 14, seed: 9, speed: 700, dir: -Math.PI / 2, spread: 2.6, life: .5, g: 900 }); } },
+];
+function seek(t) {
+  const sh = WC.shake(t, K.TH), imp = (a, amp) => t >= a && t < a + .22 ? Math.round(amp * (1 - (t - a) / .22) * Math.sin(t * 120)) : 0;
+  W.seek(t, SC, { shake: [sh[0], sh[1] + imp(K.pk, 6) + imp(K.f2, 4)], flash: WC.flash(t, K.TH), flashColor: '#ff6fae' });
+  S.kinShow(hookH, t, 0, A.prob - .15, { hold0: true, beats: [0, 0, 0, 1.38, 1.6, 1.81, 2.03] });
+  S.kinShow(probH, t, 2.70, A.roof - .3, { beats: [2.7, 3.02, 3.33, 3.65, 3.97, 4.28, 4.6] });
+  S.kinShow(ninH, t, 5.37, K.TH + -0.2, { beats: [5.37], style: 'slam' });
+  S.kinShow(fixH, t, 6.37, A.pay - .15, { beats: [6.37, 6.63, 6.89, 7.16, 7.42, 7.68, 7.95, 8.21, 8.47] });
+  S.kinShow(pay1, t, 9.24, EC0 - .3, { beats: [9.24, 9.36, 9.47], style: 'slam' });
+  S.kinShow(pay2, t, 9.77, EC0 - .3, { beats: [9.77, 9.87, 9.97, 10.07], style: 'slam' });
+  endCard(t, EC0);
+  S.hideInvisible(stage);
+}
+S.boot({ duration: DUR, fps: 30, seek });
+</script></body></html>
