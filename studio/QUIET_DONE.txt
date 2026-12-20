@@ -15,3 +15,5 @@ quiet-q14 | cta: small steps add up · tracker in bio
 quiet-q15 | cta: habit tracker · link in bio
 quiet-q16 | cta: small steps add up · tracker in bio
 quiet-q17 | cta: start tonight · tracker in bio
+o1w-q18 (= quiet-q18 spec) | Only 1 Works | cta: track your habits · link in bio
+o1w-q19 (= quiet-q19 spec) | Only 1 Works | cta: get the habit planner · link in bio

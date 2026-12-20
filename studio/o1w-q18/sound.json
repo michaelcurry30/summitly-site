@@ -1,0 +1,167 @@
+{
+ "voice": "af_heart",
+ "vo": [],
+ "sfx": [
+  {
+   "t": 0.35,
+   "name": "flare",
+   "gain": -12
+  },
+  {
+   "t": 2.3,
+   "name": "fizz",
+   "gain": -16
+  },
+  {
+   "t": 3.6,
+   "name": "soft_tap",
+   "gain": -20,
+   "pitch": -3
+  },
+  {
+   "t": 3.9,
+   "name": "soft_chime",
+   "gain": -20,
+   "pitch": -5
+  },
+  {
+   "t": 6.5,
+   "name": "air",
+   "gain": -15
+  },
+  {
+   "t": 8.3,
+   "name": "soft_tap",
+   "gain": -20,
+   "pitch": -4
+  },
+  {
+   "t": 10.3,
+   "name": "swell",
+   "gain": -16
+  },
+  {
+   "t": 12.4,
+   "name": "shimmer",
+   "gain": -13
+  },
+  {
+   "t": 13,
+   "name": "air",
+   "gain": -15
+  },
+  {
+   "t": 15.4,
+   "name": "air",
+   "gain": -20
+  },
+  {
+   "t": 16.6,
+   "name": "swell",
+   "gain": -15
+  },
+  {
+   "t": 19.2,
+   "name": "shimmer",
+   "gain": -13
+  },
+  {
+   "t": 19.5,
+   "name": "air",
+   "gain": -15
+  },
+  {
+   "t": 20.25,
+   "name": "air",
+   "gain": -22
+  },
+  {
+   "t": 20.3,
+   "name": "soft_tap",
+   "gain": -17
+  },
+  {
+   "t": 20.8,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 0.5
+  },
+  {
+   "t": 21.3,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 1
+  },
+  {
+   "t": 21.8,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 1.5
+  },
+  {
+   "t": 22.3,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 2
+  },
+  {
+   "t": 22.65,
+   "name": "air",
+   "gain": -22
+  },
+  {
+   "t": 22.8,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 2.5
+  },
+  {
+   "t": 23.3,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 3
+  },
+  {
+   "t": 23.8,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 3.5
+  },
+  {
+   "t": 24.3,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 4
+  },
+  {
+   "t": 24.8,
+   "name": "soft_tap",
+   "gain": -17,
+   "pitch": 4.5
+  },
+  {
+   "t": 25.05,
+   "name": "air",
+   "gain": -22
+  },
+  {
+   "t": 26.15,
+   "name": "soft_chime",
+   "gain": -12
+  },
+  {
+   "t": 26.9,
+   "name": "soft_tap",
+   "gain": -16,
+   "pitch": 7
+  }
+ ],
+ "music": {
+  "mood": "calm",
+  "bpm": 72,
+  "key": "F major",
+  "hit": 26,
+  "seed": 21,
+  "gain": -7
+ }
+}

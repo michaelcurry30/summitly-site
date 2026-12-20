@@ -1,0 +1,22 @@
+{
+ "hook": "When motivation runs out",
+ "scenes": [
+  {
+   "id": "motivation-vs-discipline"
+  },
+  {
+   "id": "rest-dont-quit"
+  },
+  {
+   "id": "the-dip"
+  },
+  {
+   "id": "perfectionism-vs-consistency"
+  }
+ ],
+ "closing": "Discipline carries you through.",
+ "music_seed": 21,
+ "key": "F major",
+ "cta": "track your habits \u00b7 link in bio",
+ "watermark": "@only1works.habits"
+}
