@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Start Meditating</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO START MEDITATING. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // two hours: calm, bored, "SO LONG...", nods off, tips over asleep (clock spins two hours)
+  yBored: 3.2, yLong: 4.4, yNod: 5.6, yFall: 8.6,
+  // phone by your side: buzz, peeks, buzz, grabs it, scrolls, notifications pile up, stressed
+  pBuzz: [1.6, 2.5, 3.3], pPeek: 2.6, pGrab: 4.0, pStress: 8.5,
+  // force an empty mind: thought clouds keep popping up, strain, head "explodes"
+  cloud: k => 1.4 + k * 0.8, cBurst: 8.8,
+  // two minutes every day: breathe, calendar tick, plant grows
+  day: k => 1.0 + k * 1.0,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['MEDITATE|FOR TWO HOURS', 'PHONE|BY YOUR SIDE', 'FORCE AN|EMPTY MIND', 'TWO MIN|EVERY DAY'], s: 1.3,
+  hook: ['4 WAYS TO START MEDITATING.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['A FEW <i class="fp-hl">CALM</i> MINUTES,', '<i class="fp-hl">EVERY</i> SINGLE DAY.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> DAY ONE STARTS NOW · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE;
+// ---- floor-sitting poses (on a cushion, knees up, hands on knees)
+const msit = o => Object.assign({ hip: [0, -56], lean: .02, tilt: 0, hr: [112, -128], hl: [86, -118], fr: [104, 0], fl: [62, 0], tail: .2, face: 'c', kneeUp: 1 }, o);
+const br = u => .5 - .5 * Math.cos(TAU * u / 3.2);
+P.mCalm = (u, a) => { const b = br(u); return msit({ hip: [0, -56 - 3 * b], lean: .02 - .03 * b, tilt: -.08 * b, face: a.face || 'c' }); };
+P.mBored = (u, a) => { const w = Math.sin(u * 1.3); return msit({ lean: .06 + .04 * w, tilt: .12 + .06 * w, hr: [108, -124], hl: [88, -118], face: 'b' }); };
+P.mNod = (u, a) => { const per = 1.1, p = (u % per) / per, d = p < .8 ? io(p / .8) : 1 - oC((p - .8) / .2);
+  return msit({ lean: .04 + .22 * d, tilt: .1 + .8 * d, face: d > .5 ? 'z' : 'b' }); };
+P.mPeek = (u, a) => msit({ lean: .0, tilt: .2, face: 'n' });
+P.mScroll = (u, a) => { const b = Math.sin(u * 1.6), fl = tri((u % .95) / .95, .1, .3);
+  return msit({ lean: .55, tilt: .5, hr: [96, -150 - 10 * fl], hl: [80, -138], face: 'g' }); };
+P.mPanic = u => { const j = Math.sin(u * 40) * 4; return msit({ hip: [j, -56], lean: -.04, tilt: -.06, hr: [96 + j, -300], hl: [-80 + j, -296], face: 's', front: 1, elbowOut: 1 }); };
+P.mLie = u => { const b = .5 - .5 * Math.cos(u * TAU / 2.6); return { hip: [-80, -40], lean: 1.52 - .02 * b, tilt: .06, hr: [60, -96], hl: [130, -4], fr: [-240, -70], fl: [-262, -4], tail: .05, face: 'z', kneeBack: 1 }; };
+P.mStrain = (u, a) => { const k = clamp(u / 7.5), tr = Math.sin(u * 47) * 5 * k;
+  return msit({ hip: [tr * .4, -56], lean: -.04, tilt: -.06, hr: [112 + tr, -134 - 6 * k], hl: [92 - tr, -128], face: 'd' }); };
+P.mPump = u => { const k = oBack(seg(u, 0, .22)), b = Math.abs(Math.sin(u * 9)) * (1 - seg(u, .4, .8));
+  return msit({ hip: [0, -56 - 6 * b], lean: -.04, tilt: -.12, hr: [lerp(112, 40, k), lerp(-128, -340 - 10 * b, k)], face: 'h' }); };
+P.mRelax = u => { const b = Math.sin(u * 2); return msit({ lean: -.14, tilt: -.1, hr: [-20, -254 + b], hl: [-44, -248 + b], face: 'c', elbowOut: 1 }); };
+const ID = { face: 'n' };
+P.mIdle = (u, a) => { const b = Math.sin(u * 2.2); return msit({ hip: [0, -56 + b], face: 'n' }); };
+const tl = [
+  TL([[0, 'mIdle', ID], [T.go, 'mCalm', {}, .25], [T.yBored, 'mBored', {}, .3], [T.yNod, 'mNod', {}, .2], [T.yFall, 'mLie', {}, .35], [RS, 'mIdle', ID, .45]]),
+  TL([[0, 'mIdle', ID], [T.go, 'mCalm', {}, .25], [T.pPeek, 'mPeek', {}, .15], [T.pPeek + .5, 'mCalm', {}, .2], [T.pGrab, 'mScroll', {}, .25], [T.pStress, 'mPanic', {}, .1], [RS, 'mIdle', ID, .45]]),
+  TL([[0, 'mIdle', ID], [T.go, 'mStrain', {}, .25], [T.cBurst, 'mPanic', {}, .08], [RS, 'mIdle', ID, .45]]),
+  TL([[0, 'mIdle', ID], [T.go, 'mCalm', {}, .25], [T.POWER - .1, 'mPump', {}, .12], [17.4, 'mRelax', {}, .3], [18.9, 'mPump', {}, .2], [20.0, 'mRelax', {}, .3], [21.0, 'mPump', {}, .2], [RS, 'mIdle', ID, .4]]),
+];
+const failT = [T.yFall, T.pStress, T.cBurst];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+// ---- props
+function cushion(ctx, x, y, zz, col) { ctx.save(); ctx.fillStyle = col; F.rr(ctx, x - 70 * zz, y - 34 * zz, 140 * zz, 34 * zz, 16 * zz); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; F.rr(ctx, x - 60 * zz, y - 32 * zz, 120 * zz, 8 * zz, 4 * zz); ctx.fill(); ctx.restore(); }
+function thought(ctx, x, y, k, sym, zz, col, hx, hy) {     // thought cloud with a symbol, trail of dots back to the head (hx, hy)
+  if (k <= 0) return; const e = oBack(clamp(k * 3), 2), a = 1;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#f2f4ff';
+  [.25, .55].forEach((f, j) => { ctx.beginPath(); ctx.arc(lerp(hx, x, f), lerp(hy, y + 30 * zz, f), (5 + 4 * j) * zz * e, 0, TAU); ctx.fill(); });
+  ctx.translate(x, y); ctx.scale(e * zz, e * zz);
+  [[-28, 4, 22], [0, -8, 28], [28, 4, 22], [0, 14, 22]].forEach(([a2, b2, r]) => { ctx.beginPath(); ctx.arc(a2, b2, r, 0, TAU); ctx.fill(); });
+  ctx.fillStyle = col; ctx.font = '800 40px BS'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sym, 0, 6);
+  ctx.restore(); }
+const SYM = ['?', '!', '$', '?!', '#', '!!', '?', '$$', '!?'], SCOL = ['#3fa9ff', '#ff3b4e', '#2ed27a', '#ff9a3f', '#b26bff', '#ff3b4e', '#3fa9ff', '#2ed27a', '#ff9a3f'];
+const CPOS = [[330, 250], [420, 175], [310, 130], [420, 320], [440, 255], [210, 80], [400, 60], [455, 115], [340, 340]];
+function ring(ctx, x, y, b, zz, col, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a * (.5 - .3 * b); ctx.strokeStyle = col; ctx.lineWidth = 5 * zz;
+  ctx.beginPath(); ctx.arc(x, y, (70 + 50 * b) * zz, 0, TAU); ctx.stroke(); ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const X = q.x0 + 170, pos = { x: X, y: q.fl, s, fx: 1 };
+  cushion(ctx, X + 6 * s, q.fl, s * .9, ['#7a5a1a', '#24407a', '#7a2433', '#4a2a7a'][i]);
+  if (i === 0) { const h = 12 + 2 * (live ? io(seg(t, T.go, T.yFall)) : 0); F.clock(ctx, q.x0 + 430, q.labBot + 60, .55, h, 0, t); }
+  if (i === 3) { const n = live ? [...Array(12).keys()].filter(k => t > T.day(k) + .85).length : 0;
+    F.calendar(ctx, q.x0 + 330, q.labBot + 40, 150, 180, 3, 4, k => k < n ? 'v' : '', k => live ? seg(t, T.day(k) + .85, T.day(k) + 1.1) : 0, { col: q.col });
+    F.plant(ctx, q.x0 + 420, q.fl, .5, live ? .1 + .9 * io(seg(t, T.go, 14.0)) : .1, '#4dff9a', t); }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  if (i === 0 && t >= T.yFall && t < RS + .3) { const u = oC(seg(t, T.yFall, T.yFall + .35)) * (1 - resetK(t)); n.x = lerp(X, q.x0 + 300, u); n.y = lerp(q.fl, q.fl - 4, u); n.s = s * lerp(1, .8, u); }
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  if (i === 3 && live && t > T.go) ring(ctx, hc[0] + 10, hc[1] + 120, br(t - T.go), z * .8, q.col, seg(t, T.go, T.go + .5) * (1 - seg(t, T.POWER - .3, T.POWER)));
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    F.bubble(ctx, q.x0 + 340, q.labBot + 130, 'SO LONG...', seg(t, T.yLong, T.yLong + 1.6), { size: 44, rot: -.05 });
+    F.zzz(ctx, hc[0] + 20, hc[1] - 40, t, live && t > T.yNod ? seg(t, T.yNod, T.yNod + .5) : 0, z);
+    F.impact(ctx, hc[0], q.fl - 40, t, T.yFall + .3, '#ffffff', z, .4, 8);
+  }
+  if (i === 1) {
+    const onFloor = !live || t < T.pGrab - .15, px = q.x0 + 340, py = q.fl - 14;
+    if (onFloor) { const j = T.pBuzz.reduce((m, a) => m + (t > a && t < a + .5 ? Math.sin(t * 80) * 5 : 0), 0); F.phone(ctx, px + j, py, 1.57, live && T.pBuzz.some(a => t > a && t < a + .8) ? 1 : .2, { s: z * .9 }); }
+    else if (t < T.pGrab + .2) { const u = oC(seg(t, T.pGrab - .15, T.pGrab + .2)); F.phone(ctx, lerp(px, hand[0] + 4, u), lerp(py, hand[1] - 10, u), lerp(1.57, -.3, u), 1, { held: 1, s: z * .9 }); }
+    else F.phone(ctx, hand[0] + 4, hand[1] - 10, -.3, 1, { held: 1, s: z * .9 });
+    T.pBuzz.forEach(a => F.notif(ctx, px, py - 70, seg(t, a, a + .9), '#ff5a8a', z * .8));
+    for (let k = 0; k < 8; k++) { const a = 4.6 + k * .5; F.notif(ctx, q.x0 + 100 + (k % 3) * 45, q.labBot + 110 - (k % 2) * 50, seg(t, a, a + 1.2), ['#ff5a8a', '#3fa9ff', '#ffd23f'][k % 3], z * .8); }
+    F.bubble(ctx, q.x0 + 330, q.labBot + 130, 'ONE SEC...', seg(t, T.pGrab + .2, T.pGrab + 1.8), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 330, q.labBot + 130, 'STRESSED!', seg(t, T.pStress, T.pStress + 1.8), { size: 46, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.pStress) F.sweat(ctx, hc, t, 1, 0, z);
+    F.impact(ctx, hc[0], hc[1], t, T.pStress, '#ff9a3f', z, .4, 8);
+  }
+  if (i === 2) {
+    for (let k = 0; k < 9; k++) { const a = T.cloud(k); if (!live || t < a || t > T.cBurst + .15) continue;
+      const [cx, cy] = CPOS[k], bob = Math.sin(t * 2 + k) * 4; thought(ctx, q.x0 + cx, q.labBot + cy + bob, seg(t, a, a + 1), SYM[k], z * .7, SCOL[k], hc[0] + 20, hc[1] - 40); }
+    if (live && t > T.cBurst) for (let k = 0; k < 9; k++) { const u = seg(t, T.cBurst, T.cBurst + .6); if (u >= 1) continue; const [cx, cy] = CPOS[k];
+      ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#f2f4ff'; for (let j = 0; j < 4; j++) { const an = j * 1.6 + k; ctx.beginPath(); ctx.arc(q.x0 + cx + Math.cos(an) * 60 * u, q.labBot + cy + Math.sin(an) * 60 * u, 10 * (1 - u) * z, 0, TAU); ctx.fill(); } ctx.restore(); }
+    if (live && t > 5.0 && t < T.cBurst) F.sweat(ctx, hc, t, 1, .3, z);
+    F.impact(ctx, hc[0], hc[1] - 20, t, T.cBurst, '#ff9a3f', z * 1.2, .45, 10);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 200, 'AAAH!', seg(t, T.cBurst + .1, T.cBurst + 1.8), { size: 52, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 3) {
+    for (let k = 0; k < 12; k++) { const d = T.day(k) + .8; if (live && t > d && t < d + 1) F.tick(ctx, hc[0] + 80, hc[1] - 70, seg(t, d, d + 1), z * .8); }
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.yFall + .3, .3, 7) : 0) + (i === 1 ? shk(t, T.pStress, .3, 8) : 0) + (i === 2 ? shk(t, T.cBurst, .4, 11) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>

@@ -1,0 +1,628 @@
+{
+ "voice": "af_heart",
+ "speed": 1.08,
+ "vo": [],
+ "sfx": [
+  {
+   "t": 1.0,
+   "name": "whoosh_short",
+   "gain": -11
+  },
+  {
+   "t": 1.0,
+   "name": "ui_tap",
+   "gain": -16
+  },
+  {
+   "t": 1.0,
+   "gain": -9,
+   "file": "sfx/gong.wav"
+  },
+  {
+   "t": 1.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 1.4,
+   "gain": -16.0,
+   "pitch": 0,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 1.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 1.6,
+   "name": "notif_ding",
+   "gain": -13,
+   "pitch": 0
+  },
+  {
+   "t": 1.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 1.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 0
+  },
+  {
+   "t": 2.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 2.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 2.2,
+   "gain": -15.4,
+   "pitch": 1,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 2.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 2.5,
+   "name": "notif_ding",
+   "gain": -13,
+   "pitch": 1
+  },
+  {
+   "t": 2.6,
+   "name": "soft_tap",
+   "gain": -15
+  },
+  {
+   "t": 2.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 2.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 1
+  },
+  {
+   "t": 3.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 3.0,
+   "gain": -14.8,
+   "pitch": 2,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 3.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 3.2,
+   "gain": -15,
+   "file": "sfx/yawn.wav"
+  },
+  {
+   "t": 3.3,
+   "name": "notif_ding",
+   "gain": -13,
+   "pitch": 2
+  },
+  {
+   "t": 3.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 3.8,
+   "gain": -14.2,
+   "pitch": 0,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 3.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 3.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 2
+  },
+  {
+   "t": 4.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 4.0,
+   "name": "whoosh_short",
+   "gain": -13
+  },
+  {
+   "t": 4.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 4.2,
+   "name": "pop",
+   "gain": -13
+  },
+  {
+   "t": 4.4,
+   "name": "pop",
+   "gain": -13
+  },
+  {
+   "t": 4.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 4.6,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 0
+  },
+  {
+   "t": 4.6,
+   "gain": -13.6,
+   "pitch": 1,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 4.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 4.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 0
+  },
+  {
+   "t": 5.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 5.0,
+   "name": "fizz",
+   "gain": -17
+  },
+  {
+   "t": 5.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 5.1,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 1
+  },
+  {
+   "t": 5.4,
+   "gain": -13.0,
+   "pitch": 2,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 5.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 5.6,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 2
+  },
+  {
+   "t": 5.8,
+   "gain": -13,
+   "file": "sfx/yawn.wav"
+  },
+  {
+   "t": 5.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 5.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 1
+  },
+  {
+   "t": 6.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 6.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 6.1,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 0
+  },
+  {
+   "t": 6.2,
+   "gain": -12.4,
+   "pitch": 0,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 6.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 6.6,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 1
+  },
+  {
+   "t": 6.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 6.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 2
+  },
+  {
+   "t": 7.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 7.0,
+   "gain": -11.8,
+   "pitch": 1,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 7.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 7.1,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 2
+  },
+  {
+   "t": 7.5,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 7.6,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 0
+  },
+  {
+   "t": 7.8,
+   "gain": -11.2,
+   "pitch": 2,
+   "file": "sfx/bloop.wav"
+  },
+  {
+   "t": 7.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 7.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 0
+  },
+  {
+   "t": 8.0,
+   "gain": -21,
+   "file": "sfx/tick.wav"
+  },
+  {
+   "t": 8.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 8.1,
+   "name": "notif_ding",
+   "gain": -16,
+   "pitch": 1
+  },
+  {
+   "t": 8.5,
+   "name": "impact_hard",
+   "gain": -9
+  },
+  {
+   "t": 8.55,
+   "name": "uhoh",
+   "gain": -10
+  },
+  {
+   "t": 8.6,
+   "name": "whoosh_short",
+   "gain": -12
+  },
+  {
+   "t": 8.6,
+   "name": "pop",
+   "gain": -12
+  },
+  {
+   "t": 8.8,
+   "name": "impact_hard",
+   "gain": -6
+  },
+  {
+   "t": 8.82,
+   "name": "whoosh_short",
+   "gain": -10
+  },
+  {
+   "t": 8.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 8.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 1
+  },
+  {
+   "t": 8.9,
+   "name": "impact_soft",
+   "gain": -7
+  },
+  {
+   "t": 8.9,
+   "name": "pop",
+   "gain": -10
+  },
+  {
+   "t": 8.95,
+   "name": "uhoh",
+   "gain": -10
+  },
+  {
+   "t": 9.0,
+   "name": "uhoh",
+   "gain": -12
+  },
+  {
+   "t": 9.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 9.6,
+   "gain": -15,
+   "file": "sfx/snore.wav"
+  },
+  {
+   "t": 9.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 9.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 2
+  },
+  {
+   "t": 10.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 10.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 10.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 0
+  },
+  {
+   "t": 11.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 11.1,
+   "gain": -15,
+   "file": "sfx/snore.wav"
+  },
+  {
+   "t": 11.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 11.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 1
+  },
+  {
+   "t": 12.0,
+   "gain": -18,
+   "file": "sfx/breath.wav"
+  },
+  {
+   "t": 12.6,
+   "gain": -15,
+   "file": "sfx/snore.wav"
+  },
+  {
+   "t": 12.85,
+   "gain": -14,
+   "file": "sfx/ding.wav"
+  },
+  {
+   "t": 12.87,
+   "name": "soft_chime",
+   "gain": -15,
+   "pitch": 2
+  },
+  {
+   "t": 13.6,
+   "name": "swell",
+   "gain": -14
+  },
+  {
+   "t": 14.1,
+   "gain": -15,
+   "file": "sfx/snore.wav"
+  },
+  {
+   "t": 14.5,
+   "file": "sfx/powerup.wav",
+   "gain": -5
+  },
+  {
+   "t": 15.0,
+   "name": "riser",
+   "gain": -9,
+   "align": "end"
+  },
+  {
+   "t": 15.0,
+   "name": "impact_hard",
+   "gain": -8
+  },
+  {
+   "t": 15.94,
+   "name": "impact_soft",
+   "gain": -6
+  },
+  {
+   "t": 15.94,
+   "name": "uhoh",
+   "gain": -15
+  },
+  {
+   "t": 16.41,
+   "name": "impact_soft",
+   "gain": -6
+  },
+  {
+   "t": 16.41,
+   "name": "uhoh",
+   "gain": -15
+  },
+  {
+   "t": 16.88,
+   "name": "impact_soft",
+   "gain": -6
+  },
+  {
+   "t": 16.88,
+   "name": "uhoh",
+   "gain": -15
+  },
+  {
+   "t": 17.34,
+   "name": "chime_up",
+   "gain": -5
+  },
+  {
+   "t": 17.34,
+   "name": "pop",
+   "gain": -8
+  },
+  {
+   "t": 17.81,
+   "name": "whoosh_short",
+   "gain": -9,
+   "align": "cut"
+  },
+  {
+   "t": 17.81,
+   "name": "impact_hard",
+   "gain": -11
+  },
+  {
+   "t": 19.13,
+   "name": "impact_hard",
+   "gain": -11
+  },
+  {
+   "t": 19.4,
+   "name": "pop",
+   "gain": -6
+  },
+  {
+   "t": 19.4,
+   "name": "chime_up",
+   "gain": -12
+  },
+  {
+   "t": 20.0,
+   "name": "whoosh_short",
+   "gain": -15
+  },
+  {
+   "t": 21.0,
+   "name": "whoosh_short",
+   "gain": -15
+  },
+  {
+   "t": 21.57,
+   "name": "rewind",
+   "gain": -12
+  },
+  {
+   "t": 21.8,
+   "name": "whoosh_short",
+   "gain": -11
+  }
+ ],
+ "music": {
+  "mood": "hype",
+  "bpm": 128,
+  "key": "E minor",
+  "stops": [
+   [
+    14.53,
+    15.0
+   ]
+  ],
+  "gain": -5
+ }
+}
