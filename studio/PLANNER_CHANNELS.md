@@ -1,8 +1,8 @@
 # PLANNER CHANNELS (restored 2026-12-13) — 3 videos a day on each of 3 channels
 
 Michael (2026-12-13) went back to the habit-planner setup: Gumroad store https://changinghabits4good.gumroad.com
-(store name "Changing Habits Planners": 7 planners at $2.99, duos $4.99, Fresh Start Trio $7.99, Habit & Life Bundle $11.99,
-Ultimate Bundle $12.99). Posts at 09:00, 16:00 and 21:00 America/Chicago on every channel. This file overrides
+(store name "Changing Habits Planners"; since 2026-12-20 the ONLY product for sale is the Ultimate Bundle, all 7 planners, $14.99:
+https://changinghabits4good.gumroad.com/l/bsutdd; see CTA.md). Posts at 09:00, 16:00 and 21:00 America/Chicago on every channel. This file overrides
 CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 channels.
 
 | channel | Metricool blogId | YouTube | Instagram | format |
@@ -18,7 +18,7 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 ## Pinterest (connected 2026-12-20 on brand 7996103: account summitly_1, profile name "Quiet Progress | Habit Tracker & Digital Planners")
 2 pins a day (11:00 and 20:00 America/Chicago). Make them with studio/pinmaker/make_qpin.py from a spec like studio/pinmaker/qpins.json
 (1000x1500, glowing purple, product + real Gumroad price in the footer, never "free"). Each pin: SEO pin title (keyword first, < 100 chars),
-2-3 sentence keyword description + 5 hashtags, pinLink = the matching product's /l/ link (CTA.md table), board = Habit Trackers /
+2-3 sentence keyword description + 5 hashtags, pinLink = https://changinghabits4good.gumroad.com/l/bsutdd (the only product), footer "Ultimate Bundle · 7 planners · $14.99", board = Habit Trackers /
 Break Bad Habits / Productivity & Focus Tips / Budget & Money Planners / Printable Planners. Posted with createScheduledPost on 7996103,
 providers [pinterest], pinterestData {boardId: board name, pinTitle, pinLink, pinNewFormat true, isAiGenerated false}.
 

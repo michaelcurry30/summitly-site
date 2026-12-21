@@ -7,20 +7,12 @@ Never mention Skool, Zero Frames, a course, "learn to make videos like this", or
 
 Store (bio link): https://changinghabits4good.gumroad.com
 
-## Products (pick the one that matches the video topic)
-| Topic | Product | Price | Link |
-|---|---|---|---|
-| habits, routines, tiny habits, mornings, evenings, reading, discipline, procrastination | Daily Habit Builder | — | changinghabits4good.gumroad.com/l/daily-habit-builder |
-| phone/scrolling, quitting a bad habit, sugar, dopamine | Break the Habit tracker | — | changinghabits4good.gumroad.com/l/edenrz |
-| money, budgeting, impulse buying, saving | Money Mastery Budget Planner | — | changinghabits4good.gumroad.com/l/qubrka |
-| workouts, fitness, gym, any Rep Atlas exercise | Fit & Strong Tracker | — | changinghabits4good.gumroad.com/l/aiffzx |
-| studying, focus blocks, exams, deep work | Study & Success Planner | — | changinghabits4good.gumroad.com/l/knmzl |
-| side hustle, business, entrepreneurs | Business Builder Habits | $2.99 | changinghabits4good.gumroad.com/l/cviilo |
-| fresh start, reset, journaling, goals, calm mind, weekly planning | Life Reset Planner | — | changinghabits4good.gumroad.com/l/rpsbva |
-| fresh start, new year, breaking + building habits | Fresh Start Trio (3 planners: Daily Habit Builder + Break the Habit + Life Reset) | $7.99 | changinghabits4good.gumroad.com/l/bfvsbi |
-| general / series finales / "everything" | Habit & Life Planner Bundle (4 planners) | $11.99 | changinghabits4good.gumroad.com/l/twtsh |
-| general / big wins | Ultimate Planner Bundle (7 planners) | $17.99 | changinghabits4good.gumroad.com/l/bsutdd |
-Only state a price if it is listed above. (Prices set 2026-11-23: every single planner $2.99, duos (2 planners) $4.99, Fresh Start Trio (3) $7.99, 4-pack $11.99, 7-pack $17.99.)
+## Product (2026-12-20: Michael sells ONLY the Ultimate Bundle now; every other product is unpublished)
+Ultimate Bundle — all 7 digital habit planners (Daily Habit Builder, Break the Habit, Business Builder Habits, Life Reset,
+Fit & Strong, Money Mastery, Study & Success), 355 pages, **$14.99**: https://changinghabits4good.gumroad.com/l/bsutdd
+Every caption link, first comment and pin links HERE, whatever the topic. Never link a single planner, duo, trio or other bundle
+(they are unpublished and would show a dead page). You may name the planner inside the bundle that fits the topic
+("the Break the Habit tracker inside my 7-planner bundle").
 
 ## Caption CTA line (replaces the old Zero Frames line)
 `📒 <short verb phrase tied to the topic> with my digital habit planners → link in bio`
