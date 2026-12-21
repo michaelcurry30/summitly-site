@@ -12,8 +12,8 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 | One Habit Away | 7858926 | "One Habit Away" @onehabitaway.habits (UCc11X5RnLJFjK3pGdEoBBeg, ex ZEVRA Training) | onehabitaway.habits (ex cozywrapshop) | VS_BIBLE.md STICK: white stick X vs Y |
 
 2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Habit Dojo (8048779) gets NO posts.
-2026-12-20 (Michael: "I told you to post to QuietProgress YouTube and you skipped stop doing this"): Quiet Progress YouTube (7996103,
-@quietprogress.habits) gets EVERY Quiet Progress video too, same time as 8097005. Never skip it.
+2026-12-20 19:57 Michael: "i dont want anything on youtube posting to quietprogress": the original Quiet Progress YouTube (7996103,
+@quietprogress.habits) gets NO videos. Quiet Progress videos go only to 8097005 (IG only1works.habits + YT UCXL4qy2). 7996103 is used ONLY for Pinterest.
 
 ## Pinterest (connected 2026-12-20 on brand 7996103: account summitly_1, profile name "Quiet Progress | Habit Tracker & Digital Planners")
 2 pins a day (11:00 and 20:00 America/Chicago). Make them with studio/pinmaker/make_qpin.py from a spec like studio/pinmaker/qpins.json
