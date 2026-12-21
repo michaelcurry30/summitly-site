@@ -1,0 +1,26 @@
+{
+ "name": "stairs-03",
+ "hook": "THE CLIMB TO YOUR GOALS",
+ "sub": "EVERY STEP HAS A DISTRACTION",
+ "items": [
+  {
+   "k": "couch",
+   "label": "JUST RELAX"
+  },
+  {
+   "k": "later",
+   "label": "DO IT TOMORROW"
+  },
+  {
+   "k": "phone",
+   "label": "QUICK CHECK"
+  },
+  {
+   "k": "candy",
+   "label": "ONE MORE TREAT"
+  }
+ ],
+ "lesson1": "Small steps. Every day.",
+ "lesson2": "That's the whole secret.",
+ "cta": "get the habit planner \u00b7 link in bio"
+}
