@@ -11,8 +11,16 @@ CTA.md / BIBLE.md / WHATIF.md / SATISFY.md / BHC.md / NEONDROP.md for these 3 ch
 | Quiet Progress (was Only 1 Works) | 8097005 (Instagram + YouTube, ONE post, same video) | UCXL4qy2pJKIHhdmuB6DEZiQ (48 subs; rename to "Quiet Progress" after ~Jan 2, name-change limit) | only1works.habits (rename to Quiet Progress after ~Jan 2) | QUIET_BIBLE.md glowing purple metaphors, watermark @quietprogress, pfp media/pfp2/quietprogress-pfp.png (Michael 2026-12-20) |
 | One Habit Away | 7858926 | "One Habit Away" @onehabitaway.habits (UCc11X5RnLJFjK3pGdEoBBeg, ex ZEVRA Training) | onehabitaway.habits (ex cozywrapshop) | VS_BIBLE.md STICK: white stick X vs Y |
 
-2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Quiet Progress (7996103),
-Habit Dojo (8048779, its YouTube still shows "Daily Discipline" until a rename is allowed ~Dec 27) get NO posts now.
+2026-12-19: Michael chose his 3 BIGGEST accounts. CozyWrap videos are STOPPED (task disabled). Habit Dojo (8048779) gets NO posts.
+2026-12-20 (Michael: "I told you to post to QuietProgress YouTube and you skipped stop doing this"): Quiet Progress YouTube (7996103,
+@quietprogress.habits) gets EVERY Quiet Progress video too, same time as 8097005. Never skip it.
+
+## Pinterest (connected 2026-12-20 on brand 7996103: account summitly_1, profile name "Quiet Progress | Habit Tracker & Digital Planners")
+2 pins a day (11:00 and 20:00 America/Chicago). Make them with studio/pinmaker/make_qpin.py from a spec like studio/pinmaker/qpins.json
+(1000x1500, glowing purple, product + real Gumroad price in the footer, never "free"). Each pin: SEO pin title (keyword first, < 100 chars),
+2-3 sentence keyword description + 5 hashtags, pinLink = the matching product's /l/ link (CTA.md table), board = Habit Trackers /
+Break Bad Habits / Productivity & Focus Tips / Budget & Money Planners / Printable Planners. Posted with createScheduledPost on 7996103,
+providers [pinterest], pinterestData {boardId: board name, pinTitle, pinLink, pinNewFormat true, isAiGenerated false}.
 
 ## Honesty: there is NO free product in the store right now
 Never say "free" (no "free habit tracker", "free tracker in bio"). Use one of these CTAs (rotate):
