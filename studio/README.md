@@ -55,7 +55,7 @@ Short template generator: `python3 gen_short.py <name>` builds index.html + soun
 4 ways to handle a to-do list (stick-4todo), 4 ways to stop ordering takeout (stick-4takeout).
 2026-12-19 run (planner CTAs from PLANNER_CHANNELS.md): 4 ways to drink less coffee (stick-4coffee, "HABIT TRACKER · LINK IN BIO"), 4 ways to fix your posture (stick-4posture, "START TONIGHT · TRACKER IN BIO"), 4 ways to stop snacking on junk (stick-4snack, "SMALL STEPS ADD UP · TRACKER IN BIO").
 2026-12-20 run: 4 ways to get flexible (stick-4flexible, "HABIT TRACKER · LINK IN BIO"), 4 ways to eat more veggies (stick-4veggies, "GO GET YOUR PLANNER · LINK IN BIO"), 4 ways to start meditating (stick-4meditate, "DAY ONE STARTS NOW · LINK IN BIO").
-2026-12-21 run: 4 ways to do the dishes (stick-4dishes, "START TONIGHT · TRACKER IN BIO").
+2026-12-21 run: 4 ways to do the dishes (stick-4dishes, "START TONIGHT · TRACKER IN BIO"), 4 ways to do more push-ups (stick-4pushups, "HABIT TRACKER · LINK IN BIO").
 Label tip: in two-line labels make line 2 the longer line, or the ✗/✓ badge covers line 1 and check_overlap fails.
 
 CTA rotation (RETIRED 2026-11-14 — the pill now says "FOLLOW FOR MORE"; was one per video): 1 "📒 START TONIGHT · FREE TRACKER IN BIO", 2 "📒 DON'T WATCH IT. TRACK IT. · LINK IN BIO",

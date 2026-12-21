@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Do More Push-Ups</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO DO MORE PUSH-UPS. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // 100 on day one: fast reps, EASY!, tired shaky reps, SO TIRED..., collapse flat
+  hFast: 1.3, hRate: 2, hEasy: 2.0, hTired: 5.2, hSlow: .45, hSo: 6.2, hFlop: 8.6,
+  // wait to feel strong: couch, phone, TOMORROW!, MONDAY!, days crossed out, cobwebs, asleep
+  wSit: 1.0, wTom: 2.0, wMon: 5.0, wX: k => 1.6 + k * .6, wWeb: 5.5, wSleep: 8.8,
+  // super fast: sloppy speed reps, FASTER!, back goes OW!, limps holding the back
+  fRate: 3.4, fFaster: 2.2, fOw: 8.3, fLimp: 8.45,
+  // a few every day: one clean rep per day, tick
+  wRate: .9 / 1.1, day: k => 1.0 + k * 1.1, nDay: 11,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['DO 100|ON DAY ONE', 'WAIT TO|FEEL STRONG', 'GO|SUPER FAST', 'A FEW|EVERY DAY'], s: 1.15,
+  hook: ['4 WAYS TO DO MORE PUSH-UPS.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['A <i class="fp-hl">FEW GOOD ONES,</i>', '<i class="fp-hl">EVERY</i> SINGLE DAY.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> HABIT TRACKER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE, H0 = -172, DX = 40;
+const st = o => Object.assign({ hip: [0, H0], lean: .04, tilt: 0, hr: [22, -150], hl: [-12, -152], fr: [24, 0], fl: [-24, 0], tail: .3, face: 'n' }, o);
+const sh = J => { ['hip', 'hr', 'hl', 'fr', 'fl'].forEach(k => { J[k] = [J[k][0] + DX, J[k][1]]; }); return J; };
+// ---- push-up poses (shifted so the figure stays centred on its standing spot)
+P.pPush = (u, a) => { const J = sh(P.pushup(u * (a.rate || 1), a)); if (a.face) J.face = a.face; return J; };
+P.pTired = (u, a) => { const J = sh(P.pushup(u * T.hSlow, {})), j = Math.sin(u * 45) * 3; J.hip[1] += j; J.hr[1] += 0; J.face = 'w'; return J; };
+P.pFast = (u, a) => { const J = sh(P.pushup(u * T.fRate, {})), w = Math.sin(u * 13.7); J.hip[1] += 22 * w; J.lean += .08 * w; J.face = u > 4 ? 'd' : 'h'; return J; };
+P.pFlat = u => ({ hip: [-150 + DX, -30], lean: 1.53, tilt: -.05, hr: [70 + DX, -4], hl: [40 + DX, -2], fr: [-300 + DX, -4], fl: [-314 + DX, -2], tail: .05, face: 'x', kneeBack: 1, elbowOut: 1 });
+P.pBack = u => { const f = u / 1.3 * TAU, sn = Math.sin(f); return st({ hip: [0, H0 + 18 + 8 * Math.abs(sn)], lean: .42, tilt: .3, fr: [sn * 30, 0], fl: [-sn * 30, 0], hr: [56, -118], hl: [-44, -262], face: 'd', tail: .1 }); };
+P.pSit = (u, a) => { const J = P.qCouch(u, a); J.hr = [70, -230]; J.hl = [52, -222]; J.tilt = .3; return J; };
+P.pDoze = u => { const J = P.qCouch(u, { face: 'z' }); J.tilt = .5 + .04 * Math.sin(u * 1.6); J.lean = -.3; return J; };
+const tl = [
+  TL([[0, 'idle'], [T.go, 'pPush', { rate: .001, face: 'n' }, .3], [T.hFast, 'pPush', { rate: T.hRate, face: 'h' }, .05], [T.hTired, 'pTired', {}, .3], [T.hFlop, 'pFlat', {}, .12], [RS, 'idle', {}, .45]]),
+  TL([[0, 'idle'], [T.wSit, 'pSit', { face: 'g' }, .3], [T.wTom, 'qCouch', { face: 'h' }, .15], [T.wTom + 1.2, 'pSit', { face: 'g' }, .2], [T.wMon, 'qCouch', { face: 'h' }, .15],
+      [T.wMon + 1.2, 'pSit', { face: 'b' }, .2], [T.wSleep, 'pDoze', {}, .35], [RS, 'idle', {}, .45]]),
+  TL([[0, 'idle'], [T.go, 'pFast', {}, .3], [T.fOw, 'pPush', { rate: .001, face: 's' }, .06], [T.fLimp, 'pBack', {}, .25], [RS, 'idle', {}, .45]]),
+  TL([[0, 'idle'], [T.go, 'pPush', { rate: T.wRate, face: 'h' }, .3], [13.2, 'pPush', { rate: T.wRate * 2, face: 'd' }, .1], [T.POWER - .1, 'qFlex', {}, .3], [17.4, 'qCross', {}, .3],
+      [18.9, 'qFlex', {}, .2], [20.0, 'qCross', {}, .3], [21.0, 'qFlex', {}, .2], [RS, 'idle', {}, .4]]),
+];
+const failT = [T.hFlop, T.wSleep, T.fLimp];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const reps0 = t => t < T.hFast ? 0 : t < T.hTired ? Math.floor((t - T.hFast) * T.hRate / .9 + .5) : Math.floor((T.hTired - T.hFast) * T.hRate / .9 + .5) + Math.floor((Math.min(t, T.hFlop) - T.hTired) * T.hSlow / .9 + .5);
+// ---- props
+function counter(ctx, x, y, n, red, pop) {
+  ctx.save(); ctx.translate(x, y); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(10,12,28,.85)'; F.rr(ctx, -84, -86, 168, 132, 20); ctx.fill(); ctx.strokeStyle = red ? '#ff3b4e' : '#ffd23f'; ctx.lineWidth = 4; ctx.stroke();
+  const e = 1 + .18 * (1 - clamp(pop)); ctx.save(); ctx.scale(e, e); ctx.fillStyle = red ? '#ff3b4e' : '#ffffff'; ctx.font = '800 78px BS'; ctx.fillText(String(n), 0, 6); ctx.restore();
+  ctx.fillStyle = red ? '#ff3b4e' : '#ffd23f'; ctx.font = '800 34px BS'; ctx.fillText('/ 100', 0, 40); ctx.restore();
+}
+function cobweb(ctx, x, y, R, k, flip = 1) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = .7 * clamp(k); ctx.strokeStyle = '#d8dcf0'; ctx.lineWidth = 2.5; ctx.translate(x, y); ctx.scale(flip, 1);
+  for (let a = 0; a <= 4; a++) { const an = a / 4 * PI / 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * R * k, -Math.sin(an) * R * k); ctx.stroke(); }
+  for (let rI = 1; rI <= 3; rI++) { const r2 = R * k * rI / 3.3; ctx.beginPath(); for (let a = 0; a <= 4; a++) { const an = a / 4 * PI / 2; ctx.lineTo(Math.cos(an) * r2, -Math.sin(an) * r2); } ctx.stroke(); }
+  ctx.restore();
+}
+function mat(ctx, q, col) { ctx.save(); ctx.fillStyle = col; F.rr(ctx, q.x0 + 40, q.fl - 10, 400, 14, 6); ctx.fill(); ctx.restore(); }
+function speed(ctx, x, y, t, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (let k = 0; k < 4; k++) { const yy = y - 30 - k * 34, o = ((t * 900 + k * 70) % 120); ctx.beginPath(); ctx.moveTo(x + 40 + o, yy); ctx.lineTo(x + 100 + o, yy); ctx.stroke(); } ctx.restore(); }
+function pain(ctx, x, y, t, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#ff3b4e'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let k = 0; k < 3; k++) { const an = -2.4 + k * .7, p = .9 + .15 * Math.sin(t * 14 + k); ctx.beginPath();
+    for (let j = 0; j <= 4; j++) { const r = (30 + j * 12) * p, off = (j % 2 ? 8 : -8); ctx.lineTo(x + Math.cos(an) * r - Math.sin(an) * off, y + Math.sin(an) * r + Math.cos(an) * off); } ctx.stroke(); } ctx.restore(); }
+function meter(ctx, x, y, h, f, col) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.12)'; F.rr(ctx, x, y - h, 30, h, 12); ctx.fill();
+  ctx.fillStyle = col; const hh = Math.max(0, (h - 8) * f); F.rr(ctx, x + 4, y - 4 - hh, 22, hh, 9); ctx.fill(); ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const X = q.x0 + 190, pos = { x: X, y: q.fl, s, fx: -1 };
+  mat(ctx, q, ['#5a4a1a', '#1f3a66', '#5a1f2a', '#3e2468'][i]);
+  // ---- behind
+  if (i === 0) { const n = live ? reps0(t) : 0; let pop = 1; for (let k = 1; k <= n; k++) { /* last rep time */ }
+    const lastRep = t < T.hTired ? T.hFast + (n - .5) * .9 / T.hRate : T.hTired + ((n - reps0(T.hTired - .001)) - .5) * .9 / T.hSlow;
+    if (n > 0) pop = seg(t, lastRep, lastRep + .25);
+    counter(ctx, q.x0 + 400, q.labBot + 150, n, live && t > T.hFlop, pop); }
+  if (i === 1) {
+    F.couch(ctx, X - 10, q.fl, .78);
+    F.calendar(ctx, q.x0 + 330, q.labBot + 40, 150, 180, 3, 4, k => live && t > T.wX(k) ? 'x' : '', k => live ? seg(t, T.wX(k), T.wX(k) + .25) : 0, { col: '#ff3b4e' });
+  }
+  if (i === 3) { const n = live ? [...Array(T.nDay).keys()].filter(k => t > T.day(k) + 1.0).length : 0;
+    F.calendar(ctx, q.x0 + 300, q.labBot + 40, 150, 180, 3, 4, k => k < n ? 'v' : '', k => live ? seg(t, T.day(k) + 1.0, T.day(k) + 1.25) : 0, { col: q.col });
+    meter(ctx, q.x0 + 470, q.labBot + 220, 180, live ? lerp(.08, 1, n / T.nDay) : .08, q.col); }
+  // ---- figure
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  if (i === 1 && t > T.wSit && t < RS + .3) n.y = q.fl - 20 * s * clamp((t - T.wSit) / .3) * (1 - resetK(t));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), handB = W2(n, sk.armB[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    F.bubble(ctx, q.x0 + 120, q.labBot + 120, 'EASY!', seg(t, T.hEasy, T.hEasy + 1.4), { size: 50, rot: -.05 });
+    F.bubble(ctx, q.x0 + 120, q.labBot + 120, 'SO TIRED...', seg(t, T.hSo, T.hSo + 1.8), { size: 44, rot: -.05 });
+    if (live && t > 3.5) F.sweat(ctx, hc, t, seg(t, 3.5, 5), 0, z);
+    F.impact(ctx, hc[0], q.fl - 30, t, T.hFlop + .1, '#ffffff', z, .4, 8);
+    if (live && t > T.hFlop + .3) { ctx.save(); ctx.fillStyle = 'rgba(120,190,255,.45)'; F.rr(ctx, hc[0] - 60, q.fl - 8, 140 * seg(t, T.hFlop + .3, T.hFlop + 2), 10, 5); ctx.fill(); ctx.restore(); }
+  }
+  if (i === 1) {
+    const ph = live && t > T.wSit + .2 && t < T.wSleep;
+    if (ph) F.phone(ctx, hand[0] - 4, hand[1] - 10, .3, 1, { held: 1, s: z * .9 });
+    if (live && t >= T.wSleep) { const u = iC(seg(t, T.wSleep, T.wSleep + .35)); F.phone(ctx, lerp(hand[0] - 4, X - 150, u), lerp(hand[1] - 10, q.fl - 10, u), lerp(.3, 1.57, u), .2, { s: z * .9 }); }
+    F.bubble(ctx, q.x0 + 120, q.labBot + 120, 'TOMORROW!', seg(t, T.wTom, T.wTom + 1.5), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 120, q.labBot + 120, 'MONDAY!', seg(t, T.wMon, T.wMon + 1.5), { size: 48, rot: -.05 });
+    cobweb(ctx, q.x0 + 26, q.fl - 30, 110, live ? seg(t, T.wWeb, T.wWeb + 4) : 0, 1);
+    cobweb(ctx, hc[0] + 10, hc[1] - 40, 70, live ? seg(t, T.wWeb + 1.5, T.wWeb + 5) : 0, -1);
+    F.zzz(ctx, hc[0] - 10, hc[1] - 40, t, live && t > T.wSleep ? seg(t, T.wSleep, T.wSleep + .5) : 0, z);
+  }
+  if (i === 2) {
+    speed(ctx, X - 30, q.fl - 120, t, live && t > T.go + .3 && t < T.fOw ? .7 : 0);
+    F.bubble(ctx, q.x0 + 120, q.labBot + 120, 'FASTER!', seg(t, T.fFaster, T.fFaster + 1.5), { size: 50, rot: -.05 });
+    if (live && t > 3.0 && t < T.fOw) F.sweat(ctx, hc, t, seg(t, 3, 5), .5, z);
+    F.impact(ctx, X + 40, q.fl - 140, t, T.fOw, '#ff3b4e', z, .4, 9);
+    F.bubble(ctx, q.x0 + 300, q.labBot + 120, 'OW! MY BACK!', seg(t, T.fOw + .05, T.fOw + 2.2), { size: 44, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+    pain(ctx, handB[0], handB[1], t, live && t > T.fLimp ? seg(t, T.fLimp, T.fLimp + .3) : 0);
+  }
+  if (i === 3) {
+    for (let k = 0; k < T.nDay; k++) { const d = T.day(k) + 1.0; if (live && t > d - .1 && t < d + .9) F.tick(ctx, hc[0] + 40, hc[1] - 110, seg(t, d - .1, d + .9), z * .8); }
+    if (live && t > 13.2 && t < T.POWER) F.sweat(ctx, hc, t, .5, 0, z);
+    F.power(ctx, q, n.x, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.hFlop + .1, .35, 10) : 0) + (i === 1 ? shk(t, T.wSleep, .2, 4) : 0) + (i === 2 ? shk(t, T.fOw, .4, 11) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
