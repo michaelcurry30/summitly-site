@@ -1,0 +1,222 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Do The Dishes</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO DO THE DISHES. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // let it pile: plates land on the stack, LATER!, phone, wobble, UH OH, crash onto the figure
+  pile: k => 1.1 + k * .5, nPile: 14, pLater: 1.6, pPhone: 2.6, pTom: 5.0, pUh: 7.9, pCrash: 8.7,
+  // soak it forever: pot in the sink, wait, stink, flies, hold nose, stink cloud, faint
+  sDrop: 1.0, sDay: [3.0, 5.4], sPalm: 4.8, sNose: 6.4, sFly: k => 3.4 + k * .65, sBlast: 8.3, sFall: 8.4, sWreck: 8.9,
+  // paper plates only: toss, toss, toss, buy more packs, trash bags pile, avalanche
+  toss: k => 1.25 + k * .6, nToss: 11, buy: [3.8, 6.2], bag: k => 5.6 + k * .45, nBag: 6, tAva: 8.6,
+  // wash as you go
+  day: k => 1.0 + k * 1.1, nDay: 11,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['JUST LET|IT PILE UP', 'SOAK IT|FOREVER', 'PAPER|PLATES ONLY', 'WASH|AS YOU GO'], s: 1.15,
+  hook: ['4 WAYS TO DO THE DISHES.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [86, 100],
+  lesson: ['<i class="fp-hl">WASH IT</i> RIGHT AWAY.', 'NO PILE, <i class="fp-hl">NO STRESS.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> START TONIGHT · <b>TRACKER IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE, H0 = -172;
+const st = o => Object.assign({ hip: [0, H0], lean: .04, tilt: 0, hr: [22, -150], hl: [-12, -152], fr: [24, 0], fl: [-24, 0], tail: .3, face: 'n' }, o);
+// ---- project poses (standing at the counter, facing right)
+P.dPhone = u => { const b = Math.sin(u * 2.2); return st({ hip: [0, H0 + b], lean: .1, tilt: .38, hr: [70, -292 + 2 * b], hl: [46, -284 + 2 * b], face: 'g' }); };
+P.dScrub = (u, a) => { const w = Math.sin(u * 20), c = Math.cos(u * 20); return st({ lean: .16, hr: [128 + 16 * w, -236 + 6 * c], hl: [104 - 10 * w, -232], fr: [34, 0], fl: [-30, 0], face: a.face || 'h' }); };
+P.dToss = u => { const k = oBack(seg(u, 0, .18)); return st({ lean: lerp(.25, -.05, k), hr: [lerp(130, 160, k), lerp(-240, -360, k)], hl: [-20, -150], fr: [36, 0], fl: [-30, 0], face: 'h' }); };
+P.dNose = u => { const j = Math.sin(u * 30) * 2; return st({ lean: -.12, tilt: -.12, hr: [36 + j, -360], hl: [-30, -170], fr: [34, 0], fl: [-36, 0], face: 'd' }); };
+P.dShrug = u => { const k = io(seg(u, 0, .2)); return st({ lean: 0, tilt: -.14 * k, hr: [lerp(22, 80, k), lerp(-150, -252, k)], hl: [lerp(-12, -66, k), lerp(-152, -250, k)], face: 'h', tail: .2 }); };
+const tl = [
+  TL([[0, 'idle'], [T.go, 'reach', { x: 120, y: -250, face: 'n' }, .2], [T.pLater, 'dShrug', {}, .15], [T.pPhone, 'dPhone', {}, .25], [T.pTom, 'dShrug', {}, .15], [T.pTom + .9, 'dPhone', {}, .25],
+      [T.pUh, 'qPanic', {}, .12], [T.pCrash, 'crushed', { k: .45 }, .08], [RS, 'idle', {}, .45]]),
+  TL([[0, 'idle'], [T.sDrop, 'reach', { x: 130, y: -250, face: 'h' }, .2], [T.sDrop + .7, 'qCross', {}, .25], [T.sPalm, 'facepalm', {}, .2], [T.sNose, 'dNose', {}, .2],
+      [T.sFall, 'fall', {}, .1], [T.sWreck, 'qWreck', {}, .08], [RS, 'idle', {}, .45]]),
+  null, null,
+];
+{ const K = [[0, 'idle']];
+  for (let k = 0; k < T.nToss; k++) { const a = T.toss(k); K.push([a - .3, 'reach', { x: 130, y: -250, face: k > 6 ? 'd' : 'n' }, .12], [a, 'dToss', {}, .08]); }
+  K.push([T.tAva - .5, 'qPanic', {}, .12], [RS, 'idle', {}, .45]); tl[2] = TL(K); }
+{ const K = [[0, 'idle']];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'dScrub', {}, .15], [d + .7, 'qTick', { x: 160, y: -320 }, .12]); }
+  K.push([13.4, 'qCross', {}, .3], [T.POWER - .1, 'qFlex', {}, .12], [17.4, 'qCross', {}, .3], [18.9, 'qFlex', {}, .2], [20.0, 'qCross', {}, .3], [21.0, 'qFlex', {}, .2], [RS, 'idle', {}, .4]);
+  tl[3] = TL(K); }
+const failT = [T.pCrash, T.sWreck, T.tAva];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+// ---- props
+const zz = z * .8;
+const CX = 235, SINK = 305;                             // counter starts at x0 + CX; sink centre x0 + SINK
+const ctop = q => q.fl - 240 * s;
+function counter(ctx, q, sink = true) {
+  const x = q.x0 + CX, y = ctop(q), w = q.x1 - x + 10;
+  ctx.save();
+  ctx.fillStyle = '#232946'; ctx.fillRect(x + 6, y + 18, w, q.fl - y - 18);                          // cabinet
+  ctx.strokeStyle = '#323a62'; ctx.lineWidth = 4; ctx.strokeRect(x + 22, y + 40, 120, q.fl - y - 60); ctx.strokeRect(x + 156, y + 40, 120, q.fl - y - 60);
+  ctx.fillStyle = '#8a90b0'; F.rr(ctx, x + 124, y + 120, 8, 40, 4); ctx.fill(); F.rr(ctx, x + 166, y + 120, 8, 40, 4); ctx.fill();
+  ctx.fillStyle = '#4a5490'; F.rr(ctx, x, y, w, 22, 6); ctx.fill();                                    // top
+  if (sink) {
+    const sx = q.x0 + SINK;
+    ctx.fillStyle = '#0d1022'; F.rr(ctx, sx - 58, y + 2, 116, 14, 5); ctx.fill();                      // basin opening
+    ctx.strokeStyle = '#c8cde0'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath();            // faucet
+    ctx.moveTo(sx + 70, y); ctx.lineTo(sx + 70, y - 70); ctx.arc(sx + 46, y - 70, 24, 0, -PI, true); ctx.lineTo(sx + 22, y - 56); ctx.stroke();
+  }
+  ctx.restore();
+}
+function plate(ctx, x, y, w, rot, col, dirt, a = 1) {   // side view: (x, y) = bottom centre
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = col; F.rr(ctx, -w / 2, -12, w, 12, 6); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; F.rr(ctx, -w / 2 + 8, -12, w - 16, 4, 2); ctx.fill();
+  if (dirt > 0) { ctx.globalAlpha = clamp(a) * clamp(dirt); ctx.fillStyle = '#8a5a2a';
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(-w * .3 + k * w * .28, -7 + (k % 2) * 2, 4 + (k % 2) * 2, 0, TAU); ctx.fill(); } }
+  ctx.restore();
+}
+const PCOL = ['#e9e6ff', '#ffd2a8', '#bfe6ff', '#ffe9a8', '#e9e6ff', '#ffc2d8'];
+function pot(ctx, x, y, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#7a8098'; F.rr(ctx, -48, -60, 96, 60, 12); ctx.fill(); ctx.fillStyle = '#5a6078'; F.rr(ctx, -64, -54, 18, 10, 4); ctx.fill(); F.rr(ctx, 46, -54, 18, 10, 4); ctx.fill();
+  ctx.fillStyle = '#6a8a3a'; F.rr(ctx, -40, -62, 80, 10, 5); ctx.fill(); ctx.restore(); }
+function stink(ctx, x, y, k, t) {
+  if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#7dff6a'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.globalAlpha = .75 * clamp(k);
+  for (let j = 0; j < 3; j++) { ctx.beginPath(); const x0 = x + (j - 1) * 34, h = 70 + 80 * clamp(k);
+    for (let u = 0; u <= 1.001; u += .1) { const yy = y - u * h - ((t * 60 + j * 20) % 30), xx = x0 + Math.sin(u * 7 + t * 5 + j) * 12 * (.4 + k); u === 0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); }
+    ctx.stroke(); }
+  ctx.restore(); }
+function fly(ctx, x, y, t, seed) { ctx.save(); ctx.translate(x, y); const fl = Math.sin(t * 90 + seed) > 0 ? 1 : .6;
+  ctx.fillStyle = 'rgba(230,240,255,.8)'; ctx.beginPath(); ctx.arc(-6, -8 * fl, 7, 0, TAU); ctx.arc(6, -8 * fl, 7, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#9aff6a'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); ctx.fill(); ctx.restore(); }
+function puff(ctx, x, y, r, a, col = '#7dff6a') { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col;
+  [[0, 0, 1], [-.8, .2, .7], [.8, .25, .75], [-.4, -.5, .65], [.45, -.45, .6]].forEach(([dx, dy, f]) => { ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, r * f, 0, TAU); ctx.fill(); }); ctx.restore(); }
+function bin(ctx, x, y) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#3a4a6a'; ctx.beginPath(); ctx.moveTo(-58, -150); ctx.lineTo(58, -150); ctx.lineTo(46, 0); ctx.lineTo(-46, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#4e6290'; F.rr(ctx, -64, -158, 128, 14, 6); ctx.fill(); ctx.strokeStyle = '#2a3654'; ctx.lineWidth = 5; for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * 26, -130); ctx.lineTo(k * 22, -18); ctx.stroke(); } ctx.restore(); }
+function pack(ctx, x, y, n) { for (let k = 0; k < n; k++) plate(ctx, x, y - k * 6, 96 * zz, 0, '#f4f1e6', 0); }
+function bag(ctx, x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#4a4f63'; ctx.beginPath(); ctx.arc(0, -r, r, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#5c627a'; ctx.beginPath(); ctx.moveTo(-10, -2 * r + 6); ctx.lineTo(0, -2 * r - 18); ctx.lineTo(10, -2 * r + 6); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(-r * .35, -r * 1.3, r * .25, 0, TAU); ctx.fill(); ctx.restore(); }
+function coin(ctx, x, y, k) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - seg(k, .6, 1); ctx.translate(x, y - 90 * oC(k)); const e = oBack(seg(k, 0, .25));
+  ctx.scale(e, e); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 24, 0, TAU); ctx.fill(); ctx.fillStyle = '#7a5a00'; ctx.font = '800 32px BS'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 2); ctx.restore(); }
+function foam(ctx, x, y, t, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = .85 * k; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.fillStyle = 'rgba(190,230,255,.35)';
+  for (let j = 0; j < 7; j++) { const a = j * 2.3 + t * 3, r = 7 + 5 * hash(j * 1.7); ctx.beginPath(); ctx.arc(x + Math.cos(a) * 36, y + Math.sin(a * 1.3) * 18 - 10, r, 0, TAU); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const ct = ctop(q), sx = q.x0 + SINK;
+  let pos = { x: q.x0 + 170, y: q.fl, s, fx: 1 };
+  counter(ctx, q, i !== 2);
+  // ---- behind the figure
+  let stackTop = null;
+  if (i === 0 && live) {                              // the growing dirty pile in the sink
+    const n = [...Array(T.nPile).keys()].filter(k => t > T.pile(k)).length, wob = clamp((t - 3.5) / 4.5) * 10 + (t > T.pUh ? 14 : 0);
+    if (t < T.pCrash) for (let k = 0; k < n; k++) { const a = T.pile(k), fallIn = 1 - oC(seg(t, a, a + .22)), f = (k / 13) ** 1.6;
+      plate(ctx, sx + Math.sin(t * 6.5) * wob * f + (hash(k * 2.3) - .5) * 14, ct + 12 - k * 13 - 180 * fallIn, 112, Math.sin(t * 6.5) * .05 * f * (wob / 10) + (hash(k) - .5) * .08, PCOL[k % 6], 1); }
+    stackTop = [sx, ct - n * 13];
+  }
+  if (i === 1) {                                      // pot soaking in the sink
+    const inS = live && t > T.sDrop + .3;
+    if (inS) { pot(ctx, sx, ct + 20); ctx.save(); ctx.fillStyle = 'rgba(80,140,255,.5)'; F.rr(ctx, sx - 56, ct + 2, 112, 12, 5); ctx.fill(); ctx.restore(); }
+    stink(ctx, sx, ct - 60, live ? seg(t, 2.6, 7.6) : 0, t);
+  }
+  if (i === 2) {
+    const left = live ? 6 - [...Array(T.nToss).keys()].filter(k => t > T.toss(k) - .2).length % 7 : 6;
+    pack(ctx, q.x0 + 300, ct, Math.max(1, live ? 6 - Math.floor([...Array(T.nToss).keys()].filter(k => t > T.toss(k) - .2).length / 2) + T.buy.filter(b => t > b).length * 3 : 6));
+    T.buy.forEach(b => { if (live && t > b - .3 && t < b) pack(ctx, q.x0 + 300, ct - 200 * (1 - oC(seg(t, b - .3, b))), 3); });
+    bin(ctx, q.x0 + 430, q.fl);
+  }
+  if (i === 3) {                                      // clean stack on the counter
+    const n = live ? [...Array(T.nDay).keys()].filter(k => t > T.day(k) + 1.0).length : 0;
+    for (let k = 0; k < n; k++) plate(ctx, q.x0 + 410, ct - k * 13, 104, 0, PCOL[k % 6], 0);
+    if (live) for (let k = 0; k < 3; k++) if (n > 0) F.sparkle(ctx, q.x0 + 380 + k * 34, ct - n * 13 - 20 - 14 * Math.sin(t * 4 + k * 2), 10 + 4 * Math.sin(t * 6 + k), '#ffffff', .8);
+  }
+  // ---- figure
+  if (i === 1 && t >= T.sWreck && t < RS + .3) { pos.x = q.x0 + 200; pos.fx = -1; pos.y = q.fl - 6; }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), handB = W2(n, sk.armB[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  if (i === 0 && t >= T.pCrash && t < RS) o.face = 'w';
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    if (live && t > T.go - .1 && t < T.go + .4) plate(ctx, hand[0], hand[1], 100, -.2, PCOL[0], 1);
+    if (live && t > T.pPhone && t < T.pUh) F.phone(ctx, hand[0] + 4, hand[1] - 10, -.3, 1, { held: 1, s: z * .9 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'LATER!', seg(t, T.pLater, T.pLater + 1.4), { size: 48, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'TOMORROW!', seg(t, T.pTom, T.pTom + 1.6), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'UH OH', seg(t, T.pUh, T.pCrash + .2), { size: 52, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t >= T.pCrash) {                      // the pile lands on the figure; the rest smashes on the floor
+      for (let k = 0; k < T.nPile; k++) { const a = T.pCrash + k * .02, u = oC(seg(t, a, a + .38)), sx0 = sx, sy0 = ct + 12 - k * 13;
+        let tx, ty, rot;
+        if (k < 7) { tx = hc[0] + (hash(k * 5.1) - .5) * 70; ty = hc[1] - 46 * z - k * 12; rot = (hash(k * 3.3) - .5) * .7; }
+        else { tx = q.x0 + 40 + (k - 7) * 62 + (hash(k) - .5) * 30; ty = q.fl - 2; rot = (hash(k * 7.7) - .5) * 1.4; }
+        const x = lerp(sx0, tx, u), y = lerp(sy0, ty, u) - Math.sin(PI * u) * 80;
+        if (k >= 7 && u >= 1) { ctx.save(); ctx.fillStyle = PCOL[k % 6]; for (let j = 0; j < 3; j++) { ctx.beginPath(); const bx = tx + (j - 1) * 22, by = q.fl - 4;
+          ctx.moveTo(bx - 10, by); ctx.lineTo(bx + 2 + 6 * hash(k + j), by - 14 - 6 * hash(j * 3 + k)); ctx.lineTo(bx + 12, by); ctx.fill(); } ctx.restore(); }
+        else plate(ctx, x, y, 112, lerp(0, rot, u) + (u < 1 ? Math.sin(t * 20 + k) * .3 : 0), PCOL[k % 6], 1); }
+      F.impact(ctx, hc[0], hc[1] - 60, t, T.pCrash + .2, '#ffffff', z, .4, 8);
+      if (t > T.pCrash + .5) for (let k = 0; k < 3; k++) { const a = t * 3 + k * TAU / 3; F.sparkle(ctx, hc[0] + 60 * Math.cos(a), hc[1] - 40 + 14 * Math.sin(a), 13, '#ffd23f', .9); }
+      if (t > T.pCrash + .3) F.sweat(ctx, hc, t, 1, .2, z);
+    }
+    if (live && t > 6.0 && t < T.pCrash) F.sweat(ctx, hc, t, seg(t, 6, 7), 0, z);
+  }
+  if (i === 1) {
+    if (live && t > T.go - .1 && t < T.sDrop + .3) { const u = seg(t, T.sDrop + .05, T.sDrop + .3); pot(ctx, lerp(hand[0] + 10, sx, u), lerp(hand[1] + 20, ct + 20, u)); }
+    F.impact(ctx, sx, ct, t, T.sDrop + .3, '#5aa8ff', z * .8, .35, 7);
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'SOAK IT!', seg(t, T.sDrop + .4, T.sDrop + 1.8), { size: 48, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'DAY 3...', seg(t, T.sDay[0], T.sDay[0] + 1.5), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'DAY 12...', seg(t, T.sDay[1], T.sDay[1] + 1.6), { size: 46, rot: -.05 });
+    if (live) for (let k = 0; k < 7; k++) { const a = T.sFly(k); if (t < a) continue; const e = seg(t, a, a + .4), ph = t * (2.2 + .4 * hash(k)) + k * 1.9;
+      const cx = t > T.sWreck ? hc[0] : sx, cy = t > T.sWreck ? hc[1] - 40 : ct - 120;
+      fly(ctx, lerp(sx + 200, cx + Math.cos(ph) * (60 + 40 * hash(k * 3)), e), lerp(ct - 300, cy + Math.sin(ph * 1.6) * 40, e), t, k); }
+    if (live && t > T.sBlast) { const u = seg(t, T.sBlast, T.sBlast + .6); puff(ctx, lerp(sx, hc[0] + 40, u * .6), ct - 60 - 20 * u, 40 + 60 * oC(u), .55 * (1 - seg(t, T.sBlast + .8, T.sBlast + 2.2))); }
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'EWWW!', seg(t, T.sBlast + .1, T.sBlast + 1.9), { size: 54, rot: .05, bg: '#7dff6a', col: '#10301a' });
+    F.impact(ctx, hc[0], q.fl - 40, t, T.sWreck, '#ffffff', z, .4, 8);
+    if (live && t > T.sWreck + .2) stink(ctx, hc[0] + 60, q.fl - 70, .6, t);
+  }
+  if (i === 2) {
+    for (let k = 0; k < T.nToss; k++) { const a = T.toss(k), u = seg(t, a, a + .38);
+      if (!live) break;
+      if (t > a - .2 && t < a) plate(ctx, hand[0], hand[1], 92 * zz * .9, -.2, '#f4f1e6', 0);
+      if (u > 0 && u < 1) { const bx = q.x0 + 430 + (hash(k) - .5) * 40, by = q.fl - 150 * zz - Math.min(k, 9) * 8;
+        plate(ctx, lerp(hand[0], bx, u), lerp(hand[1], by, u) - Math.sin(PI * u) * 120, 92 * zz * .9, u * 6, '#f4f1e6', 1); } }
+    const nIn = live ? [...Array(T.nToss).keys()].filter(k => t > T.toss(k) + .38).length : 0;
+    if (t < T.tAva) for (let k = 0; k < nIn; k++) plate(ctx, q.x0 + 430 + (hash(k) - .5) * 40, q.fl - 150 * zz - Math.min(k, 9) * 8 + 4, 92 * zz * .9, (hash(k * 9) - .5) * .5, '#f4f1e6', 1);
+    T.buy.forEach(b => coin(ctx, q.x0 + 300, ct - 60, seg(t, b, b + 1.1)));
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'BUY MORE!', seg(t, T.buy[0] - .2, T.buy[0] + 1.3), { size: 46, rot: -.05 });
+    // trash bags pile up, then the avalanche buries the figure
+    const BP = [[45, 0, 46], [300, 0, 44], [100, 0, 36], [60, -80, 38], [315, -75, 36], [40, -150, 32]];
+    const BUR = [[120, 0, 62], [230, 0, 60], [170, -90, 58], [60, -70, 46], [280, -80, 50], [175, -170, 46]];
+    if (live) for (let k = 0; k < T.nBag; k++) { const a = T.bag(k); if (t < a) continue; const d = 1 - oC(seg(t, a, a + .3)), v = oC(seg(t, T.tAva, T.tAva + .45));
+      const [bx, by, br] = BP[k], [ux, uy, ur] = BUR[k];
+      bag(ctx, q.x0 + lerp(bx, ux, v), q.fl + lerp(by, uy, v) - 220 * d - Math.sin(PI * v) * 60, lerp(br, ur, v) * zz * .8, (hash(k) - .5) * .4); }
+    if (live && t > T.tAva) { const v = oC(seg(t, T.tAva, T.tAva + .45));
+      for (let k = 0; k < 8; k++) plate(ctx, lerp(q.x0 + 430, q.x0 + 90 + k * 34, v), lerp(q.fl - 160, q.fl - 120 - (k % 3) * 40, v), 80, (hash(k * 4) - .5) * 1.2, '#f4f1e6', 1); }
+    F.impact(ctx, hc[0], hc[1], t, T.tAva + .3, '#ffffff', z, .4, 8);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 150, 'HELP!', seg(t, T.tAva + .4, T.tAva + 2.0), { size: 54, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 3) {
+    for (let k = 0; k < T.nDay; k++) { const d = T.day(k);
+      if (!live) break;
+      if (t > d - .05 && t < d + .7) { const c = seg(t, d, d + .6); plate(ctx, (hand[0] + handB[0]) / 2 + 6, (hand[1] + handB[1]) / 2 + 10, 96, -.12, PCOL[k % 6], 1 - c); foam(ctx, (hand[0] + handB[0]) / 2, hand[1], t, 1 - seg(t, d + .5, d + .7)); }
+      if (t >= d + .7 && t < d + 1.0) { const u = oC(seg(t, d + .7, d + 1.0)), n0 = [...Array(T.nDay).keys()].filter(j => t > T.day(j) + 1.0).length;
+        plate(ctx, lerp(sx, q.x0 + 410, u), lerp(ct - 20, ct - n0 * 13, u) - Math.sin(PI * u) * 50, 104, 0, PCOL[k % 6], 0); }
+      if (t > d + .8 && t < d + 1.8) F.tick(ctx, q.x0 + 410, ct - 230, seg(t, d + .8, d + 1.8), z * .8);
+      if (t > d && t < d + .6) { ctx.save(); ctx.strokeStyle = 'rgba(120,190,255,.8)'; ctx.lineWidth = 4; for (let j = 0; j < 3; j++) { const yy = ct - 50 + ((t * 300 + j * 20) % 50);
+        ctx.beginPath(); ctx.moveTo(sx + 22, yy); ctx.lineTo(sx + 22, yy + 10); ctx.stroke(); } ctx.restore(); } }
+    F.power(ctx, q, n.x, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.pCrash + .2, .4, 11) : 0) + (i === 1 ? shk(t, T.sWreck, .35, 9) : 0) + (i === 2 ? shk(t, T.tAva + .3, .4, 11) + T.bag.length * 0 : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
