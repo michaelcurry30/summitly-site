@@ -1,0 +1,22 @@
+{
+  "hook": "Overthinking is not progress",
+  "scenes": [
+    {
+      "id": "procrastinate-overthink-do"
+    },
+    {
+      "id": "noise-vs-focus"
+    },
+    {
+      "id": "consume-vs-create"
+    },
+    {
+      "id": "chase-vs-build"
+    }
+  ],
+  "closing": "Less thinking. More doing.",
+  "music_seed": 23,
+  "key": "C major",
+  "watermark": "Quiet Progress",
+  "cta": "small steps add up · planner in bio"
+}

@@ -1,0 +1,22 @@
+{
+  "hook": "Focus on what you control",
+  "scenes": [
+    {
+      "id": "noise-vs-focus"
+    },
+    {
+      "id": "perfectionism-vs-consistency"
+    },
+    {
+      "id": "motivation-vs-discipline"
+    },
+    {
+      "id": "comfort-to-growth"
+    }
+  ],
+  "closing": "One thing at a time.",
+  "music_seed": 25,
+  "key": "G major",
+  "watermark": "Quiet Progress",
+  "cta": "track your habits · link in bio"
+}

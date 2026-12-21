@@ -1,0 +1,22 @@
+{
+  "hook": "Results come late",
+  "scenes": [
+    {
+      "id": "roots-first"
+    },
+    {
+      "id": "seen-vs-hidden"
+    },
+    {
+      "id": "the-dip"
+    },
+    {
+      "id": "expectation-vs-reality"
+    }
+  ],
+  "closing": "Trust the roots.",
+  "music_seed": 24,
+  "key": "A minor",
+  "watermark": "Quiet Progress",
+  "cta": "day one starts now · link in bio"
+}
