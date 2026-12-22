@@ -1,0 +1,22 @@
+{
+ "hook": "How to stop procrastinating",
+ "scenes": [
+  {
+   "id": "procrastinate-overthink-do"
+  },
+  {
+   "id": "consume-vs-create"
+  },
+  {
+   "id": "busy-vs-productive"
+  },
+  {
+   "id": "one-percent-rule"
+  }
+ ],
+ "closing": "Just start. Five minutes.",
+ "music_seed": 28,
+ "key": "D major",
+ "watermark": "Quiet Progress",
+ "cta": "day one starts now \u00b7 link in bio"
+}
