@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Learn A Language</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO LEARN A LANGUAGE. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // memorize the dictionary: cards fly off a giant book, crumple, jitter, TOO MUCH, asleep on the book
+  dAll: 1.1, dCards: [], dCrump: 3.6, dFast: 5.0, dJit: 6.4, dPanic: 7.6, dSleep: 8.8,
+  // wait for the big trip: relax on the couch, days crossed out, grab the suitcase, a local says BONJOUR, HUH?!
+  wSome: 1.5, wBored: 4.4, wChin: 5.6, wGrab: 6.8, wStand: 7.3, wLocal: 7.5, wBonj: 8.15, wHuh: 9.3,
+  // translator app only: grab the phone, EASY!, battery drains, nervous, dies, DEAD?!
+  aGrab: 1.0, aEasy: 2.2, aScroll: 3.4, aJit: 6.6, aDead: 8.5, aSad: 9.8,
+  // a few words every day: read a card, write it, tick
+  day: k => 1.0 + k * 1.1, nDay: 11,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+for (let k = 0; k < 10; k++) T.dCards.push(1.2 + k * .62);
+const FP = F.create({
+  labels: ['MEMORIZE|THE DICTIONARY', 'WAIT FOR|THE BIG TRIP', 'ONLY A|TRANSLATOR APP', 'A FEW|WORDS EVERY DAY'], s: 1.3,
+  hook: ['4 WAYS TO LEARN A LANGUAGE.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['A FEW <i class="fp-hl">WORDS</i> DAILY', 'BEAT ONE <i class="fp-hl">BIG</i> CRAM.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> SMALL STEPS ADD UP · <b>TRACKER IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset, TOP = -200;
+const SB = 1.15, zB = SB / .8;                         // the couch panel uses the standing scale (it stands up later)
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const tl = [
+  TL([[0, 'qWrite', { rate: 10 }], [T.go, 'qWrite', { rate: 40 }, .12], [T.dCrump, 'qCrumple', { per: .9 }, .1], [T.dCrump + 1.35, 'qWrite', { rate: 50, face: 'd' }, .1],
+      [T.dJit, 'qJitter', {}, .1], [T.dPanic, 'qPanicSit', {}, .1], [T.dSleep, 'qSleep', {}, .25], [RS, 'qWrite', { rate: 10 }, .45]]),
+  TL([[0, 'qCouch', { face: 'n' }], [T.go, 'qRelax', {}, .25], [T.wBored - .3, 'qCouch', { face: 'b' }, .3], [T.wChin, 'qRelax', {}, .3],
+      [T.wGrab, 'getup', {}, .2], [T.wGrab + .35, 'reach', { x: 150, y: -110, face: 'h' }, .2], [T.wStand, 'idle', {}, .25], [T.wHuh, 'qPanic', {}, .1], [RS, 'qCouch', { face: 'n' }, .45]]),
+  TL([[0, 'qWrite', { rate: 10 }], [T.aGrab, 'qScroll', { d0: 0, rate: .02, face: 'h' }, .2], [T.aEasy, 'qPump', {}, .15], [T.aScroll, 'qScroll', { d0: 0, rate: .03, face: 'n' }, .2],
+      [T.aJit, 'qJitter', {}, .12], [T.aDead, 'qPanicSit', {}, .1], [RS, 'qWrite', { rate: 10 }, .45]]),
+  null,
+];
+{ const K = [[0, 'qWrite', { rate: 10 }]];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'qUp', {}, .12], [d + .5, 'qWrite', { rate: 22 }, .12]); }
+  K.push([13.3, 'qRelax', {}, .3], [T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qRelax', {}, .3], [18.9, 'qPump', {}, .2], [20.0, 'qRelax', {}, .3], [21.0, 'qPump', {}, .2], [RS, 'qWrite', { rate: 10 }, .4]);
+  tl[3] = TL(K); }
+const failT = [T.dSleep, T.wHuh, T.aDead];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const doneD = t => { let n = 0; for (let k = 0; k < T.nDay; k++) if (t >= T.day(k) + .75) n++; return n; };
+
+function dictionary(ctx, x, y, zz, t, flip) {        // giant book on the desk (x centre, y desk top)
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#8a2a2a'; F.rr(ctx, -78, -66, 156, 66, 6); ctx.fill();
+  ctx.fillStyle = '#f2f4ff'; ctx.fillRect(-72, -60, 144, 52);
+  ctx.fillStyle = '#c9c6e0'; for (let l = 0; l < 7; l++) ctx.fillRect(-72, -54 + l * 7, 144, 2);
+  ctx.fillStyle = '#5a1a1a'; F.rr(ctx, -80, -70, 160, 10, 4); ctx.fill();
+  if (flip > 0) { const a = (t * 7) % 1; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(0, -70); ctx.lineTo(-70 * Math.cos(a * PI), -70 - 40 * Math.sin(a * PI)); ctx.lineTo(-70 * Math.cos(a * PI) - 4, -76 - 40 * Math.sin(a * PI)); ctx.lineTo(0, -76); ctx.fill(); }
+  ctx.restore();
+}
+function card(ctx, x, y, zz, rot, col) {             // flash card (blank lines, no words)
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = '#ffffff'; F.rr(ctx, -34, -22, 68, 44, 6); ctx.fill();
+  ctx.fillStyle = col; ctx.fillRect(-34, -22, 68, 8); ctx.fillStyle = '#b9b4d6'; ctx.fillRect(-24, -4, 48, 5); ctx.fillRect(-24, 7, 32, 5);
+  ctx.restore();
+}
+function battery(ctx, x, y, lvl, k, t) {             // battery icon, lvl 0..1
+  if (k <= 0) return; const e = oBack(clamp(k), 2);
+  ctx.save(); ctx.translate(x, y); ctx.scale(e, e);
+  ctx.fillStyle = '#0c0e18'; F.rr(ctx, -62, -30, 116, 60, 12); ctx.fill(); ctx.strokeStyle = '#f2f4ff'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.fillStyle = '#f2f4ff'; F.rr(ctx, 56, -12, 12, 24, 4); ctx.fill();
+  const low = lvl < .3, blink = low ? .55 + .45 * Math.sign(Math.sin(t * 14)) : 1;
+  ctx.globalAlpha = blink; ctx.fillStyle = low ? '#ff3b4e' : '#4dff9a'; if (lvl > .01) { F.rr(ctx, -54, -22, 100 * lvl, 44, 6); ctx.fill(); }
+  ctx.restore();
+}
+function suitcase(ctx, x, y, zz) {                   // (x, y) = handle top
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.strokeStyle = '#c8cde0'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-16, 16); ctx.lineTo(-16, 2); ctx.lineTo(16, 2); ctx.lineTo(16, 16); ctx.stroke();
+  ctx.fillStyle = '#ff7a59'; F.rr(ctx, -56, 14, 112, 84, 12); ctx.fill();
+  ctx.fillStyle = '#c4502f'; ctx.fillRect(-30, 14, 10, 84); ctx.fillRect(20, 14, 10, 84);
+  ctx.restore();
+}
+function plane(ctx, x, y, zz, col) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = col; ctx.beginPath();
+  ctx.moveTo(-26, 0); ctx.lineTo(24, -4); ctx.lineTo(30, 0); ctx.lineTo(24, 4); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-2, -2); ctx.lineTo(-12, -22); ctx.lineTo(-4, -22); ctx.lineTo(10, -2); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-2, 2); ctx.lineTo(-12, 22); ctx.lineTo(-4, 22); ctx.lineTo(10, 2); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(-30, -12); ctx.lineTo(-24, -12); ctx.lineTo(-16, 0); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+const LOC = { col: '#c8cde0', rgb: '200,205,224' };
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  let fs = s, fz = z, fx = q.fx;
+  if (i === 1) {
+    fs = SB; fz = zB; fx = q.x0 + 140;
+    F.couch(ctx, q.x0 + 220, q.fl, .95, '#2f5aa8');
+    // wall calendar: days crossed out, plane on the last cell
+    const nx = live ? [...Array(8).keys()].filter(k => t > T.go + .3 + k * .72).length : 0;
+    const cx = q.x0 + 296, cy = q.labBot + 20;
+    F.calendar(ctx, cx, cy, 124, 140, 3, 3, k => k < nx ? 'x' : '', k => live ? seg(t, T.go + .3 + k * .72, T.go + .55 + k * .72) : 0, { col: q.col });
+    const pc = live ? tri(t, T.wGrab - .2, T.wGrab + .8) : 0;
+    plane(ctx, cx + 10 + 2 * (124 - 20) / 3 + (124 - 20) / 6, cy + 30 + 10 + 2 * (140 - 50) / 3 + (140 - 50) / 6, .7 + .4 * pc, pc > 0 ? '#ffd23f' : '#3a4060');
+    // suitcase on the floor until grabbed
+    if (!(t > T.wGrab + .55 && t < RS + .45)) suitcase(ctx, q.x0 + 330, q.fl - 112 * .9, .9);
+  } else {
+    const D = F.desk(ctx, q, q.fx, q.fl, s, { top: TOP, laptop: false }), top = D.top;
+    if (i === 0) {
+      dictionary(ctx, D.spot(150), top, z * .95, t, live && t > T.go && t < T.dPanic ? 1 : 0);
+      const nc = live ? T.dCards.filter(a => t > a + .4).length : 0;
+      for (let k = 0; k < nc; k++) card(ctx, D.spot(320) + (hash(k) - .5) * 20, top - 14 - k * 10, z * .8, (hash(k * 2) - .5) * .3, '#ffd23f');
+      if (live && t > T.dPanic) for (let k = 0; k < nc; k++) { const u = oC(seg(t, T.dPanic, T.dPanic + .7)); card(ctx, D.spot(320) + Math.cos(k * 2.4) * 200 * u, top - 60 - Math.sin(k * 1.7 + 1) * 220 * u + 300 * u * u * .7, z * .8, k + u * 5, '#ffd23f'); }
+    }
+    if (i === 2) {
+      if (!(live && t > T.aGrab)) F.phone(ctx, D.spot(250), top - 8, PI / 2, 0, { s: z });
+      battery(ctx, q.x0 + 360, q.labBot + 70, live ? (t < T.aDead ? lerp(1, .06, seg(t, T.aGrab, T.aDead - .1)) : 0) : 1, live ? seg(t, T.aGrab, T.aGrab + .3) : 0, t);
+    }
+    if (i === 3) {
+      F.calendar(ctx, q.x0 + 330, q.labBot + 30, 150, 180, 3, 4, k => k < (live ? doneD(t) : 0) ? 'v' : '', k => live ? seg(t, T.day(k) + .75, T.day(k) + 1) : 0, { col: q.col });
+      const left = live ? T.nDay - [...Array(T.nDay).keys()].filter(k => t > T.day(k)).length : T.nDay;
+      for (let k = 0; k < Math.min(left, 6); k++) card(ctx, D.spot(300) + (hash(k) - .5) * 8, top - 14 - k * 6, z * .8, (hash(k * 2) - .5) * .1, q.col);
+      const nd = live ? doneD(t) : 0;                  // learned cards pile up on the left of the desk
+      for (let k = 0; k < Math.min(nd, 11); k++) card(ctx, D.spot(170) + (hash(k * 5) - .5) * 8, top - 14 - k * 6, z * .8, (hash(k * 3) - .5) * .1, '#4dff9a');
+    }
+  }
+  // ---- local person (blue panel) walks in
+  let L = null;
+  if (i === 1 && live && t > T.wLocal) {
+    const u = io(seg(t, T.wLocal, T.wLocal + .8)), lx = lerp(q.x1 + 70, q.x0 + 466, u);
+    L = S.ninja.pose(t, { pose: u < 1 ? 'walk' : 'idle', p: t, x: lx, y: q.fl, s: SB, fx: -1 });
+    F.neon(ctx, L, LOC, .6, { face: 'h', dim: 1 });
+  }
+  if (i === 1 && t >= RS && t < RS + .5) {             // the local walks back out during the reset
+    const u = io(seg(t, RS, RS + .45)), lx = lerp(q.x0 + 466, q.x1 + 70, u);
+    if (u < 1) F.neon(ctx, S.ninja.pose(t, { pose: 'walk', p: t, x: lx, y: q.fl, s: SB, fx: 1 }), LOC, .6, { face: 'h', dim: 1 });
+  }
+  // ---- figure
+  const n = S.ninja.pose(t, { J, x: fx, y: q.fl, s: fs, fx: 1 });
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  if (i === 3 && live && t < 13.3) for (let k = 0; k < T.nDay; k++) { const d = T.day(k); if (t > d && t < d + .5) o.face = 'h'; }
+  if (i === 2 && live && t > T.aJit && t < T.aDead) o.face = 's';
+  if (i === 2 && live && t > T.aGrab && t < T.aDead) o.lit = 1;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    T.dCards.forEach((a, k) => { const u = seg(t, a, a + .4); if (live && u > 0 && u < 1) card(ctx, lerp(hand[0], q.fx + 320 * s, u), lerp(hand[1], q.fl + TOP * s - 14 - k * 10, u) - 80 * Math.sin(PI * u), z * .8, u * 6, '#ffd23f'); });
+    if (live && t > T.dCrump && t < T.dCrump + 1.3) F.paper(ctx, hand[0] + 6, hand[1] - 10, z * .8, 0, seg(t, T.dCrump + .1, T.dCrump + .5));
+    F.bubble(ctx, q.x0 + 330, q.labBot + 120, 'ALL OF IT!', seg(t, T.dAll, T.dAll + 1.6), { size: 46, rot: .05 });
+    if (live && t > 3 && t < T.dSleep) F.sweat(ctx, hc, t, seg(t, 3, 5), 0, z);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 120, 'TOO MUCH!', seg(t, T.dPanic, T.dPanic + 1.6), { size: 48, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, hc[0], hc[1], t, T.dPanic, '#ffffff', z, .4, 8);
+    if (live && t > T.dSleep + .3) F.zzz(ctx, hc[0] + 20, hc[1] - 40, t, 1, z);
+  }
+  if (i === 1) {
+    if (t > T.wGrab + .55 && t < T.wHuh) { const u = io(seg(t, T.wGrab + .55, T.wGrab + .8)); suitcase(ctx, lerp(q.x0 + 330, hand[0], u), lerp(q.fl - 112 * .9, hand[1] - 6, u), .9); }
+    if (t >= T.wHuh && t < RS + .45) { const u = iC(seg(t, T.wHuh, T.wHuh + .3)), b = 1 - resetK(t), hx0 = q.x0 + 140 + 24 * SB, fy = q.fl - 112 * .9;
+      suitcase(ctx, lerp(lerp(hx0, q.x0 + 250, u), q.x0 + 330, 1 - b), lerp(lerp(q.fl - 150 * SB - 6, fy, u), fy, 1 - b), .9); F.impact(ctx, q.x0 + 250, q.fl - 30, t, T.wHuh + .3, '#ffffff', zB * .7, .35, 7); }
+    F.bubble(ctx, q.x0 + 300, q.labBot + 250, 'SOMEDAY...', seg(t, T.wSome, T.wSome + 1.8), { size: 44, rot: .05 });
+    F.bubble(ctx, q.x0 + 300, q.labBot + 250, 'TRIP TIME!', seg(t, T.wStand, T.wStand + 1.1), { size: 46, rot: .05 });
+    if (L) F.bubble(ctx, q.x0 + 330, q.labBot + 250, 'BONJOUR!', seg(t, T.wBonj, T.wBonj + 1.5), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 300, q.labBot + 215, 'HUH?!', seg(t, T.wHuh + .2, T.wHuh + 2.2), { size: 52, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.wHuh) F.sweat(ctx, hc, t, 1, 0, zB);
+  }
+  if (i === 2) {
+    if (live && t > T.aGrab) { const u = io(seg(t, T.aGrab, T.aGrab + .25)), ph = W2(n, J.phone ? [J.phone.x, J.phone.y] : sk.armF[2]);
+      const hx = J.phone ? ph[0] : hand[0], hy = J.phone ? ph[1] : hand[1] - 10;
+      F.phone(ctx, lerp(q.fx + 250 * s, hx, u), lerp(q.fl + TOP * s - 8, hy, u), lerp(PI / 2, -.3, u), t < T.aDead ? .8 : 0, { held: 1, s: z }); }
+    F.bubble(ctx, q.x0 + 320, q.labBot + 160, 'EASY!', seg(t, T.aEasy, T.aEasy + 1.4), { size: 50, rot: .05 });
+    if (live && t > T.aJit) F.sweat(ctx, hc, t, 1, .3, z);
+    F.bubble(ctx, q.x0 + 320, q.labBot + 160, 'DEAD?!', seg(t, T.aDead + .1, T.aDead + 1.9), { size: 52, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, hc[0], hc[1], t, T.aDead, '#ffffff', z, .4, 8);
+  }
+  if (i === 3) {
+    for (let k = 0; k < T.nDay; k++) { const d = T.day(k); if (!live) break;
+      if (t > d - .05 && t < d + .55) { const u = io(seg(t, d - .05, d + .15)); card(ctx, lerp(q.fx + 300 * s, hand[0] + 10, u), lerp(q.fl + TOP * s - 40, hand[1] - 20, u), z * .8, -.1, q.col); }
+      if (t > d + .75 && t < d + 1.6) F.tick(ctx, hc[0] + 80, hc[1] - 70, seg(t, d + .75, d + 1.6), z * .8); }
+    F.bubble(ctx, q.x0 + 340, q.labBot + 270, 'HOLA!', seg(t, 12.0, 13.6), { size: 52, rot: -.05 });
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.dPanic, .35, 9) : 0) + (i === 1 ? shk(t, T.wHuh, .3, 7) : 0) + (i === 2 ? shk(t, T.aDead, .35, 9) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
