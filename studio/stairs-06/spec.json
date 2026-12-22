@@ -1,0 +1,26 @@
+{
+ "name": "stairs-06",
+ "hook": "DISCIPLINE vs DISTRACTION",
+ "sub": "PART 2",
+ "items": [
+  {
+   "k": "candy",
+   "label": "SUGAR CRAVING"
+  },
+  {
+   "k": "phone",
+   "label": "DOOMSCROLL"
+  },
+  {
+   "k": "later",
+   "label": "NOT TODAY"
+  },
+  {
+   "k": "shop",
+   "label": "ADD TO CART"
+  }
+ ],
+ "lesson1": "Distraction is loud.",
+ "lesson2": "Discipline is quiet. And it wins.",
+ "cta": "track your habits \u00b7 link in bio"
+}

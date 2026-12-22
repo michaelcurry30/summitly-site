@@ -1,3 +1,6 @@
 stairs-01 | DISCIPLINE vs DISTRACTION | phone tv food snooze
 stairs-02 | DISCIPLINE vs DISTRACTION | game soda monday notif
 stairs-03 | THE CLIMB TO YOUR GOALS | couch later phone candy
+stairs-04 | HOW DISCIPLINE WINS | shop tv snooze game
+stairs-05 | YOUR BRAIN vs YOUR GOALS | couch notif food monday
+stairs-06 | DISCIPLINE vs DISTRACTION | candy phone later shop

@@ -1,0 +1,26 @@
+{
+ "name": "stairs-05",
+ "hook": "YOUR BRAIN vs YOUR GOALS",
+ "sub": "WHO WINS TODAY?",
+ "items": [
+  {
+   "k": "couch",
+   "label": "SKIP THE GYM"
+  },
+  {
+   "k": "notif",
+   "label": "NEW NOTIFICATION"
+  },
+  {
+   "k": "food",
+   "label": "LATE NIGHT SNACK"
+  },
+  {
+   "k": "monday",
+   "label": "NEXT WEEK"
+  }
+ ],
+ "lesson1": "You don't need motivation.",
+ "lesson2": "You need the next step.",
+ "cta": "day one starts now \u00b7 link in bio"
+}

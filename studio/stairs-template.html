@@ -101,7 +101,7 @@ function drawProps(t,dHand){
     else if(t<tp){x=land[0];y=land[1]+Math.sin((t-tl)*18)*2*(1-sg(t,tl,tl+.4));}
     else{const u=t-tp;x=land[0]+u*520;y=land[1]-u*260+u*u*1300;r=u*5;a=1-sg(u,.8,1.2);}
     g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(r);g.scale(sc*.82,sc*.82);prop(e.k);g.restore();
-    if(t>tl&&t<tp+.3)text(LABEL[e.k],land[0]+95,land[1]+104,24,'#e3dcff','PM',.16,io(sg(t,tl,tl+.25))*(1-sg(t,tp,tp+.3)));}
+    if(t>tl&&t<tp+.3)text(LABEL[e.k],land[0]-12,land[1]+104,24,'#e3dcff','PM',.16,io(sg(t,tl,tl+.25))*(1-sg(t,tp,tp+.3)),'left');}
 }
 // ---- background + stairs ----
 function backdrop(t){g.fillStyle='#0a0a0e';g.fillRect(0,0,W,H);

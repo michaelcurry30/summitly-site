@@ -1,0 +1,26 @@
+{
+ "name": "stairs-04",
+ "hook": "HOW DISCIPLINE WINS",
+ "sub": "IT JUST SAYS NO. AGAIN.",
+ "items": [
+  {
+   "k": "shop",
+   "label": "IMPULSE BUY"
+  },
+  {
+   "k": "tv",
+   "label": "AUTOPLAY"
+  },
+  {
+   "k": "snooze",
+   "label": "SNOOZE AGAIN"
+  },
+  {
+   "k": "game",
+   "label": "JUST 10 MINUTES"
+  }
+ ],
+ "lesson1": "Every no is a step up.",
+ "lesson2": "Keep stacking them.",
+ "cta": "small steps add up \u00b7 planner in bio"
+}
