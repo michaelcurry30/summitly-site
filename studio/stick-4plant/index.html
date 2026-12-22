@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Keep A Plant Alive</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO KEEP A PLANT ALIVE. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // water it all day long: pour, LOVE YOU!, pour, pour faster, MORE WATER!, puddle, slips, wrecked in the puddle
+  dLove: 1.4, dPour: [1.0, 3.0, 4.6, 6.2], dMore: 6.4, dSlip: 8.4, dDown: 8.75,
+  // forget it's there: scroll on the couch, laughs, leaves drop, notifs, looks over, OH NO!
+  fLaugh: [2.6, 5.2], fLook: 8.6, fNo: 8.75,
+  // sun lamp: press remote, MORE SUN!, brighter, MAX!, smoke, fire, TOO HOT!, burnt
+  lPress: [1.0, 2.0, 3.2, 4.4, 5.6], lSun: 2.0, lMax: 5.6, lSmoke: 6.6, lFire: 8.3, lOut: 10.4,
+  // a little water each day: short pour, plant grows, tick
+  day: k => 1.0 + k * 1.1, nDay: 11,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['WATER IT|ALL DAY LONG', 'FORGET IT\'S|EVEN THERE', 'BLAST IT|WITH A SUN LAMP', 'A LITTLE|WATER EACH DAY'], s: 1.15,
+  hook: ['4 WAYS TO KEEP A PLANT ALIVE.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['A <i class="fp-hl">LITTLE</i> CARE,', '<i class="fp-hl">EVERY</i> SINGLE DAY.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> START TONIGHT · <b>TRACKER IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE, H0 = -172;
+const st = o => Object.assign({ hip: [0, H0], lean: .04, tilt: 0, hr: [22, -150], hl: [-12, -152], fr: [24, 0], fl: [-24, 0], tail: .3, face: 'n' }, o);
+// ---- project poses (standing, facing right)
+P.pHold = (u, a) => { const b = Math.sin(u * 2.4); return st({ hip: [0, H0 + 2 * b], hr: [70, -200 + 3 * b], hl: [-14, -152 + 3 * b], face: a.face || 'n' }); };
+P.pPour = (u, a) => { const k = io(seg(u, 0, .2)), j = (a.shake || 0) * Math.sin(u * 30) * 4; return st({ lean: lerp(.04, .14, k), tilt: .12 * k, hr: [lerp(70, 150, k) + j, lerp(-200, -300, k) + j], hl: [-14, -152], fr: [36, 0], fl: [-30, 0], face: a.face || 'h' }); };
+P.pPress = (u, a) => { const p = tri((u % .5) / .5, .1, .4); return st({ lean: .02, tilt: -.1, hr: [120 + 14 * p, -300 + 10 * p], hl: [-14, -152], fr: [36, 0], fl: [-30, 0], face: a.face || 'm' }); };
+const tl = [
+  TL([[0, 'pHold'], ...T.dPour.flatMap((a, k) => [[a, 'pPour', { face: k > 2 ? 'd' : 'h', shake: k > 2 ? 1 : 0 }, .15], [a + 1.3, 'pHold', { face: 'h' }, .2]]),
+      [T.dSlip, 'fall', {}, .08], [T.dDown, 'qWreck', { face: 'x' }, .1], [RS, 'pHold', {}, .45]]),
+  TL([[0, 'qCouch', { face: 'n' }], [T.go, 'qScroll', { d0: 0, rate: .04, face: 'g' }, .25], [T.fLaugh[0], 'qScroll', { d0: .1, rate: .01, face: 'h' }, .15], [T.fLaugh[0] + 1.2, 'qScroll', { d0: .15, rate: .04, face: 'g' }, .2],
+      [T.fLaugh[1], 'qScroll', { d0: .25, rate: .01, face: 'h' }, .15], [T.fLaugh[1] + 1.2, 'qScroll', { d0: .3, rate: .05, face: 'b' }, .2], [T.fLook, 'qPanicSit', {}, .1], [RS, 'qCouch', { face: 'n' }, .45]]),
+  TL([[0, 'pHold', { face: 'n' }], [T.go, 'pPress', { face: 'm' }, .2], [3.9, 'pHold', { face: 'h' }, .2], [4.4, 'pPress', { face: 'm' }, .2], [6.4, 'pHold', { face: 'n' }, .25],
+      [T.lFire, 'qPanic', {}, .1], [T.lOut, 'facepalm', {}, .25], [RS, 'pHold', { face: 'n' }, .45]]),
+  null,
+];
+{ const K = [[0, 'pHold']];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'pPour', { face: 'h' }, .12], [d + .55, 'pHold', { face: 'h' }, .15]); }
+  K.push([13.3, 'qCross', {}, .3], [T.POWER - .1, 'qFlex', {}, .12], [17.4, 'qCross', {}, .3], [18.9, 'qFlex', {}, .2], [20.0, 'qCross', {}, .3], [21.0, 'qFlex', {}, .2], [RS, 'pHold', {}, .4]);
+  tl[3] = TL(K); }
+const failT = [T.dSlip, T.fLook, T.lFire];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const doneD = t => { let n = 0; for (let k = 0; k < T.nDay; k++) if (t >= T.day(k) + .6) n++; return n; };
+// ---- props
+const mixC = (a, b, k) => { const A = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), B = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], clamp(k)))).join(',')})`; };
+/* potted plant: g size 0..1, h health 1 green .. 0 brown, d droop 0..1, fallen leaves count, burn 0..1 (black), bloom 0..1 */
+function plant(ctx, x, y, zz, g, h, d, t, o = {}) {
+  const burn = o.burn || 0, fallen = o.fallen || 0, bloom = o.bloom || 0, dir = o.dir || 1;
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz * dir, zz); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#b5653a'; ctx.beginPath(); ctx.moveTo(-44, -70); ctx.lineTo(44, -70); ctx.lineTo(34, 0); ctx.lineTo(-34, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#8a4a28'; ctx.fillRect(-50, -82, 100, 16);
+  const H = 40 + 260 * g, sw = Math.sin(t * 2) * 3 * (1 - d), a = d * 1.7;
+  const P0 = [0, -80], P1 = [H * .5 * Math.sin(a * .45) + sw * .5, -80 - H * .5 * Math.cos(a * .45)], P2 = [H * Math.sin(a) * .8 + sw, -80 - H * Math.cos(a) * .85];
+  const at = u => [(1 - u) ** 2 * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], (1 - u) ** 2 * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1]];
+  const stemC = burn > 0 ? mixC('#3bd27a', '#22202a', burn) : mixC('#3bd27a', '#8a6a3a', 1 - h);
+  ctx.strokeStyle = stemC; ctx.lineWidth = 10 + 6 * g; ctx.beginPath(); for (let u = 0; u <= 1.001; u += .1) { const p = at(u); u === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.stroke();
+  const nL = Math.floor(2 + 8 * g);
+  for (let i = 0; i < nL; i++) { if (i >= nL - fallen) continue; const f = (i + 1) / (nL + 1), p = at(f), sx = i % 2 ? 1 : -1, L = (34 + 40 * g) * (1 - .4 * f) * (1 - .4 * burn);
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(sx * (.6 + .2 * Math.sin(t * 2 + i) * (1 - d)) + sx * d * 1.1);
+    const lc = burn > 0 ? mixC(i % 3 ? '#4dff9a' : '#2ed27a', '#1a1820', burn) : mixC(i % 3 ? '#4dff9a' : '#2ed27a', i % 2 ? '#a07a3a' : '#7a5a2a', 1 - h);
+    ctx.fillStyle = lc; ctx.beginPath(); ctx.ellipse(sx * L * .55, 0, L * .55, L * .24, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (bloom > 0) { const p = at(1), e = oBack(clamp(bloom), 2); ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(e, e);
+    for (let k = 0; k < 6; k++) { const an = k / 6 * TAU + t; ctx.fillStyle = '#ff7ab8'; ctx.beginPath(); ctx.arc(Math.cos(an) * 22, Math.sin(an) * 22, 15, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, TAU); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  return { top: [x + at(1)[0] * zz * dir, y + at(1)[1] * zz], nL };
+}
+/* watering can at the hand (hx, hy), tilt 0..1, returns spout tip */
+function can(ctx, hx, hy, zz, tilt, col) {
+  const r = -.1 + .75 * tilt; ctx.save(); ctx.translate(hx, hy); ctx.rotate(r); ctx.scale(zz, zz);
+  ctx.strokeStyle = '#9aa0bf'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(-6, 6, 22, PI * 1.05, PI * 1.95); ctx.stroke();
+  ctx.fillStyle = col; F.rr(ctx, -34, 6, 64, 52, 10); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(24, 44); ctx.lineTo(62, 12); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(64, 10, 9, 0, TAU); ctx.fill();
+  ctx.restore();
+  const c = Math.cos(r), sn = Math.sin(r); return [hx + (64 * c - 10 * sn) * zz, hy + (64 * sn + 10 * c) * zz];
+}
+function stream(ctx, sp, tx, ty, t, k, w = 1) {         // falling droplets from the spout to the target
+  if (k <= 0) return; ctx.save(); ctx.fillStyle = '#7fd4ff'; ctx.globalAlpha = clamp(k);
+  for (let j = 0; j < 10 * w; j++) { const p = ((t * 2.6 + j / (10 * w)) % 1); const x = lerp(sp[0], tx, p) + (hash(j) - .5) * 10 * w, y = lerp(sp[1], ty, p * p);
+    ctx.beginPath(); ctx.arc(x, y, 4 + 2 * w, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+function puddle(ctx, x0, x1, y, k) { if (k <= 0) return; ctx.save(); ctx.fillStyle = 'rgba(90,180,255,.55)'; ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, y + 2, (x1 - x0) / 2, 10 + 6 * k, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(200,240,255,.5)'; ctx.beginPath(); ctx.ellipse((x0 + x1) / 2 - 20, y - 2, (x1 - x0) / 5, 3, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+function lamp(ctx, q, k, t) {                           // floor lamp arching over the plant; k = brightness 0..1
+  const bx = q.x0 + 470, hx = q.x0 + 320, hy = q.fl - 400;
+  ctx.save(); ctx.lineCap = 'round';
+  if (k > 0) { const g = ctx.createLinearGradient(0, hy, 0, q.fl); g.addColorStop(0, `rgba(255,230,120,${.55 * k})`); g.addColorStop(1, `rgba(255,190,60,${.12 * k})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(hx - 30, hy + 20); ctx.lineTo(hx + 30, hy + 20); ctx.lineTo(hx + 70 + 70 * k, q.fl); ctx.lineTo(hx - 70 - 70 * k, q.fl); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = '#3a4060'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(bx, q.fl); ctx.lineTo(bx, hy - 40); ctx.lineTo(hx + 20, hy - 40); ctx.stroke();
+  ctx.fillStyle = '#2b3048'; F.rr(ctx, bx - 40, q.fl - 14, 80, 14, 6); ctx.fill();
+  ctx.fillStyle = '#4a5278'; ctx.beginPath(); ctx.moveTo(hx - 44, hy + 20); ctx.lineTo(hx + 44, hy + 20); ctx.lineTo(hx + 22, hy - 44); ctx.lineTo(hx - 22, hy - 44); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = k > 0 ? `rgba(255,${Math.round(lerp(240, 160, k))},${Math.round(lerp(160, 60, k))},1)` : '#6a6f8a'; ctx.beginPath(); ctx.arc(hx, hy + 20, 16 + 6 * k, 0, PI); ctx.fill();
+  ctx.restore();
+}
+function flames(ctx, x, y, k, t, zz = 1) {
+  if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(zz * k, zz * k);
+  [[0, 1, '#ff5a2a'], [0, .7, '#ffb030'], [0, .4, '#fff0a0']].forEach(([_, sc, col], L) => { for (let j = -1; j <= 1; j++) {
+    const h = (120 + 30 * Math.sin(t * 13 + j * 2 + L)) * sc * (j ? .7 : 1), w = 34 * sc * (j ? .8 : 1);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(j * 40 * sc - w, 0); ctx.quadraticCurveTo(j * 40 * sc - w, -h * .5, j * 40 * sc + 6 * Math.sin(t * 9 + j), -h); ctx.quadraticCurveTo(j * 40 * sc + w, -h * .5, j * 40 * sc + w, 0); ctx.closePath(); ctx.fill(); } });
+  ctx.restore();
+}
+function smoke(ctx, x, y, t, k, zz = 1) { if (k <= 0) return; ctx.save();
+  for (let j = 0; j < 5; j++) { const p = (t * .5 + j / 5) % 1; ctx.globalAlpha = clamp(k) * .55 * Math.sin(PI * p); ctx.fillStyle = '#8a8fa8';
+    ctx.beginPath(); ctx.arc(x + Math.sin(p * 5 + j) * 18 * zz, y - p * 200 * zz, (14 + 26 * p) * zz, 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function remote(ctx, x, y, zz, lit) { ctx.save(); ctx.translate(x, y); ctx.rotate(-.5); ctx.scale(zz, zz); ctx.fillStyle = '#1b1f33'; F.rr(ctx, -10, -32, 20, 46, 6); ctx.fill(); ctx.strokeStyle = '#8a90b0'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = lit ? '#ff3b4e' : '#5a2030'; ctx.beginPath(); ctx.arc(0, -20, 5, 0, TAU); ctx.fill(); ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  let pos = { x: q.x0 + 110, y: q.fl, s, fx: 1 };
+  const PX = q.x0 + 340, PZ = .85, TY = q.fl - 150;
+  let pl = null;
+  if (i === 0) {
+    const wet = live ? seg(t, 1.5, T.dSlip) : 0;
+    puddle(ctx, lerp(PX - 40, q.x0 + 60, wet), PX + 60 + 40 * wet, q.fl, wet);
+    ctx.fillStyle = '#3a3050'; F.rr(ctx, PX - 80, TY - 4, 160, 16, 6); ctx.fill(); ctx.fillStyle = '#2a2440'; ctx.fillRect(PX - 66, TY + 12, 12, q.fl - TY - 12); ctx.fillRect(PX + 54, TY + 12, 12, q.fl - TY - 12);
+    pl = plant(ctx, PX, TY - 4, PZ, .6, live ? 1 - seg(t, 4, 9) : 1, live ? .9 * io(seg(t, 4.5, 9.5)) : 0, t, { fallen: live ? Math.floor(4 * seg(t, 7, 11)) : 0 });
+    if (live && t > 2.4) { ctx.save(); ctx.fillStyle = '#7fd4ff'; for (let j = 0; j < 3; j++) { const p = (t * 1.5 + j / 3) % 1; ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(PX - 30 * PZ + j * 26 * PZ, TY - 70 * PZ + p * (q.fl - TY + 66 * PZ), 5, 0, TAU); ctx.fill(); } ctx.restore(); }  // overflow drips
+  }
+  if (i === 1) {
+    F.couch(ctx, q.x0 + 190, q.fl, .9, '#2f5aa8');
+    const dead = live ? seg(t, 1.5, T.fLook) : 0;
+    pl = plant(ctx, q.x0 + 440, q.fl, .8, .55, 1 - dead, live ? io(seg(t, 3, T.fLook + .3)) : 0, t, { fallen: live ? Math.floor(5 * seg(t, 2.5, 8.2)) : 0, dir: -1 });
+  }
+  if (i === 2) {
+    const k = live ? (t < T.lFire ? clamp(T.lPress.filter(a => t > a + .15).length / 5) : lerp(1, .25, seg(t, T.lOut - .4, T.lOut + .4))) : 0;
+    lamp(ctx, q, k, t);
+    pl = plant(ctx, PX - 20, q.fl, PZ, .6, live ? 1 - seg(t, 5, T.lFire) : 1, live ? .5 * io(seg(t, 5.5, T.lFire)) : 0, t, { burn: live ? seg(t, T.lFire, T.lOut) : 0 });
+  }
+  if (i === 3) {
+    const nd = live ? doneD(t) : 0, gg = lerp(.12 + .78 * nd / T.nDay + .1 * seg(t, 13.3, T.POWER), .12, r);
+    F.calendar(ctx, q.x0 + 330, q.labBot + 24, 150, 160, 3, 4, k => k < nd ? 'v' : '', k => live ? seg(t, T.day(k) + .6, T.day(k) + .85) : 0, { col: q.col });
+    pl = plant(ctx, PX - 30, q.fl, PZ, gg, 1, 0, t, { bloom: live ? seg(t, T.POWER, T.POWER + .4) : 0 });
+  }
+  // ---- figure
+  if (i === 0 && live && t > T.dSlip) { const u = oC(seg(t, T.dSlip, T.dDown)); pos = { x: lerp(q.x0 + 110, q.x0 + 200, u), y: q.fl, s, fx: t > T.dDown - .1 ? -1 : 1 }; }
+  if (i === 1) pos = { x: q.x0 + 120, y: q.fl, s, fx: 1 };
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  if (i === 1 && live && t > T.go && t < T.fLook) o.lit = 1;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    const pouring = live ? Math.max(0, ...T.dPour.map(a => seg(t, a + .1, a + .3) * (1 - seg(t, a + 1.2, a + 1.4)))) : 0;
+    if (!(live && t > T.dSlip)) { const sp = can(ctx, hand[0], hand[1], z * .8, pouring, '#ffd23f'); stream(ctx, sp, PX + 10, TY - 4 - 82 * PZ, t, pouring, 1.6); }
+    else { const u = oC(seg(t, T.dSlip, T.dSlip + .6)); can(ctx, lerp(hand[0], q.x0 + 420, u), lerp(hand[1], q.fl - 60, u) - Math.sin(PI * u) * 120, z * .8, u * 3, '#ffd23f'); }
+    F.bubble(ctx, q.x0 + 330, q.labBot + 100, 'LOVE YOU!', seg(t, T.dLove, T.dLove + 1.4), { size: 46, rot: .05 });
+    F.bubble(ctx, q.x0 + 330, q.labBot + 100, 'MORE WATER!', seg(t, T.dMore, T.dMore + 1.5), { size: 42, rot: .05 });
+    F.impact(ctx, hc[0], q.fl - 20, t, T.dDown, '#7fd4ff', z, .45, 10);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 100, 'OOPS!', seg(t, T.dDown + .2, T.dDown + 2), { size: 54, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 1) {
+    const ph = J.phone ? W2(n, [J.phone.x, J.phone.y]) : [hand[0], hand[1] - 10];
+    F.phone(ctx, ph[0], ph[1], -.3, live && t > T.go && t < T.fLook ? 1 : .2, { held: 1, s: z * .9 });
+    [1.6, 3.8, 6.4].forEach((a, k) => F.notif(ctx, ph[0] + 20, ph[1] - 70, live ? seg(t, a, a + 1.1) : 0, '#ff5c8a', z * .8));
+    T.fLaugh.forEach(a => F.bubble(ctx, q.x0 + 230, q.labBot + 120, 'HAHA!', seg(t, a, a + 1.1), { size: 46, rot: -.05 }));
+    if (live && pl) for (let k = 0; k < 5; k++) { const a = 2.5 + (k + 1) * 5.7 / 5 - .02; if (t < a) continue;   // leaves drop to the floor
+      const u = seg(t, a, a + .8), lx = q.x0 + 410 + (k % 2 ? 40 : -60), ly = q.fl - 140 - k * 20;
+      ctx.save(); ctx.fillStyle = '#a07a3a'; ctx.translate(lx + Math.sin(u * 9) * 14, lerp(ly, q.fl - 6, u)); ctx.rotate(u * 3 + k); ctx.beginPath(); ctx.ellipse(0, 0, 22, 9, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+    F.bubble(ctx, q.x0 + 230, q.labBot + 120, 'OH NO!', seg(t, T.fNo, T.fNo + 2), { size: 54, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, q.x0 + 400, q.fl - 160, t, T.fLook, '#ffffff', z * .8, .4, 8);
+  }
+  if (i === 2) {
+    const pr = live && t < T.lFire && T.lPress.some(a => t > a && t < a + .9);
+    if (!(live && t > T.lFire)) remote(ctx, hand[0] + 4, hand[1] - 6, z * .9, pr);
+    else { const u = oC(seg(t, T.lFire, T.lFire + .6)); remote(ctx, lerp(hand[0], q.x0 + 200, u), lerp(hand[1], q.fl - 8, u) - Math.sin(PI * u) * 100, z * .9, 0); }
+    T.lPress.forEach(a => { if (live && t < T.lFire) F.impact(ctx, q.x0 + 320, q.fl - 380, t, a + .15, '#ffe680', z * .6, .3, 8); });
+    F.bubble(ctx, q.x0 + 200, q.labBot + 110, 'MORE SUN!', seg(t, T.lSun, T.lSun + 1.4), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 200, q.labBot + 110, 'MAX!', seg(t, T.lMax, T.lMax + 1.1), { size: 54, rot: -.05 });
+    if (live && pl) { smoke(ctx, pl.top[0], pl.top[1], t, seg(t, T.lSmoke, T.lSmoke + .8), z * .8); flames(ctx, PX - 20, q.fl - 120, tri(t, T.lFire, T.lOut + .2) * 1.2, t, z * .7);
+      if (t > T.lFire) smoke(ctx, PX - 20, q.fl - 200, t, 1, z); }
+    F.impact(ctx, PX - 20, q.fl - 160, t, T.lFire, '#ffb030', z, .4, 10);
+    F.bubble(ctx, q.x0 + 200, q.labBot + 110, 'TOO HOT!', seg(t, T.lFire + .15, T.lFire + 2), { size: 50, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.lFire) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 3) {
+    const pouring = live ? Math.max(0, ...[...Array(T.nDay).keys()].map(k => seg(t, T.day(k) + .1, T.day(k) + .25) * (1 - seg(t, T.day(k) + .45, T.day(k) + .55)))) : 0;
+    const sp = can(ctx, hand[0], hand[1], z * .65, pouring, q.col); stream(ctx, sp, PX - 20, q.fl - 82 * PZ, t, pouring, .7);
+    for (let k = 0; k < T.nDay; k++) { const d = T.day(k) + .6; if (live && t > d && t < d + .9) F.tick(ctx, hc[0] + 70, hc[1] - 80, seg(t, d, d + .9), z * .8); }
+    if (live && pl) for (let k = 0; k < T.nDay; k++) { const d = T.day(k) + .6; if (t > d && t < d + .6) for (let j = 0; j < 2; j++) F.sparkle(ctx, pl.top[0] + (j ? 40 : -40), pl.top[1] - 10 - 12 * Math.sin(t * 6 + j), 11, '#ffffff', 1 - seg(t, d + .3, d + .6)); }
+    F.power(ctx, q, n.x, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.dDown, .35, 9) : 0) + (i === 1 ? shk(t, T.fLook, .3, 7) : 0) + (i === 2 ? shk(t, T.lFire, .4, 10) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
