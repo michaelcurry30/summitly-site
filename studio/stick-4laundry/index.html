@@ -1,0 +1,194 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Do Your Laundry</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO DO YOUR LAUNDRY. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // wait till it's all dirty: LATER!, clothes tossed on a growing pile, NOTHING CLEAN!, the pile falls on him, HELP!
+  pLater: 1.2, cl: k => 1.8 + k * .45, nCl: 11, pNone: 6.9, pFall: 8.5,
+  // cram it all in: stuff, IT FITS!, washer shakes, foam, blows up, wrecked
+  sFits: 3.0, sShake: 4.6, sFoam: 5.6, sBoom: 8.8, sWreck: 9.15,
+  // one more day: pick up shirt, sniff, STILL GOOD!, drape, stink, flies, sniff self, EW!, faints
+  wPick: 1.0, wSniff: 1.5, wGood: 2.3, wDrape: 3.2, wFly: [4.4, 5.6, 6.8], wSniff2: 7.6, wFaint: 8.6, wDown: 8.95,
+  // one small load a week: shirt into the washer, spin, folded stack grows, tick
+  day: k => 1.0 + k * 1.1, nDay: 11,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['WAIT TILL|IT\'S ALL DIRTY', 'CRAM IT|ALL IN AT ONCE', 'WEAR IT|ONE MORE DAY', 'ONE SMALL|LOAD EACH WEEK'], s: 1.15,
+  hook: ['4 WAYS TO DO YOUR LAUNDRY.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['WASH A <i class="fp-hl">LITTLE</i>', '<i class="fp-hl">BEFORE</i> IT PILES UP.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> GO GET YOUR PLANNER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE, H0 = -172;
+const st = o => Object.assign({ hip: [0, H0], lean: .04, tilt: 0, hr: [22, -150], hl: [-12, -152], fr: [24, 0], fl: [-24, 0], tail: .3, face: 'n' }, o);
+// ---- project poses (standing, facing right)
+P.lToss = u => { const k = oBack(seg(u, 0, .18)); return st({ lean: lerp(.2, -.05, k), hr: [lerp(110, 160, k), lerp(-200, -360, k)], hl: [-20, -150], fr: [36, 0], fl: [-30, 0], face: 'm' }); };
+P.lStuff = (u, a) => { const r = a.rate || 9, w = .5 + .5 * Math.sin(u * r), w2 = .5 + .5 * Math.sin(u * r + PI);
+  return st({ hip: [0, H0 + 10], lean: .42, tilt: .1, hr: [lerp(110, 170, w), -150 - 10 * w], hl: [lerp(100, 160, w2), -140 - 10 * w2], fr: [60, 0], fl: [-50, 0], face: a.face || 'd', tail: .5 }); };
+P.lSniff = (u, a) => { const b = Math.sin(u * 6) * 4; return st({ lean: -.02, tilt: .1, hr: [64 + b, -330], hl: [40, -320 + b], fr: [30, 0], fl: [-26, 0], face: a.face || 'c', elbowOut: 0 }); };
+P.lPick = u => { const k = io(seg(u, 0, .3)); return st({ hip: [0, lerp(H0, H0 + 50, k)], lean: lerp(.04, .6, k), hr: [lerp(22, 140, k), lerp(-150, -40, k)], hl: [-20, -150], fr: [44, 0], fl: [-40, 0], face: 'n' }); };
+const tl = [
+  null,
+  TL([[0, 'idle'], [T.go, 'lStuff', { rate: 9 }, .2], [T.sFits, 'pump', {}, .15], [T.sFits + .9, 'lStuff', { rate: 13 }, .2], [T.sFoam + .6, 'lStuff', { rate: 18, face: 's' }, .15],
+      [T.sBoom, 'fall', {}, .08], [T.sWreck, 'qWreck', { face: 'x' }, .1], [RS, 'idle', {}, .45]]),
+  TL([[0, 'idle'], [T.wPick - .2, 'lPick', {}, .15], [T.wSniff, 'lSniff', { face: 'c' }, .2], [T.wGood, 'shrug', {}, .2], [T.wDrape, 'idle', {}, .25], [T.wFly[0] + .3, 'shrug', {}, .3],
+      [T.wFly[1] + .3, 'idle', {}, .3], [T.wSniff2, 'lSniff', { face: 'd' }, .2], [T.wFaint, 'fall', {}, .1], [T.wDown, 'qWreck', { face: 'x' }, .1], [RS, 'idle', {}, .45]]),
+  null,
+];
+{ const K = [[0, 'idle'], [T.pLater, 'shrug', {}, .2]];
+  for (let k = 0; k < T.nCl; k++) K.push([T.cl(k) - .15, 'lToss', {}, .1]);
+  K.push([T.pNone - .1, 'qPanic', {}, .15], [T.pFall, 'crushed', { k: .95 }, .12], [RS, 'idle', {}, .45]); tl[0] = TL(K); }
+{ const K = [[0, 'idle']];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'reach', { x: 160, y: -150, face: 'h' }, .15], [d + .5, 'idle', {}, .2]); }
+  K.push([13.3, 'qCross', {}, .3], [T.POWER - .1, 'qFlex', {}, .12], [17.4, 'qCross', {}, .3], [18.9, 'qFlex', {}, .2], [20.0, 'qCross', {}, .3], [21.0, 'qFlex', {}, .2], [RS, 'idle', {}, .4]);
+  tl[3] = TL(K); }
+const failT = [T.pFall, T.sBoom, T.wFaint];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const doneD = t => { let n = 0; for (let k = 0; k < T.nDay; k++) if (t >= T.day(k) + .75) n++; return n; };
+// ---- props
+function shirt(ctx, x, y, sc, rot, col, kind) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.fillStyle = col;
+  if (kind === 0) { ctx.beginPath(); ctx.moveTo(-30, -40); ctx.lineTo(-12, -46); ctx.lineTo(12, -46); ctx.lineTo(30, -40); ctx.lineTo(44, -24); ctx.lineTo(30, -16); ctx.lineTo(24, -24); ctx.lineTo(24, 0); ctx.lineTo(-24, 0); ctx.lineTo(-24, -24); ctx.lineTo(-30, -16); ctx.lineTo(-44, -24); ctx.closePath(); ctx.fill(); }
+  else if (kind === 1) { F.rr(ctx, -10, -40, 20, 30, 6); ctx.fill(); F.rr(ctx, -10, -20, 34, 20, 9); ctx.fill(); }
+  else { ctx.beginPath(); ctx.moveTo(-24, -44); ctx.lineTo(24, -44); ctx.lineTo(28, 0); ctx.lineTo(6, 0); ctx.lineTo(0, -24); ctx.lineTo(-6, 0); ctx.lineTo(-28, 0); ctx.closePath(); ctx.fill(); }
+  ctx.restore(); }
+const CCOL = ['#ff7a59', '#3fa9ff', '#4dff9a', '#ffd23f', '#ff7ab8', '#c8cde0'];
+function folded(ctx, x, y, w, col) { ctx.fillStyle = col; F.rr(ctx, x - w / 2, y - 12, w, 12, 4); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x - w / 2 + 6, y - 9, w - 12, 2); }
+/* washer: (x, y) = bottom centre; shake px; spin = drum angle; fill 0..1 clothes in the drum; open 0..1 door swing */
+function washer(ctx, q, x, y, wz, shake, spin, fill, open, t) {
+  ctx.save(); ctx.translate(x + shake, y); ctx.rotate(shake * .004); ctx.scale(wz, wz);
+  ctx.fillStyle = '#2b3048'; F.rr(ctx, -88, -216, 176, 216, 14); ctx.fill();
+  ctx.strokeStyle = `rgba(${q.rgb},.7)`; ctx.lineWidth = 4; F.rr(ctx, -88, -216, 176, 216, 14); ctx.stroke();
+  ctx.fillStyle = '#1e2236'; ctx.fillRect(-88, -186, 176, 6);
+  ctx.fillStyle = '#c8cde0'; ctx.beginPath(); ctx.arc(52, -201, 7, 0, TAU); ctx.fill(); ctx.fillStyle = q.col; F.rr(ctx, -70, -206, 60, 10, 4); ctx.fill();
+  // drum
+  ctx.fillStyle = '#9aa0bf'; ctx.beginPath(); ctx.arc(0, -92, 62, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#10131f'; ctx.beginPath(); ctx.arc(0, -92, 52, 0, TAU); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(0, -92, 50, 0, TAU); ctx.clip();
+  const nb = Math.round(2 + 8 * fill);
+  for (let k = 0; k < nb; k++) { const a = spin + k * 2.4, rr = 34 * (1 - .5 * fill) * (k % 2 ? .6 : 1); ctx.fillStyle = CCOL[k % 6]; ctx.beginPath(); ctx.arc(Math.cos(a) * rr, -92 + Math.sin(a) * rr + 20 * (1 - fill), 16 + 8 * fill, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = 'rgba(160,220,255,.18)'; ctx.fillRect(-52, -144, 104, 104);
+  ctx.restore();
+  if (open > 0) { ctx.save(); ctx.translate(-62, -92); ctx.scale(1 - .8 * open, 1); ctx.strokeStyle = '#c8cde0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(62, 0, 58, 0, TAU); ctx.stroke(); ctx.restore(); }
+  else { ctx.strokeStyle = '#c8cde0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, -92, 58, 0, TAU); ctx.stroke(); }
+  ctx.restore();
+}
+function foam(ctx, x, y, R, k, t, seed = 0) {          // cluster of soap bubbles
+  if (k <= 0) return; ctx.save();
+  for (let j = 0; j < 14; j++) { const a = hash(j * 3.1 + seed) * TAU, d = Math.sqrt(hash(j * 5.7 + seed)) * R * k, r = (10 + 16 * hash(j * 1.9 + seed)) * (.6 + .4 * k) + 2 * Math.sin(t * 6 + j);
+    ctx.fillStyle = 'rgba(240,248,255,.92)'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * .7, r, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(160,200,255,.7)'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * d - r * .3, y + Math.sin(a) * d * .7 - r * .3, r * .25, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+function stink(ctx, x, y, t, k, z = 1) {               // wavy green stink lines rising
+  if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#8dff5a'; ctx.lineCap = 'round'; ctx.lineWidth = 6 * z;
+  for (let j = 0; j < 3; j++) { const p = (t * .8 + j / 3) % 1; ctx.globalAlpha = clamp(k) * Math.sin(PI * p) * .9; ctx.beginPath();
+    for (let u = 0; u <= 1.001; u += .1) { const yy = y - (20 + 90 * p + 60 * u) * z, xx = x + (j - 1) * 34 * z + Math.sin(u * 7 + t * 4 + j) * 9 * z; u === 0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); } ctx.stroke(); }
+  ctx.restore();
+}
+function fly(ctx, x, y, t, z = 1) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#12131c'; ctx.beginPath(); ctx.arc(0, 0, 7 * z, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(220,235,255,.85)'; const w = Math.abs(Math.sin(t * 60)); ctx.beginPath(); ctx.ellipse(-5 * z, -7 * z, 6 * z, (3 + 3 * w) * z, -.5, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(5 * z, -7 * z, 6 * z, (3 + 3 * w) * z, .5, 0, TAU); ctx.fill(); ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  let pos = { x: q.x0 + 110, y: q.fl, s, fx: 1 };
+  const WX = q.x0 + 355;
+  // ---- background props
+  const PILE = k => [q.x0 + 300 + (hash(k * 1.3) - .5) * 130 + (k % 3) * 26, q.fl - 6 - Math.floor(k / 3) * 34 - (k % 2) * 8];
+  if (i === 0 && live) for (let k = 0; k < T.nCl; k++) { const a = T.cl(k); if (t < a + .35 || t > T.pFall) continue; const [px, py] = PILE(k); shirt(ctx, px, py, z * .8, (hash(k * 7) - .5) * 1.2, CCOL[k % 6], k % 3); }
+  if (i === 0) { const b = q.x0 + 300; ctx.fillStyle = '#6a5a2a'; F.rr(ctx, b - 50, q.fl - 70, 100, 70, 10); ctx.fill(); ctx.fillStyle = '#4a3e1c'; for (let k = 0; k < 4; k++) ctx.fillRect(b - 40 + k * 24, q.fl - 62, 8, 54); }   // hamper
+  if (i === 1) {
+    const sh = live ? (t > T.sShake && t < T.sBoom ? Math.sin(t * 40) * lerp(2, 12, seg(t, T.sShake, T.sBoom)) : 0) : 0;
+    const fill = live ? clamp(.15 + .85 * seg(t, T.go, T.sFoam)) : .15, open = live && t > T.sBoom ? oC(seg(t, T.sBoom, T.sBoom + .2)) : 0;
+    washer(ctx, q, WX, q.fl, 1, sh, live ? t * (t > T.sShake ? 9 : 3) : 0, t > T.sBoom && live ? .3 : fill, open, t);
+    if (live && t > T.sFoam) foam(ctx, WX - 50, q.fl - 92, 70, seg(t, T.sFoam, T.sBoom), t, 1);
+    if (live && t > T.sBoom) { const u = oC(seg(t, T.sBoom, T.sBoom + .6));
+      foam(ctx, WX - 60, q.fl - 70, 70 + 140 * u, 1, t, 3); foam(ctx, q.x0 + 180, q.fl - 30, 40 + 120 * u, 1, t, 7); }
+  }
+  if (i === 2 && !(live && t > T.wPick + .1)) shirt(ctx, q.x0 + 280, q.fl - 4, z * .8, .2, '#ff7a59', 0);
+  if (i === 3) {
+    const nd = live ? doneD(t) : 0;
+    washer(ctx, q, WX, q.fl, 1, 0, live ? t * 6 : 0, .35, 0, t);
+    for (let k = 0; k < nd; k++) folded(ctx, WX + (hash(k * 2.3) - .5) * 10, q.fl - 216 - k * 13, 110, CCOL[k % 6]);
+    ctx.fillStyle = '#4a3e7a'; F.rr(ctx, q.x0 + 215, q.fl - 60, 70, 60, 10); ctx.fill();               // small basket
+    F.calendar(ctx, q.x0 + 330, q.labBot + 24, 150, 150, 3, 4, k => k < nd ? 'v' : '', k => live ? seg(t, T.day(k) + .75, T.day(k) + 1) : 0, { col: q.col });
+  }
+  // ---- figure position overrides
+  if (i === 1 && live && t > T.sBoom) { const u = oC(seg(t, T.sBoom, T.sWreck)); pos = { x: lerp(q.x0 + 110, q.x0 + 205, u), y: q.fl, s, fx: t > T.sWreck - .1 ? -1 : 1 }; }
+  if (i === 2 && live && t > T.wDown - .1) pos = { x: q.x0 + 200, y: q.fl, s, fx: -1 };
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), handB = W2(n, sk.armB[2]), hc = W2(n, sk.hc), nk = W2(n, sk.sh);
+  if (i === 3 && t >= T.POWER && t < RS) o.face = null;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    F.bubble(ctx, q.x0 + 200, q.labBot + 120, 'LATER!', seg(t, T.pLater, T.pLater + 1.3), { size: 50, rot: -.05 });
+    for (let k = 0; k < T.nCl; k++) { const a = T.cl(k), u = seg(t, a, a + .35); if (!live || u <= 0 || u >= 1) continue; const [px, py] = PILE(k);
+      shirt(ctx, lerp(hand[0], px, u), lerp(hand[1], py, u) - Math.sin(PI * u) * 90, z * .8, u * 5, CCOL[k % 6], k % 3); }
+    F.bubble(ctx, q.x0 + 200, q.labBot + 120, 'NOTHING CLEAN!', seg(t, T.pNone, T.pNone + 1.5), { size: 42, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.pNone && t < T.pFall) F.sweat(ctx, hc, t, 1, 0, z);
+    if (live && t > T.pFall) for (let k = 0; k < T.nCl; k++) {           // the pile slides onto him and buries him
+      const [px, py] = PILE(k), u = oC(seg(t, T.pFall + k * .03, T.pFall + .45 + k * .03));
+      const tx = q.x0 + 70 + (k % 4) * 30 + (hash(k * 9) - .5) * 20, ty = q.fl - 20 - Math.floor(k / 4) * 50 - (k % 2) * 18;
+      shirt(ctx, lerp(px, tx, u), lerp(py, ty, u) - Math.sin(PI * u) * 120, z * .8, lerp((hash(k * 7) - .5) * 1.2, (hash(k * 4) - .5) * 1.6, u), CCOL[k % 6], k % 3); }
+    F.impact(ctx, q.x0 + 110, q.fl - 100, t, T.pFall + .4, '#ffffff', z, .4, 8);
+    F.bubble(ctx, q.x0 + 330, q.labBot + 180, 'HELP!', seg(t, T.pFall + .5, T.pFall + 2.2), { size: 54, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 1) {
+    // clothes stuffed from a floor pile into the drum
+    const SP = k => [q.x0 + 210 + (k % 3) * 22, q.fl - 8 - Math.floor(k / 3) * 18];
+    const nst = live ? Math.min(9, Math.floor(seg(t, T.go, T.sFoam + .6) * 9.99)) : 0;
+    for (let k = nst; k < 9; k++) { if (live && t > T.sBoom) break; const [px, py] = SP(k); shirt(ctx, px, py, z * .6, (hash(k) - .5), CCOL[k % 6], k % 3); }
+    F.bubble(ctx, q.x0 + 200, q.labBot + 110, 'IT FITS!', seg(t, T.sFits, T.sFits + 1.4), { size: 50, rot: -.05 });
+    if (live && t > T.sShake && t < T.sBoom) F.buzz(ctx, WX, q.fl - 120, t, seg(t, T.sShake, T.sShake + .5), z * 1.4);
+    if (live && t > T.sFoam + .6 && t < T.sBoom) F.sweat(ctx, hc, t, 1, 0, z);
+    if (live && t > T.sBoom) { const u = oC(seg(t, T.sBoom, T.sBoom + .6));
+      for (let k = 0; k < 9; k++) { const a = -PI / 2 + (k - 4) * .38, d = 260 * u; const fy = Math.min(q.fl - 10, q.fl - 92 + Math.sin(a) * d + 380 * u * u * .6);
+        shirt(ctx, WX + Math.cos(a) * d - 60 * u, fy, z * .7, k + u * 6, CCOL[k % 6], k % 3); } }
+    F.impact(ctx, WX, q.fl - 100, t, T.sBoom, '#ffffff', z * 1.3, .45, 10);
+    F.bubble(ctx, q.x0 + 200, q.labBot + 110, 'NOOO!', seg(t, T.sBoom + .3, T.sBoom + 2.2), { size: 54, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 2) {
+    let sx = null, sy = null, rot = 0;
+    if (live && t > T.wPick + .1) {
+      if (t < T.wDrape) { sx = hand[0] + 10; sy = hand[1] + 30; rot = .1; }
+      else if (t < T.wFaint) { const u = io(seg(t, T.wDrape, T.wDrape + .3)); sx = lerp(hand[0] + 10, nk[0] - 6, u); sy = lerp(hand[1] + 30, nk[1] + 30, u); rot = lerp(.1, -.4, u); }
+      else { const u = oC(seg(t, T.wFaint, T.wDown + .2)); sx = lerp(nk[0] - 6, q.x0 + 300, u); sy = lerp(nk[1] + 30, q.fl - 4, u) - Math.sin(PI * u) * 80; rot = lerp(-.4, .2, u); } }
+    if (t >= RS && t < RS + .45) { const u = io(seg(t, RS, RS + .45)); sx = lerp(q.x0 + 300, q.x0 + 280, u); sy = q.fl - 4; rot = .2; }
+    if (sx != null) shirt(ctx, sx, sy, z * .8, rot, '#ff7a59', 0);
+    const sm = live ? (t < T.wDrape ? seg(t, T.wSniff, T.wSniff + .4) * .6 : lerp(.6, 1, seg(t, T.wDrape, T.wFaint))) : 0;
+    if (live && t > T.wSniff) stink(ctx, t < T.wDrape ? hand[0] : nk[0], (t < T.wDrape ? hand[1] : nk[1]) + 10, t, sm, z * .8);
+    if (live && t > T.wFaint) stink(ctx, q.x0 + 300, q.fl - 30, t, .8, z * .8);
+    F.bubble(ctx, q.x0 + 300, q.labBot + 110, 'STILL GOOD!', seg(t, T.wGood, T.wGood + 1.5), { size: 44, rot: .05 });
+    T.wFly.forEach((a, k) => { if (!live || t < a) return; const u = io(seg(t, a, a + .8)), ex = k % 2 ? q.x1 + 20 : q.x0 - 20, ey = q.labBot + 80 + k * 60;
+      const cx = (t < T.wFaint ? nk[0] : q.x0 + 300) + 60 * Math.cos(t * (3 + k) + k * 2), cy = (t < T.wFaint ? nk[1] - 20 : q.fl - 90) + 40 * Math.sin(t * (4 + k) + k);
+      fly(ctx, lerp(ex, cx, u), lerp(ey, cy, u), t, z * .8); });
+    F.bubble(ctx, q.x0 + 300, q.labBot + 110, 'EW!', seg(t, T.wSniff2 + .2, T.wSniff2 + 1.2), { size: 58, rot: .05, bg: '#ff3b4e', col: '#ffffff' });
+    F.impact(ctx, hc[0], q.fl - 30, t, T.wDown, '#ffffff', z, .4, 8);
+  }
+  if (i === 3) {
+    for (let k = 0; k < T.nDay; k++) { const d = T.day(k); if (!live) break;
+      const u = seg(t, d + .1, d + .45); if (u > 0 && u < 1) shirt(ctx, lerp(q.x0 + 250, WX - 10, u), lerp(q.fl - 60, q.fl - 92, u) - Math.sin(PI * u) * 70, z * .6, u * 4, CCOL[k % 6], k % 3);
+      const v = seg(t, d + .45, d + .75); if (v > 0 && v < 1) folded(ctx, WX, lerp(q.fl - 120, q.fl - 216 - k * 13, oC(v)), 110, CCOL[k % 6]);
+      if (t > d + .75 && t < d + 1.6) F.tick(ctx, hc[0] + 70, hc[1] - 80, seg(t, d + .75, d + 1.6), z * .8); }
+    F.power(ctx, q, n.x, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.pFall + .4, .35, 9) : 0) + (i === 1 ? shk(t, T.sBoom, .45, 12) : 0) + (i === 2 ? shk(t, T.wDown, .35, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
