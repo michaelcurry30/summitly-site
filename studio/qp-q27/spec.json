@@ -1,0 +1,22 @@
+{
+ "hook": "Slow progress is still progress",
+ "scenes": [
+  {
+   "id": "expectation-vs-reality"
+  },
+  {
+   "id": "one-percent-rule"
+  },
+  {
+   "id": "rest-dont-quit"
+  },
+  {
+   "id": "small-habits-compound"
+  }
+ ],
+ "closing": "Keep going. Quietly.",
+ "music_seed": 30,
+ "key": "A minor",
+ "watermark": "Quiet Progress",
+ "cta": "get the habit planner \u00b7 link in bio"
+}

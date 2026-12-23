@@ -1,0 +1,22 @@
+{
+ "hook": "Quiet work, loud results",
+ "scenes": [
+  {
+   "id": "seen-vs-hidden"
+  },
+  {
+   "id": "confidence-vs-ego"
+  },
+  {
+   "id": "roots-first"
+  },
+  {
+   "id": "chase-vs-build"
+  }
+ ],
+ "closing": "Let the work speak.",
+ "music_seed": 29,
+ "key": "C major",
+ "watermark": "Quiet Progress",
+ "cta": "track your habits \u00b7 link in bio"
+}

@@ -25,3 +25,6 @@ qp-q22 | Quiet Progress (8097005) | cta: track your habits · link in bio
 qp-q23 | Quiet Progress (8097005) | cta: get the habit planner · link in bio
 qp-q24 | Quiet Progress (8097005) | cta: small steps add up · planner in bio
 qp-q25 | Quiet Progress (8097005) | cta: day one starts now · link in bio
+qp-q26 | Quiet Progress (8097005) | cta: track your habits · link in bio
+qp-q27 | Quiet Progress (8097005) | cta: get the habit planner · link in bio
+qp-q28 | Quiet Progress (8097005) | cta: small steps add up · planner in bio

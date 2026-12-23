@@ -1,0 +1,22 @@
+{
+ "hook": "Stop chasing quick wins",
+ "scenes": [
+  {
+   "id": "chase-vs-build"
+  },
+  {
+   "id": "motivation-vs-discipline"
+  },
+  {
+   "id": "busy-vs-productive"
+  },
+  {
+   "id": "seen-vs-hidden"
+  }
+ ],
+ "closing": "Build slowly. Build well.",
+ "music_seed": 31,
+ "key": "G major",
+ "watermark": "Quiet Progress",
+ "cta": "small steps add up \u00b7 planner in bio"
+}
