@@ -1,0 +1,26 @@
+{
+ "name": "stairs-09",
+ "hook": "WHY YOU KEEP QUITTING",
+ "sub": "IT IS NOT WILLPOWER",
+ "items": [
+  {
+   "k": "snooze",
+   "label": "5 MORE MINUTES"
+  },
+  {
+   "k": "soda",
+   "label": "SUGAR RUSH"
+  },
+  {
+   "k": "couch",
+   "label": "LAZY SUNDAY"
+  },
+  {
+   "k": "notif",
+   "label": "NEW MESSAGE"
+  }
+ ],
+ "lesson1": "You don't need motivation.",
+ "lesson2": "You need the next step.",
+ "cta": "day one starts now · link in bio"
+}

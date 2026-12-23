@@ -1,0 +1,26 @@
+{
+ "name": "stairs-07",
+ "hook": "WHAT KEEPS YOU STUCK",
+ "sub": "AND HOW TO GET PAST IT",
+ "items": [
+  {
+   "k": "snooze",
+   "label": "SLEEPING IN"
+  },
+  {
+   "k": "soda",
+   "label": "ENERGY CRASH"
+  },
+  {
+   "k": "tv",
+   "label": "BINGE NIGHT"
+  },
+  {
+   "k": "later",
+   "label": "I'LL START LATER"
+  }
+ ],
+ "lesson1": "One habit at a time.",
+ "lesson2": "One step at a time.",
+ "cta": "get the habit planner \u00b7 link in bio"
+}

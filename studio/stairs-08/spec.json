@@ -1,0 +1,26 @@
+{
+ "name": "stairs-08",
+ "hook": "THE 1% CLIMB",
+ "sub": "TINY STEPS. NO SHORTCUTS.",
+ "items": [
+  {
+   "k": "game",
+   "label": "GAMING ALL NIGHT"
+  },
+  {
+   "k": "notif",
+   "label": "GROUP CHAT"
+  },
+  {
+   "k": "food",
+   "label": "FAST FOOD"
+  },
+  {
+   "k": "monday",
+   "label": "NEW YEAR, NEW ME"
+  }
+ ],
+ "lesson1": "1% better every day.",
+ "lesson2": "Watch where you end up.",
+ "cta": "small steps add up \u00b7 planner in bio"
+}
