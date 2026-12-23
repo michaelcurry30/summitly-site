@@ -1,0 +1,221 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Take Out The Trash</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO TAKE OUT THE TRASH. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // let it overflow: toss, toss... pile, stink, flies, pile slides off, gagging
+  oToss: [1.0, 1.9, 2.8, 3.7, 4.6, 5.5, 6.4, 7.3], oFits: 3.0, oStink: 4.0, oFly: 5.4, oSlide: 8.3, oGag: 8.6,
+  // stomp it down: stomp x8, bin bulges, cracks, BURST, banana peel on the head
+  sStomp: [1.0, 1.8, 2.6, 3.4, 4.2, 5.0, 5.8, 6.6, 7.4], sFits: 2.6, sCome: 5.8, sBurst: 8.4, sPeel: 8.9, sPalm: 9.8,
+  // carry 10 bags at once: pick up 10 bags, wobble walk, fall backward, bags burst
+  cPick: k => 1.0 + k * .55, cTrip: 6.4, cOne: 1.6, cWhoa: 7.4, cFall: 8.4, cDown: 8.8,
+  // one bag every night: lift, toss into the outside can, check
+  day: k => 1.0 + k * 1.3, nDay: 9,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['LET IT|OVERFLOW', 'STOMP IT|DOWN HARDER', 'CARRY 10|BAGS AT ONCE', 'ONE BAG|EVERY NIGHT'], s: 1.15,
+  hook: ['4 WAYS TO TAKE OUT THE TRASH.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['DON\'T LET IT', '<i class="fp-hl">PILE UP.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> DAY ONE STARTS NOW · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const P = S.ninja.POSE, H0 = -172;
+const st = o => Object.assign({ hip: [0, H0], lean: .04, tilt: 0, hr: [22, -150], hl: [-12, -152], fr: [24, 0], fl: [-24, 0], tail: .3, face: 'n' }, o);
+const V2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+// ---- project poses (standing, facing right)
+P.pStand = (u, a) => { const b = Math.sin(u * 2.4); return st({ hip: [0, H0 + 2 * b], hr: [30, -150 + 2 * b], hl: [-16, -152 + 2 * b], face: a.face || 'n' }); };
+P.pToss = (u, a) => { const per = .9, p = (u % per) / per, bk = io(seg(p, 0, .3)), th = oC(seg(p, .3, .5)), rt = io(seg(p, .65, 1));
+  let hr = V2([40, -170], [-40, -260], bk); hr = V2(hr, [150, -320], th); hr = V2(hr, [40, -170], rt);
+  return st({ lean: .04 - .08 * bk + .14 * th * (1 - rt), tilt: -.05 * bk + .1 * th, hr, hl: [-20, -160], fr: [36, 0], fl: [-30, 0], face: a.face || 'h' }); };
+P.pGag = u => { const j = Math.sin(u * 38) * 4, h = Math.sin(u * 7) * .06; return st({ hip: [j, H0 + 8], lean: .22 + h, tilt: .3 + h, hr: [70 + j, -270], hl: [44 + j, -262], fr: [40, 0], fl: [-40, 0], face: 'x', tail: .7 }); };
+P.pStomp = (u, a) => { const per = .8, p = (u % per) / per, up = io(seg(p, 0, .4)), dn = iC(seg(p, .4, .55)) * (1 - io(seg(p, .8, 1)));
+  const fy = -150 * up * (1 - dn) - 128 * dn * (1 - up * 0) * 1 + 0, fr = [lerp(30, 128, Math.max(up, dn)), up > 0 && dn <= 0 ? -150 * up : lerp(-150 * up, -112, dn)];
+  return st({ hip: [-6, H0 + 8 * dn], lean: -.06 + .1 * dn, tilt: .05 * dn, hr: [96, -268 + 14 * dn], hl: [-90, -250 + 14 * dn], fr, fl: [-36, 0], face: a.face || 'd', elbowOut: 1 }); };
+P.pPick = (u, a) => { const per = .55, p = (u % per) / per, d = tri(p, 0, .55);
+  return st({ hip: [-10 * d, H0 + 54 * d], lean: .1 + .75 * d, tilt: .2 * d, hr: [lerp(80, 150, d), lerp(-210, -40, d)], hl: [lerp(66, 136, d), lerp(-206, -36, d)], fr: [44, 0], fl: [-34, 0], face: 'h', kneeUp: 0 }); };
+P.pCarry = (u, a) => { const w = a.walk ? 1 : 0, f = u / .7 * TAU, sn = Math.sin(f), wob = (a.wob || 0) * Math.sin(u * 5);
+  return st({ hip: [0, H0 + 4 * Math.abs(sn) * w], lean: -.1 + wob * .3, tilt: -.1 + wob * .4, hr: [78, -214], hl: [64, -210], fr: [24 + 30 * sn * w, -12 * Math.max(0, sn) * w], fl: [-24 - 30 * sn * w, -12 * Math.max(0, -sn) * w], face: a.face || 'd' }); };
+P.pBin = (u, a) => { const k = io(seg(u, 0, .25)), lift = io(seg(u, .3, .5)), th = oC(seg(u, .55, .7)), bk = io(seg(u, .75, 1));
+  let hr = V2([30, -150], [150, -120], k); hr = V2(hr, [120, -250], lift); hr = V2(hr, [180, -330], th); hr = V2(hr, [30, -150], bk);
+  let hl = V2([-16, -152], [130, -118], k); hl = V2(hl, [104, -240], lift); hl = V2(hl, [-20, -170], th); hl = V2(hl, [-16, -152], bk);
+  const d = k * (1 - lift);
+  return st({ hip: [0, H0 + 30 * d], lean: .04 + .5 * d + .12 * th * (1 - bk), tilt: .1 * d, hr, hl, fr: [40, 0], fl: [-30, 0], face: 'h' }); };
+const S0 = [0, 'pStand'];
+const tl = [
+  TL([S0, ...T.oToss.map((a, k) => [a, 'pToss', { face: k > 4 ? 'w' : 'h' }, .12]), [T.oSlide - .2, 'qPanic', {}, .15], [T.oGag, 'pGag', {}, .15], [RS, 'pStand', {}, .45]]),
+  TL([S0, [T.go, 'pStomp', { face: 'd' }, .15], [T.sBurst, 'qPanic', {}, .08], [T.sPalm, 'facepalm', {}, .25], [RS, 'pStand', {}, .45]]),
+  TL([S0, [T.go, 'pPick', {}, .12], [T.cTrip, 'pCarry', { walk: 1, wob: .2, face: 'd' }, .2], [T.cWhoa, 'pCarry', { walk: 1, wob: .7, face: 's' }, .2], [T.cFall, 'fall', {}, .08], [T.cDown, 'qWreck', { face: 'x' }, .1], [RS, 'pStand', {}, .45]]),
+  null,
+];
+{ const K = [S0];
+  for (let k = 0; k < T.nDay; k++) K.push([T.day(k), 'pBin', {}, .08], [T.day(k) + 1.0, 'pStand', { face: 'h' }, .2]);
+  K.push([13.3, 'qCross', {}, .3], [T.POWER - .1, 'qFlex', {}, .12], [17.4, 'qCross', {}, .3], [18.9, 'qFlex', {}, .2], [20.0, 'qCross', {}, .3], [21.0, 'qFlex', {}, .2], [RS, 'pStand', {}, .4]);
+  tl[3] = TL(K); }
+const failT = [T.oGag, T.sBurst, T.cFall];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const doneD = t => { let n = 0; for (let k = 0; k < T.nDay; k++) if (t >= T.day(k) + 1.0) n++; return n; };
+
+// ---- props
+function bin(ctx, x, y, w, h, col, bulge = 0, crack = 0) {
+  ctx.save(); ctx.translate(x, y); const b = 1 + bulge;
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w / 2 * b, -h); ctx.quadraticCurveTo(-w / 2 * (1 + 2 * bulge), -h / 2, -w * .4 * b, 0); ctx.lineTo(w * .4 * b, 0); ctx.quadraticCurveTo(w / 2 * (1 + 2 * bulge), -h / 2, w / 2 * b, -h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let k = -1; k <= 1; k++) ctx.fillRect(k * w * .22 - 3, -h + 18, 6, h - 30);
+  ctx.fillStyle = '#8a90b0'; F.rr(ctx, -w / 2 * b - 8, -h - 10, w * b + 16, 14, 6); ctx.fill();
+  if (crack > 0) { ctx.strokeStyle = '#0b0c14'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.globalAlpha = clamp(crack * 2);
+    ctx.beginPath(); ctx.moveTo(-w * .3, -h * .3); ctx.lineTo(-w * .15, -h * .45); ctx.lineTo(-w * .25, -h * .6); ctx.lineTo(-w * .05, -h * .75);
+    if (crack > .5) { ctx.moveTo(w * .3, -h * .2); ctx.lineTo(w * .12, -h * .4); ctx.lineTo(w * .26, -h * .55); } ctx.stroke(); }
+  ctx.restore();
+}
+function peel(ctx, x, y, zz, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz); ctx.fillStyle = '#ffd23f';
+  [-.7, 0, .7].forEach(a => { ctx.save(); ctx.rotate(a * .8); ctx.beginPath(); ctx.moveTo(-8, 0); ctx.quadraticCurveTo(-12, 30, 0, 44); ctx.quadraticCurveTo(12, 30, 8, 0); ctx.closePath(); ctx.fill(); ctx.restore(); });
+  ctx.fillStyle = '#8a6a1a'; F.rr(ctx, -5, -18, 10, 20, 4); ctx.fill(); ctx.restore(); }
+/* one piece of trash, type by k */
+function junk(ctx, k, x, y, zz, rot) {
+  const ty = k % 5;
+  if (ty === 0) F.paper(ctx, x, y, zz * .8, rot, 1);
+  else if (ty === 1) F.can(ctx, x, y + 26 * zz, zz * .6, rot + 1.2, '#ff5c8a');
+  else if (ty === 2) peel(ctx, x, y, zz * .6, rot);
+  else if (ty === 3) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz); ctx.fillStyle = '#c9925a'; F.rr(ctx, -32, -10, 64, 20, 3); ctx.fill(); ctx.fillStyle = '#8a5a2a'; ctx.fillRect(-28, -3, 56, 3); ctx.restore(); }
+  else { ctx.save(); ctx.translate(x, y); ctx.rotate(rot + .9); ctx.scale(zz, zz); ctx.fillStyle = '#7fd4ff'; F.rr(ctx, -10, -26, 20, 44, 7); ctx.fill(); ctx.fillStyle = '#3fa9ff'; ctx.fillRect(-6, -34, 12, 10); ctx.restore(); }
+}
+function bag(ctx, x, y, zz, rot = 0, col = '#5c6488') {   // tied trash bag, bottom centre (x, y)
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(-46, -36, -14, -52); ctx.lineTo(14, -52); ctx.quadraticCurveTo(46, -36, 34, 0); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-10, -50); ctx.lineTo(-16, -66); ctx.lineTo(-2, -56); ctx.lineTo(4, -68); ctx.lineTo(10, -50); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-20, -36); ctx.quadraticCurveTo(-26, -20, -18, -8); ctx.stroke();
+  ctx.restore(); }
+function stink(ctx, x, y, t, k, zz = 1) { if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#7dff6a'; ctx.lineWidth = 5 * zz; ctx.lineCap = 'round';
+  for (let j = 0; j < 3; j++) { const p = (t * .7 + j / 3) % 1; ctx.globalAlpha = clamp(k) * Math.sin(PI * p) * .85; ctx.beginPath();
+    for (let a = 0; a <= 8; a++) { const yy = y - p * 120 * zz - a * 9 * zz, xx = x + (j - 1) * 34 * zz + Math.sin(a * .9 + t * 6 + j) * 8 * zz; a ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  ctx.restore(); }
+function flies(ctx, cx, cy, t, k, n = 3, R = 60) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k);
+  for (let j = 0; j < n; j++) { const a = t * (4 + j) + j * 2.1, x = cx + Math.cos(a) * R * (.6 + .4 * hash(j)), y = cy + Math.sin(a * 1.7) * R * .45;
+    ctx.fillStyle = 'rgba(220,235,255,.7)'; ctx.beginPath(); ctx.ellipse(x - 4, y - 6, 6, 3.5, -.5 + .4 * Math.sin(t * 60 + j), 0, TAU); ctx.ellipse(x + 4, y - 6, 6, 3.5, .5 - .4 * Math.sin(t * 60 + j), 0, TAU); ctx.fill();
+    ctx.fillStyle = '#0b0c14'; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, TAU); ctx.fill(); ctx.strokeStyle = '#e9ecff'; ctx.lineWidth = 1.5; ctx.stroke(); }
+  ctx.restore(); }
+function curbCan(ctx, x, y, zz, lid, col) {    // big outdoor can with a hinged lid (lid 0 shut .. 1 open)
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = col; F.rr(ctx, -50, -150, 100, 150, 8); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-30, -130, 8, 110); ctx.fillRect(22, -130, 8, 110);
+  ctx.fillStyle = '#1b1f33'; ctx.beginPath(); ctx.arc(-34, -4, 12, 0, TAU); ctx.fill();
+  ctx.save(); ctx.translate(48, -152); ctx.rotate(-1.6 * lid); ctx.fillStyle = '#2a8a5a'; F.rr(ctx, -104, -12, 108, 16, 6); ctx.fill(); ctx.restore();
+  ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  let pos = { x: q.x0 + 110, y: q.fl, s, fx: 1 };
+  if (i === 1) pos.x = q.x0 + 150;
+  const BW = 110, BH = 140;
+  // ---- behind the figure
+  if (i === 0) {
+    const BX = q.x0 + 400, rim = q.fl - BH;
+    const n = live ? T.oToss.filter(a => t > a + .8).length : 0, sl = live ? oC(seg(t, T.oSlide, T.oSlide + .6)) : 0;
+    for (let pass = 0; pass < 2; pass++) { if (pass === 1) bin(ctx, BX, q.fl, BW, BH, '#3a4a7a');
+    for (let j = 0; j < n + 2; j++) { const inside = j < 3; if (inside !== (pass === 0)) continue;                       // two pieces already in at frame 0
+      const x0 = BX + ((j * 37) % 70) - 35, y0 = inside ? rim + 4 - j * 3 : rim - 10 - (j - 3) * 22;
+      const ex = q.x0 + 200 + ((j * 53) % 290), ey = q.fl - 12;
+      const k2 = inside ? 0 : sl;
+      junk(ctx, j, lerp(x0, ex, k2), lerp(y0, ey, k2) - Math.sin(PI * k2) * 40, z * .55, j * 1.3 + k2 * 3); } }
+    stink(ctx, BX, rim - 30 - 18 * Math.max(0, n - 1), t, live ? seg(t, T.oStink, T.oStink + .8) : 0, z * .8);
+    if (live && t > T.oSlide) stink(ctx, q.x0 + 320, q.fl - 30, t, 1, z * .8);
+  }
+  if (i === 1) {
+    const BX = q.x0 + 330;
+    const ns = live ? T.sStomp.filter(a => t > a + .45).length : 0, bl = live ? .03 * ns : 0, burst = live ? seg(t, T.sBurst, T.sBurst + .5) : 0;
+    const squash = live && t < T.sBurst ? Math.max(0, ...T.sStomp.map(a => tri(t, a + .3, a + .7))) : 0;
+    if (burst <= 0) { bin(ctx, BX, q.fl, BW, BH, '#3a4a7a', bl, live ? seg(t, 5.8, 7.6) : 0);
+      for (let j = 0; j < 7; j++) junk(ctx, j + 1, BX + ((j * 41) % 80) - 40, q.fl - BH - 6 - j * 14 * (1 - .5 * squash) - 4 * ns * (j > 3), z * .55, j * 1.1); }
+    else { const u = oC(burst);
+      [[-1, -1.2], [1, 1.2]].forEach(([sx, rot]) => { ctx.save(); ctx.translate(BX + sx * 90 * u, q.fl - 20 * Math.sin(PI * u)); ctx.rotate(rot * u * .6); ctx.beginPath(); ctx.rect(sx < 0 ? -100 : 0, -300, 100, 320); ctx.clip(); bin(ctx, 0, 0, BW, BH, '#3a4a7a', .25, 1); ctx.restore(); });
+      for (let j = 0; j < 9; j++) { const a = -PI / 2 + (j - 4) * .32, d = 170 * u, ex = clamp(BX + Math.cos(a) * d * 1.2, q.x0 + 220, q.x1 - 30), ey = Math.min(q.fl - 12, q.fl - BH + Math.sin(a) * d * (1 - u) * 1.5 + 160 * u * u);
+        junk(ctx, j + 3, ex, ey, z * .55, j + u * 4); }
+      stink(ctx, BX, q.fl - 40, t, seg(t, T.sBurst + .4, T.sBurst + 1), z); }
+  }
+  if (i === 2) {
+    const nOn = k => !(live && t >= T.cPick(k) + .27);
+    for (let k = 9; k >= 0; k--) if (nOn(k)) bag(ctx, q.x0 + 270 + (k % 5) * 50, q.fl - (k > 4 ? 40 : 0), z * .8, (hash(k) - .5) * .3);
+  }
+  if (i === 3) {
+    const nd = live ? doneD(t) : 0;
+    F.calendar(ctx, q.x0 + 300, q.labBot + 24, 150, 150, 3, 3, k => k < nd ? 'v' : '', k => live ? seg(t, T.day(k) + 1.0, T.day(k) + 1.25) : 0, { col: q.col });
+    const lid = live ? Math.max(0, ...[...Array(T.nDay).keys()].map(k => tri(t, T.day(k) + .7, T.day(k) + 1.15))) : 0;
+    curbCan(ctx, q.x0 + 440, q.fl, z * .72, lid, '#2ed27a');
+    const k = [...Array(T.nDay).keys()].find(k => t >= T.day(k) && t < T.day(k) + 1.3);
+    bin(ctx, q.x0 + 282, q.fl, BW * .8, BH * .75, '#3a4a7a');
+    const inBin = !(live && k != null && t > T.day(k) + .3);
+    if (inBin) bag(ctx, q.x0 + 282, q.fl - BH * .75 + 30, z * .55, 0, '#5a4bb0');
+    if (live && t > T.POWER - .1) for (let j = 0; j < 3; j++) F.sparkle(ctx, q.x0 + 250 + j * 34, q.fl - 140 - 14 * Math.sin(t * 5 + j), 12, '#ffffff', tri((t * 1.2 + j / 3) % 1, 0, 1));
+  }
+  // ---- figure position overrides
+  if (i === 2 && t > T.cTrip) { const kk = live ? io(seg(t, T.cTrip, T.cFall)) : 1 - r; pos.x = q.x0 + 110 + 70 * kk;
+    if (t > T.cFall) { const u = live ? oC(seg(t, T.cFall, T.cDown)) : 1 - r; pos.x = lerp(pos.x, q.x0 + 175, u); pos.fx = (live && t > T.cDown - .1) || (!live && r < .5) ? -1 : 1; } }
+  const n = S.ninja.pose(t, Object.assign({ J }, pos));
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), handB = W2(n, sk.armB ? sk.armB[2] : sk.armF[2]), hc = W2(n, sk.hc);
+  if (i === 3 && t >= T.POWER - .1 && t < RS) o.face = 'h';
+  if (i === 1 && live && t > T.sPeel) o.face = 'x';
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    T.oToss.forEach((a, k) => { const rel = a + .45, u = seg(t, rel, rel + .35);
+      if (live && t > a && t < rel) junk(ctx, k + 2, hand[0] + 6, hand[1] - 8, z * .55, 0);
+      if (live && u > 0 && u < 1) { const j = k + 2, tx = q.x0 + 400 + ((j * 37) % 70) - 35, ty = j < 3 ? q.fl - BH + 4 : q.fl - BH - 10 - (j - 3) * 22;
+        junk(ctx, j, lerp(hand[0], tx, u), lerp(hand[1], ty, u) - Math.sin(PI * u) * 90, z * .55, u * 6); } });
+    F.bubble(ctx, q.x0 + 250, q.labBot + 80, 'STILL FITS!', seg(t, T.oFits, T.oFits + 1.5), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 220, q.labBot + 80, 'EW!', seg(t, T.oGag, T.oGag + 2), { size: 58, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    flies(ctx, q.x0 + 400, q.fl - 240, t, live ? seg(t, T.oFly, T.oFly + .5) * (1 - seg(t, T.oSlide, T.oSlide + .4)) : 0, 3, 60);
+    flies(ctx, hc[0] + 10, hc[1] - 20, t, live ? seg(t, T.oGag, T.oGag + .6) : 0, 4, 80);
+    F.impact(ctx, q.x0 + 330, q.fl - 30, t, T.oSlide + .5, '#ffffff', z * .7, .35, 8);
+  }
+  if (i === 1) {
+    T.sStomp.forEach(a => { if (live && t < T.sBurst) F.impact(ctx, q.x0 + 330, q.fl - BH - 20, t, a + .43, '#ffffff', z * .45, .25, 6); });
+    F.bubble(ctx, q.x0 + 220, q.labBot + 90, 'IT FITS!', seg(t, T.sFits, T.sFits + 1.4), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 220, q.labBot + 90, 'COME ON!', seg(t, T.sCome, T.sCome + 1.4), { size: 46, rot: -.05 });
+    F.impact(ctx, q.x0 + 330, q.fl - 80, t, T.sBurst, '#ffb030', z, .45, 10);
+    F.bubble(ctx, q.x0 + 220, q.labBot + 90, 'NOOO!', seg(t, T.sBurst + .1, T.sBurst + 1.8), { size: 54, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.sBurst) { const u = oC(seg(t, T.sBurst, T.sPeel)), tx = hc[0] + 4, ty = hc[1] - 40;
+      peel(ctx, lerp(q.x0 + 330, tx, u), lerp(q.fl - 160, ty, u) - Math.sin(PI * u) * 160, z * .6, lerp(2, 0, u));
+      F.impact(ctx, tx, ty, t, T.sPeel, '#ffd23f', z * .5, .3, 6);
+      stink(ctx, q.x0 + 330, q.fl - 20, t, seg(t, T.sPeel, T.sPeel + 1), z * .8); }
+  }
+  if (i === 2) {
+    const held = live ? [...Array(10).keys()].filter(k => t >= T.cPick(k) + .27).length : 0, mid = [(hand[0] + handB[0]) / 2, (hand[1] + handB[1]) / 2];
+    if (live && t < T.cFall) for (let k = 0; k < held; k++) { const sway = (t > T.cTrip ? Math.sin(t * 5) * .025 * (1 + 2 * seg(t, T.cWhoa, T.cFall)) : 0) * k;
+      bag(ctx, mid[0] + 20 + Math.sin(sway) * 26 * k + (hash(k * 3) - .5) * 8, mid[1] + 18 - k * 26 * z * .7, z * .55, sway * 4 + (hash(k) - .5) * .2); }
+    if (live && t >= T.cFall) for (let k = 0; k < 10; k++) { const u = oC(seg(t, T.cFall + .03 * k, T.cFall + .6 + .03 * k)), sx = mid[0] + 14, sy = mid[1] + 18 - k * 26 * z * .7;
+      const ex = q.x0 + 210 + (k % 5) * 58, ey = q.fl - (k > 4 ? 0 : 0);
+      bag(ctx, lerp(sx, ex, u), Math.max(q.labBot + 90, lerp(sy, ey, u) - Math.sin(PI * u) * 30), z * .55, u * (k % 2 ? 2.5 : -2.5) * (1 - u) + (hash(k) - .5) * .5); }
+    if (live && t > T.cDown) for (let j = 0; j < 4; j++) junk(ctx, j, q.x0 + 250 + j * 60, q.fl - 50 - 30 * Math.sin(PI * seg(t, T.cDown, T.cDown + .5)) * (j % 2 ? 1 : .6), z * .5, j + t * 0);
+    F.bubble(ctx, q.x0 + 250, q.labBot + 80, 'ONE TRIP!', seg(t, T.cOne, T.cOne + 1.5), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 250, q.labBot + 80, 'WHOA...', seg(t, T.cWhoa, T.cFall + .1), { size: 48, rot: -.05 });
+    F.impact(ctx, q.x0 + 140, q.fl - 30, t, T.cDown, '#ffffff', z, .45, 10);
+    F.bubble(ctx, q.x0 + 250, q.labBot + 80, 'OUCH!', seg(t, T.cDown + .1, T.cDown + 2), { size: 54, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.cDown + .4) for (let k = 0; k < 3; k++) { const an = t * 4 + k * TAU / 3; F.sparkle(ctx, hc[0] + Math.cos(an) * 50, hc[1] - 50 + Math.sin(an) * 16, 13, '#ffd23f', 1); }
+  }
+  if (i === 3) {
+    const k = [...Array(T.nDay).keys()].find(k => t >= T.day(k) && t < T.day(k) + 1.3);
+    if (live && k != null) { const d = T.day(k);
+      if (t > d + .3 && t < d + .62) bag(ctx, (hand[0] + handB[0]) / 2, (hand[1] + handB[1]) / 2 + 40, z * .55, 0, '#5a4bb0');
+      const u = seg(t, d + .62, d + .95); if (u > 0 && u < 1) bag(ctx, lerp(hand[0], q.x0 + 440, u), lerp(hand[1] + 30, q.fl - 120, u) - Math.sin(PI * u) * 110, z * .55, u * 4, '#5a4bb0');
+      if (t > d + .55 && t < d + 1.3) bag(ctx, q.x0 + 282, q.fl - BH * .75 + 30, z * .55 * oBack(seg(t, d + .9, d + 1.2)), 0, '#5a4bb0');
+      const tk = T.day(k) + 1.0; if (t > tk) F.tick(ctx, q.x0 + 440, q.fl - 230, seg(t, tk, tk + .9), z * .7); }
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.oSlide + .5, .3, 7) : 0) + (i === 1 ? shk(t, T.sBurst, .45, 11) : 0) + (i === 2 ? shk(t, T.cDown, .4, 10) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
