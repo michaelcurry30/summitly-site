@@ -1,0 +1,25 @@
+{
+ "hook": "Become someone who finishes",
+ "scenes": [
+  {
+   "id": "rest-dont-quit"
+  },
+  {
+   "id": "the-dip"
+  },
+  {
+   "id": "perfectionism-vs-consistency"
+  },
+  {
+   "id": "procrastinate-overthink-do"
+  },
+  {
+   "id": "comfort-to-growth"
+  }
+ ],
+ "closing": "Finish what you start.",
+ "music_seed": 33,
+ "key": "F major",
+ "cta": "track your habits \u00b7 link in bio",
+ "watermark": "Quiet Progress"
+}
