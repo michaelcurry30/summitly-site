@@ -1,0 +1,156 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Keep Your Friends</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO KEEP YOUR FRIENDS. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // wait for them to text: stares at the phone on the desk, it buzzes, grabs it, JUST AN AD!, ANY DAY NOW..., alone under a rain cloud
+  yBuzz: 3.6, yGrab: 4.0, yAd: 4.3, yBack: 5.6, yWait: 6.4, yFail: 8.6,
+  // text everyone at once: blasts messages, sent count flies up, replies flood in, HELP!
+  bSend: k => 1.2 + k * .2, bN: 38, bReply: k => 3.4 + k * .3 * Math.pow(.93, k), bRN: 22, bFail: 9.3,
+  // just like their posts: double taps, hearts fly, like count climbs, SO CLOSE!, then a message: WHO?
+  rLike: k => 1.3 + k * .45, rN: 19, rClose: 5.4, rFail: 10.0,
+  // one text every day: sends one message, a heart comes back, streak dot
+  day: k => 1.0 + k * 1.3, nDay: 9, extra: 13.3,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['WAIT FOR|THEM TO TEXT', 'TEXT|EVERYONE', 'JUST LIKE|THEIR POSTS', 'ONE TEXT|EVERY DAY'], s: 1.3,
+  hook: ['4 WAYS TO KEEP YOUR FRIENDS.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['ONE TEXT A <i class="fp-hl">DAY</i>', 'KEEPS FRIENDS <i class="fp-hl">CLOSE.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> HABIT TRACKER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const W0 = [0, 'qType', { rate: 10 }];
+const tl = [
+  TL([W0, [T.go, 'qStare', { k0: .1 }, .25], [T.yGrab, 'qGrab', { x: 262, y: -236, face: 'h' }, .06], [T.yAd, 'qGrab', { x: 262, y: -236, face: 'd' }, .02], [T.yBack, 'qStare', { k0: .4 }, .25],
+      [T.yWait, 'qChin', { face: 'w' }, .3], [T.yFail, 'qChin', { face: 'w' }, .25], [RS, 'qType', { rate: 10 }, .45]]),
+  TL([W0, [T.go, 'qScroll', { d0: 0, rate: .0, face: 'h' }, .25], [5.2, 'qScroll', { d0: .1, rate: .02, face: 'd' }, .2], [T.bFail, 'qPanicSit', {}, .08], [RS, 'qType', { rate: 10 }, .45]]),
+  TL([W0, [T.go, 'qScroll', { d0: 0, rate: .01, face: 'h' }, .25], [T.rFail, 'qPanicSit', {}, .08], [RS, 'qType', { rate: 10 }, .45]]),
+  TL([W0, [T.go, 'qScroll', { d0: 0, rate: 0, face: 'h' }, .25], [T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qChin', { face: 'h' }, .3], [18.9, 'qPump', {}, .2], [20.0, 'qChin', { face: 'h' }, .3], [21.0, 'qPump', {}, .2], [RS, 'qType', { rate: 10 }, .4]]),
+];
+const failT = [T.yFail, T.bFail, T.rFail];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const wDays = [...Array(T.nDay).keys()].map(T.day).concat([T.extra]);
+const doneD = t => wDays.filter(d => t >= d + 1.0).length;
+const dotsD = t => Math.min(9, [...Array(T.nDay).keys()].filter(k => t >= T.day(k) + 1.0).length);
+const sentB = t => [...Array(T.bN).keys()].filter(k => T.bSend(k) < T.bFail && t >= T.bSend(k)).length * 3;
+const likesR = t => [...Array(T.rN).keys()].filter(k => T.rLike(k) < T.rFail && t >= T.rLike(k) + .3).length;
+const drop = [null, T.bFail, T.rFail, null];          // when the phone falls onto the desk
+const hold = [false, true, true, true];
+
+// ---- props
+function chatIcon(ctx, x, y, zz, col) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = col;
+  F.rr(ctx, -26, -22, 52, 36, 12); ctx.fill(); ctx.beginPath(); ctx.moveTo(-14, 12); ctx.lineTo(-20, 26); ctx.lineTo(0, 12); ctx.fill();
+  ctx.fillStyle = '#ffffff'; [-12, 0, 12].forEach(dx => { ctx.beginPath(); ctx.arc(dx, -4, 4, 0, TAU); ctx.fill(); }); ctx.restore(); }
+function heart(ctx, x, y, r, a, col = '#ff5c8a') { if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.fillStyle = col; ctx.translate(x, y); ctx.scale(r / 10, r / 10);
+  ctx.beginPath(); for (let k = 0; k <= 24; k++) { const a2 = k / 24 * TAU, hx = 16 * Math.sin(a2) ** 3, hy = -(13 * Math.cos(a2) - 5 * Math.cos(2 * a2) - 2 * Math.cos(3 * a2) - Math.cos(4 * a2)); ctx.lineTo(hx * .6, hy * .6); }
+  ctx.closePath(); ctx.fill(); ctx.restore(); }
+/* chat window: o: {col, icon: 'chat'|'heart', cnt, red, dots, nd, glow, scale, big} */
+function chatWin(ctx, x, y, w, h, o = {}) {
+  ctx.save(); const e = o.scale || 1; ctx.translate(x + w / 2, y + h / 2); ctx.scale(e, e); ctx.translate(-w / 2, -h / 2);
+  if (o.glow > 0) { ctx.globalAlpha = o.glow; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; F.rr(ctx, -6, -6, w + 12, h + 12, 16); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = o.red ? '#ffe3e6' : '#f4f2ff'; F.rr(ctx, 0, 0, w, h, 12); ctx.fill();
+  ctx.fillStyle = o.col || '#3a4060'; F.rr(ctx, 0, 0, w, 26, [12, 12, 0, 0]); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; [0, 1, 2].forEach(k => { ctx.beginPath(); ctx.arc(16 + k * 16, 13, 5, 0, TAU); ctx.fill(); });
+  const cy = 26 + (h - 26) / 2 - (o.dots ? 8 : 0);
+  if (o.icon === 'heart') heart(ctx, 42, cy + 2, 16, 1); else chatIcon(ctx, 42, cy, .95, o.col || '#3a4060');
+  const big = (o.cnt || '').length > 3; ctx.fillStyle = o.red ? '#ff3b4e' : '#12131c'; ctx.font = `800 ${big ? 40 : 52}px BS`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(o.cnt, w - 52 - (big ? 6 : 0), cy + 3);
+  if (o.dots) for (let k = 0; k < 9; k++) { ctx.fillStyle = k < o.nd ? '#2ed27a' : '#d8dcf0'; ctx.beginPath(); ctx.arc(22 + k * (w - 44) / 8, h - 14, 6 + 2 * (k < o.nd ? 1 : 0), 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function msg(ctx, x, y, zz, col, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz); ctx.fillStyle = col; F.rr(ctx, -22, -15, 44, 30, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-12, -5, 24, 4); ctx.fillRect(-12, 3, 14, 4); ctx.restore(); }
+function cloud(ctx, x, y, zz, k, t) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.strokeStyle = '#7fb0ff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (let j = 0; j < 6; j++) { const p = (t * 1.6 + j / 6) % 1, dx = -42 + j * 17; ctx.globalAlpha = clamp(k) * (1 - p); ctx.beginPath(); ctx.moveTo(dx, 22 + p * 70); ctx.lineTo(dx - 4, 36 + p * 70); ctx.stroke(); }
+  ctx.globalAlpha = clamp(k); ctx.fillStyle = '#6a7090'; [[-30, 4, 24], [0, -8, 30], [30, 4, 24], [-14, 10, 22], [16, 10, 22]].forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill(); });
+  ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), live = t < RS;
+  const o = { seed: i * .7 };
+  const D = F.desk(ctx, q, q.fx, q.fl, s), top = D.top;
+  F.laptopGlow(ctx, q, q.fx, q.fl, s, .4);
+  const WX = q.x0 + 300, WY = q.labBot + 26, WW = 180, WH = 120;
+  const n = S.ninja.pose(t, { J, x: q.fx, y: q.fl, s, fx: 1 });
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  const handOf = tt => { const JJ = tl[i](tt), nn = S.ninja.pose(tt, { J: JJ, x: q.fx, y: q.fl, s, fx: 1 }); return JJ.phone ? W2(nn, [JJ.phone.x, JJ.phone.y]) : W2(nn, S.ninja.skel(nn).armF[2]); };
+  // ---- phone: lies on the desk; picked up at GO, dropped at the fail, put back at the reset
+  const PD = [D.spot(262), top - 5], PR = -PI / 2;
+  let ph = PD, pr = PR, held = false;
+  if (hold[i] && live && t >= T.go) {
+    const up = io(seg(t, T.go, T.go + .25)), dt = drop[i];
+    if (dt != null && t >= dt) { const h0 = handOf(dt - .01), u = iC(seg(t, dt, dt + .3)); ph = [lerp(h0[0], PD[0], u), lerp(h0[1], PD[1], u)]; pr = lerp(-.3, PR, u); }
+    else { const hh = J.phone ? W2(n, [J.phone.x, J.phone.y]) : [hand[0], hand[1] - 10]; ph = [lerp(PD[0], hh[0], up), lerp(PD[1], hh[1], up)]; pr = lerp(PR, -.3, up); held = up > .5; }
+  } else if (hold[i] && !live && drop[i] == null) { const h0 = handOf(RS - .01), u = io(seg(t, RS, RS + .4)); ph = [lerp(h0[0], PD[0], u), lerp(h0[1], PD[1], u)]; pr = lerp(-.3, PR, u); }
+  if (i === 0 && live && t >= T.yBuzz && t < T.yBack) ph = [PD[0] + (t < T.yGrab ? Math.sin(t * 70) * 4 : 0), PD[1]];
+  // ---- behind the figure
+  if (i === 0) chatWin(ctx, WX, WY, WW, WH, { col: q.col, cnt: '0', red: live && t >= T.yFail });
+  if (i === 1) { const c = live ? sentB(t) : 0, flood = live ? seg(t, 5, T.bFail) : 0;
+    chatWin(ctx, WX + (flood > 0 && t < T.bFail ? Math.sin(t * 50) * 4 * flood : 0), WY, WW, WH, { col: q.col, cnt: String(c), red: c > 60 });
+    for (let k = 0; k < T.bRN; k++) { const a = T.bReply(k); if (!live || a >= T.bFail || t < a) continue;
+      const ex = q.x0 + 70 + hash(k * 3.7) * 380, ey = q.labBot + 300 + hash(k * 1.9) * 260, u = seg(t, a, a + .35);
+      msg(ctx, lerp(WX + 60, ex, u), lerp(WY + WH / 2, ey, u), z * (.5 + .1 * u), '#f2f4ff', (hash(k) - .5) * .4 * u); }
+  }
+  if (i === 2) { const who = live && t >= T.rFail, c = live ? likesR(t) : 0;
+    chatWin(ctx, WX, WY, WW, WH, { col: q.col, icon: who ? 'chat' : 'heart', cnt: who ? 'WHO?' : String(c), red: who, scale: who ? 1 + .06 * oBack(seg(t, T.rFail, T.rFail + .3)) : 1 }); }
+  if (i === 3) { const nd = live ? dotsD(t) : 0, c = live ? doneD(t) : 0;
+    chatWin(ctx, WX, WY, WW, WH + 18, { col: q.col, cnt: String(c), dots: 1, nd, glow: live ? tri(t, T.POWER, T.POWER + .8) : 0 }); }
+  if (!held) F.phone(ctx, ph[0], ph[1], pr, i === 0 && live && t >= T.yBuzz && t < T.yBack ? 1 : .3, { held: 1, s: z * .9 });
+  // ---- figure
+  if (i === 3 && t >= T.POWER - .1 && t < RS) o.face = 'h';
+  if ((i === 1 && live && t > T.bFail) || (i === 2 && live && t > T.rFail)) o.face = 's';
+  if (held) o.lit = 1;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (held) F.phone(ctx, ph[0], ph[1], pr, 1, { held: 1, s: z * .9 });
+  if (i === 0) {
+    if (live && t >= T.yBuzz && t < T.yGrab + .2) F.buzz(ctx, PD[0], PD[1] - 10, t, 1, z * .6);
+    F.bubble(ctx, q.x0 + 170, q.labBot + 70, 'JUST AN AD!', seg(t, T.yAd, T.yAd + 1.4), { size: 40, rot: -.05 });
+    F.bubble(ctx, q.x0 + 170, q.labBot + 70, 'ANY DAY NOW...', seg(t, T.yWait, T.yWait + 1.9), { size: 34, rot: -.05 });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'SO LONELY...', seg(t, T.yFail + .2, T.yFail + 2.4), { size: 38, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.yFail) cloud(ctx, hc[0] + 10, Math.max(hc[1] - 120, q.labBot + 150), z * .8, seg(t, T.yFail, T.yFail + .4), t);
+  }
+  if (i === 1) {
+    for (let k = 0; k < T.bN; k++) { const a = T.bSend(k), u = seg(t, a, a + .4); if (!live || a >= T.bFail || u <= 0 || u >= 1) continue;
+      msg(ctx, lerp(ph[0], WX + 40, u), lerp(ph[1], WY + WH / 2, u) - Math.sin(PI * u) * 40, z * .5, '#3fa9ff'); }
+    if (live && t > 4) F.sweat(ctx, hc, t, seg(t, 4, 7), 0, z);
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'HEY ALL!', seg(t, 1.6, 3.0), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'SO MANY!', seg(t, 6.0, 7.6), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 140, q.labBot + 70, 'HELP!', seg(t, T.bFail + .1, T.bFail + 2.2), { size: 50, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 2) {
+    for (let k = 0; k < T.rN; k++) { const a = T.rLike(k), u = seg(t, a, a + 1.0); if (!live || a + 1.0 > T.rFail || u <= 0 || u >= 1) continue;
+      const hx = lerp(ph[0] + 10, WX + 42, io(u)), hy = lerp(ph[1] - 30, WY + 75, io(u)) - Math.sin(PI * u) * 60;
+      heart(ctx, hx, hy, 12 * z * (.7 + .3 * oBack(seg(u, 0, .2))), 1 - seg(u, .85, 1)); }
+    F.bubble(ctx, q.x0 + 140, q.labBot + 70, 'LIKE!', seg(t, 1.6, 2.9), { size: 48, rot: -.05 });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'SO CLOSE!', seg(t, T.rClose, T.rClose + 1.6), { size: 44, rot: -.05 });
+    F.impact(ctx, WX + WW / 2, WY + WH / 2, t, T.rFail, '#ff3b4e', z * .8, .45, 10);
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'WAIT, WHAT?!', seg(t, T.rFail + .2, T.rFail + 2.4), { size: 38, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.rFail) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 3) {
+    wDays.forEach(d => { const u = seg(t, d, d + .45); if (live && u > 0 && u < 1) msg(ctx, lerp(ph[0], WX + 40, u), lerp(ph[1], WY + WH / 2, u) - Math.sin(PI * u) * 40, z * .5, '#b26bff');
+      const v = seg(t, d + .55, d + 1.0); if (live && v > 0 && v < 1) heart(ctx, lerp(WX + 60, ph[0] + 10, io(v)), lerp(WY + WH / 2, ph[1] - 20, io(v)) - Math.sin(PI * v) * 40, 12 * z, 1);
+      if (live && t > d + 1.0 && t < d + 1.9) F.tick(ctx, WX + WW - 30, WY + WH + 50, seg(t, d + 1.0, d + 1.9), z * .6); });
+    if (live && t > T.POWER) for (let k = 0; k < 6; k++) { const p = ((t - T.POWER) * .7 + k / 6) % 1; const hy = ph[1] + 20 - p * 160; if (hy < q.labBot + 60) continue; heart(ctx, ph[0] + 70 + (hash(k) - .5) * 100, hy, 11 * z, Math.sin(PI * p) * seg(t, T.POWER, T.POWER + .3)); }
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.yAd, .25, 6) : 0) + (i === 1 ? shk(t, T.bFail, .35, 9) : 0) + (i === 2 ? shk(t, T.rFail, .35, 9) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
