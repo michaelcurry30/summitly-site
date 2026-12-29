@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Learn To Code</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO LEARN TO CODE. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // buy all the courses: clicks BUY, course boxes fly from the shop window into a pile under the desk, SALE! / ONE MORE! / UMM..., the pile topples
+  yBox: k => 1.2 + k * .6, yN: 12, ySale: 2.0, yMore: 4.6, yUmm: 6.6, yFail: 8.6,
+  // huge app on day one: types, red error count climbs, MY APP!, ERROR?!, window explodes
+  bApp: 2.2, bErr: 5.6, bFail: 9.3,
+  // copy and paste it all: paste paste paste, EASY!, leans back, runs it, bugs crawl out, IT BROKE!
+  rPaste: k => 1.0 + k * .5, rN: 6, rEasy: 4.2, rRun: 7.0, rFail: 10.0,
+  // a little every day: short coding, green check, streak dot; POWER: an app pops out
+  day: k => 1.0 + k * 1.3, nDay: 9, extra: 13.3,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['BUY ALL|THE COURSES', 'HUGE APP|ON DAY ONE', 'COPY AND|PASTE IT ALL', 'A LITTLE|EVERY DAY'], s: 1.3,
+  hook: ['4 WAYS TO LEARN TO CODE.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['CODE A <i class="fp-hl">LITTLE</i>', '<i class="fp-hl">EVERY</i> DAY.'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> START TONIGHT · <b>TRACKER IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const W0 = [0, 'qType', { rate: 10 }];
+const tl = [null,
+  TL([W0, [T.go, 'qType', { rate: 30, face: 'h' }, .15], [T.bErr, 'qType', { rate: 40, face: 'd' }, .15], [T.bFail, 'qUp', {}, .08], [RS, 'qType', { rate: 10 }, .45]]),
+  null, null];
+{ const K = [W0];
+  for (let k = 0; k < T.yN; k++) { const c = T.yBox(k) - .3; K.push([c, 'qUp', {}, .08], [c + .2, 'qSlam', {}, .06], [c + .4, 'qType', { rate: 14, face: k < 7 ? 'h' : 'w' }, .12]); }
+  K.push([T.yFail, 'qPanicSit', {}, .08], [RS, 'qType', { rate: 10 }, .45]);
+  tl[0] = TL(K.filter(k => k[0] < T.yFail || k[1] !== 'qType' || k[0] === RS)); }
+{ const K = [W0];
+  for (let k = 0; k < T.rN; k++) { const c = T.rPaste(k); K.push([c, 'qUp', {}, .08], [c + .25, 'qSlam', {}, .06]); }
+  K.push([T.rEasy, 'qChin', { face: 'c' }, .2], [T.rRun - .3, 'qType', { rate: 8, face: 'c' }, .2], [T.rRun, 'qSlam', {}, .06], [T.rRun + .4, 'qChin', { face: 'c' }, .2], [T.rFail, 'qPanicSit', {}, .08], [RS, 'qType', { rate: 10 }, .45]);
+  tl[2] = TL(K); }
+{ const K = [W0];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'qType', { rate: 26, face: 'f' }, .12], [d + .7, 'qChin', { face: 'h' }, .15]); }
+  K.push([T.extra, 'qType', { rate: 26 }, .12], [T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qChin', { face: 'h' }, .3], [18.9, 'qPump', {}, .2], [20.0, 'qChin', { face: 'h' }, .3], [21.0, 'qPump', {}, .2], [RS, 'qType', { rate: 10 }, .4]);
+  tl[3] = TL(K); }
+const failT = [T.yFail, T.bFail, T.rFail];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const wDays = [...Array(T.nDay).keys()].map(T.day).concat([T.extra]);
+const doneD = t => wDays.filter(d => t >= d + .6).length;
+const dotsD = t => Math.min(9, [...Array(T.nDay).keys()].filter(k => t >= T.day(k) + .6).length);
+const yDone = t => [...Array(T.yN).keys()].filter(k => t >= T.yBox(k)).length;
+const errN = t => t < T.bApp ? 0 : Math.round(1 + 2 * (t - T.bApp) + 1.6 * (t - T.bApp) ** 2);
+const rPasted = t => [...Array(T.rN).keys()].filter(k => t >= T.rPaste(k) + .3).length;
+
+// ---- props
+function bars(ctx, x, y, n, col, w = 64) {          // code lines (n of 5)
+  const C = [col, '#2ed27a', '#ff9a3a', col, '#3fa9ff'];
+  for (let l = 0; l < Math.min(5, n); l++) { ctx.fillStyle = C[l]; F.rr(ctx, x + (l % 2 ? 10 : 0), y + l * 12, [w, w * .6, w * .8, w * .5, w * .7][l], 6, 3); ctx.fill(); } }
+function cart(ctx, x, y, zz, col) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-26, -20); ctx.lineTo(-16, -20); ctx.lineTo(-8, 10); ctx.lineTo(20, 10); ctx.lineTo(26, -10); ctx.lineTo(-12, -10); ctx.stroke();
+  ctx.fillStyle = col; [-4, 16].forEach(cx => { ctx.beginPath(); ctx.arc(cx, 20, 5, 0, TAU); ctx.fill(); }); ctx.restore(); }
+function bugShape(ctx, x, y, zz, rot, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.strokeStyle = '#2a1a1a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  for (let k = -1; k <= 1; k++) [-1, 1].forEach(sd => { const w = Math.sin(t * 30 + k * 2 + sd) * 4; ctx.beginPath(); ctx.moveTo(k * 8, 0); ctx.lineTo(k * 9 + w, sd * 16); ctx.stroke(); });
+  ctx.fillStyle = '#4dff6a'; ctx.beginPath(); ctx.ellipse(0, 0, 15, 10, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#1b5a2a'; ctx.beginPath(); ctx.arc(15, 0, 7, 0, TAU); ctx.fill(); ctx.restore(); }
+/* code window: o: {col, lines, mode: 'num'|'cart'|'err'|'ok'|'bug', cnt, red, dots, nd, glow, scale} */
+function codeWin(ctx, x, y, w, h, o = {}) {
+  ctx.save(); const e = o.scale || 1; ctx.translate(x + w / 2, y + h / 2); ctx.scale(e, e); ctx.translate(-w / 2, -h / 2);
+  if (o.glow > 0) { ctx.globalAlpha = o.glow; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; F.rr(ctx, -6, -6, w + 12, h + 12, 16); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = o.red ? '#ffe3e6' : '#f4f2ff'; F.rr(ctx, 0, 0, w, h, 12); ctx.fill();
+  ctx.fillStyle = o.col || '#3a4060'; F.rr(ctx, 0, 0, w, 26, [12, 12, 0, 0]); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; [0, 1, 2].forEach(k => { ctx.beginPath(); ctx.arc(16 + k * 16, 13, 5, 0, TAU); ctx.fill(); });
+  const cy = 26 + (h - 26) / 2 - (o.dots ? 8 : 0);
+  if (o.mode === 'cart') cart(ctx, 44, cy, 1.1, o.col); else bars(ctx, 14, cy - 28, o.lines || 0, o.col || '#3a4060');
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (o.mode === 'ok') { ctx.strokeStyle = '#2ed27a'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const cx = w - 44;
+    ctx.beginPath(); ctx.moveTo(cx - 18, cy); ctx.lineTo(cx - 5, cy + 13); ctx.lineTo(cx + 20, cy - 14); ctx.stroke(); }
+  else if (o.mode === 'bug') bugShape(ctx, w - 44, cy, 1.1, -.4, o.t || 0);
+  else { const big = (o.cnt || '').length > 2; ctx.fillStyle = o.red ? '#ff3b4e' : '#12131c'; ctx.font = `800 ${big ? 42 : 52}px BS`; ctx.fillText(o.cnt, w - 46, cy + 3);
+    if (o.mode === 'err' && o.cnt !== '0') { ctx.fillStyle = '#ff3b4e'; ctx.beginPath(); ctx.arc(w - 98, cy - 28, 11, 0, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 18px BS'; ctx.fillText('!', w - 98, cy - 27); } }
+  if (o.dots) for (let k = 0; k < 9; k++) { ctx.fillStyle = k < o.nd ? '#2ed27a' : '#d8dcf0'; ctx.beginPath(); ctx.arc(22 + k * (w - 44) / 8, h - 14, 6 + 2 * (k < o.nd ? 1 : 0), 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function box(ctx, x, y, zz, rot, col) {            // course box, centre
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = col; F.rr(ctx, -30, -24, 60, 48, 4); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-30, -24, 60, 10);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-6, -24, 12, 48); ctx.restore(); }
+const BOXC = ['#ffd23f', '#ff9a3a', '#3fa9ff', '#ff5c8a', '#2ed27a', '#b26bff'];
+function smoke(ctx, x, y, t, k, zz = 1) { if (k <= 0) return; ctx.save();
+  for (let j = 0; j < 5; j++) { const p = (t * .5 + j / 5) % 1; ctx.globalAlpha = clamp(k) * .55 * Math.sin(PI * p); ctx.fillStyle = '#8a8fa8';
+    ctx.beginPath(); ctx.arc(x + Math.sin(p * 5 + j) * 18 * zz, y - p * 120 * zz, (14 + 22 * p) * zz, 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function appIcon(ctx, x, y, zz, k, col) {          // finished app, standing on (x, y) bottom-centre
+  if (k <= 0) return; const e = oBack(clamp(k), 2.2); ctx.save(); ctx.translate(x, y); ctx.scale(zz * e, zz * e);
+  ctx.fillStyle = col; F.rr(ctx, -40, -84, 80, 84, 20); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.18)'; F.rr(ctx, -40, -84, 80, 40, [20, 20, 0, 0]); ctx.fill();
+  F.sparkle(ctx, 0, -42, 24, '#ffffff', 1); ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), live = t < RS;
+  const o = { seed: i * .7 };
+  const D = F.desk(ctx, q, q.fx, q.fl, s), top = D.top;
+  F.laptopGlow(ctx, q, q.fx, q.fl, s, i === 1 && live && t > T.bFail ? 0 : 1);
+  const WX = q.x0 + 300, WY = q.labBot + 26, WW = 180, WH = 120;
+  const n = S.ninja.pose(t, { J, x: q.fx, y: q.fl, s, fx: 1 });
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  // box slots under the desk: 3 columns x 4 rows
+  const bSlot = k => [D.spot(150) + (k % 3) * 46 * z * .8 + (hash(k) - .5) * 6, q.fl - 20 * z * .8 - Math.floor(k / 3) * 46 * z * .8];
+  // ---- behind the figure
+  if (i === 0) {
+    const c = live ? yDone(t) : 0;
+    codeWin(ctx, WX, WY, WW, WH, { col: q.col, mode: 'cart', cnt: String(c), red: live && t > T.yFail });
+    const fall = live ? seg(t, T.yFail, T.yFail + .5) : 0;
+    if (live) for (let k = 0; k < T.yN; k++) { const a = T.yBox(k); if (t < a + .45) continue; let [bx, by] = bSlot(k);
+      if (fall > 0) { const u = iC(fall), row = Math.floor(k / 3); bx += u * (-60 - row * 70 + (k % 3) * 30) * z * .5; by = lerp(by, q.fl - 20 * z * .8, u) - Math.sin(PI * u) * 30 * row; }
+      box(ctx, bx, by, z * .8, fall * (hash(k * 3) - .5) * 2, BOXC[k % 6]); }
+  }
+  if (i === 1) {
+    const boom = live ? seg(t, T.bFail, T.bFail + .5) : 0, e = live ? errN(t) : 0, jit = live && t > T.bErr && t < T.bFail ? Math.sin(t * 50) * 4 : 0;
+    if (boom <= 0) codeWin(ctx, WX + jit, WY, WW, WH, { col: q.col, mode: 'err', cnt: e > 999 ? '999+' : String(e), red: e > 20, lines: live && t > T.go ? 5 : 1, scale: 1 + (e > 20 ? Math.min(.2, e / 1500) : 0) });
+    else { const u = oC(boom); for (let k = 0; k < 4; k++) { const sx = k % 2 ? 1 : -1, sy = k > 1 ? 1 : -1;
+        ctx.save(); ctx.globalAlpha = 1 - seg(t, T.bFail + .3, T.bFail + .8); ctx.translate(WX + WW / 2 + sx * 120 * u, WY + WH / 2 + sy * 40 * u + 160 * u * u); ctx.rotate(sx * sy * u * 1.5);
+        ctx.fillStyle = '#ffe3e6'; ctx.fillRect(-WW / 4, -WH / 4, WW / 2, WH / 2); ctx.restore(); }
+      smoke(ctx, D.spot(175), top - 60, t, 1, z * .8); }
+  }
+  if (i === 2) {
+    const np = live ? rPasted(t) : 0, bug = live && t >= T.rFail;
+    codeWin(ctx, WX + (bug ? Math.sin(t * 60) * 4 : 0), WY, WW, WH, { col: q.col, lines: np, mode: bug ? 'bug' : (live && t > T.rEasy - .2 ? 'ok' : 'num'), cnt: String(np), red: bug, t });
+  }
+  if (i === 3) {
+    const nd = live ? dotsD(t) : 0, c = live ? doneD(t) : 0, d = wDays.find(d => t >= d && t < d + .6);
+    codeWin(ctx, WX, WY, WW, WH + 18, { col: q.col, dots: 1, nd, lines: live && d != null ? Math.floor(seg(t, d, d + .5) * 5.9) : (c ? 5 : 0), mode: live && d == null && c > 0 ? 'ok' : 'num', cnt: String(c), glow: live ? tri(t, T.POWER, T.POWER + .8) : 0 });
+  }
+  // ---- figure
+  if (i === 3 && t >= T.POWER - .1 && t < RS) o.face = 'h';
+  if (i === 1 && live && t > T.bFail) o.face = 's';
+  if (i === 0 && live && t > T.yFail) o.face = 's';
+  if (i === 2 && live && t > T.rEasy && t < T.rFail) o.face = 'c';
+  if (i === 2 && live && t > T.rFail) o.face = 's';
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    for (let k = 0; k < T.yN; k++) { const a = T.yBox(k), u = seg(t, a, a + .45); if (!live || u <= 0 || u >= 1) continue; const [ex, ey] = bSlot(k);
+      box(ctx, lerp(WX + 60, ex, u), lerp(WY + WH / 2, ey, u) - Math.sin(PI * u) * 50, z * lerp(.5, .8, u), u * 3, BOXC[k % 6]); }
+    F.bubble(ctx, q.x0 + 140, q.labBot + 70, 'SALE!', seg(t, T.ySale, T.ySale + 1.4), { size: 48, rot: -.05, bg: '#ffd23f' });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'ONE MORE!', seg(t, T.yMore, T.yMore + 1.5), { size: 42, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'UMM...', seg(t, T.yUmm, T.yUmm + 1.6), { size: 46, rot: -.05 });
+    F.impact(ctx, D.spot(190), q.fl - 40, t, T.yFail + .45, '#ffd23f', z * .8, .4, 10);
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'TOO MANY!', seg(t, T.yFail + .1, T.yFail + 2.2), { size: 42, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.yFail) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 1) {
+    if (live && t > T.go && t < T.bFail) F.sweat(ctx, hc, t, seg(t, 4.5, 7), 0, z);
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'MY APP!', seg(t, T.bApp, T.bApp + 1.5), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'ERROR?!', seg(t, T.bErr, T.bErr + 1.6), { size: 46, rot: -.05 });
+    F.impact(ctx, WX + WW / 2, WY + WH / 2, t, T.bFail, '#ffb030', z * .8, .45, 10);
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'BOOM!', seg(t, T.bFail + .05, T.bFail + 2), { size: 54, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+  }
+  if (i === 2) {
+    for (let k = 0; k < T.rN; k++) F.impact(ctx, hand[0], hand[1], t, T.rPaste(k) + .3, '#ffffff', z * .5, .25, 6);
+    F.impact(ctx, hand[0], hand[1], t, T.rRun + .14, '#ffffff', z * .5, .25, 6);
+    F.bubble(ctx, q.x0 + 140, q.labBot + 70, 'PASTE!', seg(t, 1.3, 2.6), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 140, q.labBot + 70, 'EASY!', seg(t, T.rEasy + .1, T.rEasy + 1.6), { size: 48, rot: -.05 });
+    if (live && t >= T.rFail) for (let k = 0; k < 6; k++) { const u = seg(t, T.rFail + k * .25, T.rFail + k * .25 + 2.4); if (u <= 0) continue;
+      const sx = WX + 20 + k * 28, sy = WY + WH - 10, ex = q.x0 + 120 + hash(k * 4) * 300, ey = top - 6;
+      const bx = u < .35 ? lerp(sx, sx - 20 + k * 6, u / .35) : lerp(sx - 20 + k * 6, ex, (u - .35) / .65), by = u < .35 ? lerp(sy, ey, u / .35) : ey;
+      bugShape(ctx, bx + (u >= 1 ? Math.sin(t * 4 + k) * 20 : 0), by - 8, z * .6, u < .35 ? PI / 2 : (ex > bx ? 0 : PI), t + k); }
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'IT BROKE!', seg(t, T.rFail + .1, T.rFail + 2.2), { size: 42, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.rFail) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 3) {
+    wDays.forEach(d => { if (live && t > d + .6 && t < d + 1.5) F.tick(ctx, WX + WW - 30, WY + WH + 50, seg(t, d + .6, d + 1.5), z * .6); });
+    const sx = D.spot(270);
+    appIcon(ctx, sx - 22, top, z * .62, live ? seg(t, T.POWER, T.POWER + .4) : 0, q.col);
+    if (live && t > T.POWER) for (let j = 0; j < 3; j++) F.sparkle(ctx, sx - 70 + j * 45, top - 120 - 10 * Math.sin(t * 6 + j), 13, '#ffd23f', tri((t * 1.3 + j / 3) % 1, 0, 1));
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.yFail + .45, .35, 9) : 0) + (i === 1 ? shk(t, T.bFail, .45, 11) : 0) + (i === 2 ? shk(t, T.rFail, .3, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
