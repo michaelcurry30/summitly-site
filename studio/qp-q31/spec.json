@@ -1,0 +1,22 @@
+{
+ "hook": "Ten minutes a day is enough",
+ "scenes": [
+  {
+   "id": "small-habits-compound"
+  },
+  {
+   "id": "noise-vs-focus"
+  },
+  {
+   "id": "confidence-vs-ego"
+  },
+  {
+   "id": "consume-vs-create"
+  }
+ ],
+ "closing": "Start small. Stay with it.",
+ "music_seed": 34,
+ "key": "A minor",
+ "cta": "get the habit planner \u00b7 link in bio",
+ "watermark": "Quiet Progress"
+}
