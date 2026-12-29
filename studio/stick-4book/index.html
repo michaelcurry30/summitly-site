@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>4 Ways To Write A Book</title>
+<script src="kit/stick.js"></script>
+<script src="kit/fourpanel.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+// "4 WAYS TO WRITE A BOOK. ONLY 1 WORKS." — FOURPANEL_BIBLE.md format, no VO, loops.
+const S = Stick, F = FourPanel, { seg, oC, iC, io, oBack, lerp, clamp, tri, hash } = S;
+const PI = Math.PI, TAU = 2 * PI;
+const T = {
+  dur: 22.3, go: 1.0, POWER: 15.0,
+  // tell everyone: scrolls + posts, hearts, MY BOOK! / BESTSELLER! / SO FAMOUS!, then sees 0 pages -> panic
+  yBook: 2.0, yBest: 4.4, yFame: 6.4, yFail: 8.6,
+  // all in one night: types super fast, pages fly, NO SLEEP!, FASTER!, nods off, asleep on the desk
+  bPage: k => 1.2 + k * .35, bN: 23, bNo: 3.0, bFast: 5.6, bNod: 8.2, bFail: 9.3,
+  // rewrite page one: types a few lines, hits delete, page balls into the bin, UGH!, NOT PERFECT!, still page 1
+  rCyc: k => 1.0 + k * 1.0, rN: 9, rUgh: 4.95, rPerf: 6.95, rFail: 10.0,
+  // a page every day: short typing, one page onto a neat stack, streak dot; POWER: the stack becomes a book
+  day: k => 1.0 + k * 1.3, nDay: 9, extra: 13.3,
+  stamps: [15.94, 16.41, 16.88, 17.34], hookOut: 17.55, les0: 17.81, cta: 19.4, lesOut: 21.55, reset: 21.57, hookIn: 21.8,
+};
+const FP = F.create({
+  labels: ['TELL|EVERYONE', 'ALL IN|ONE NIGHT', 'REWRITE|PAGE ONE', 'A PAGE|EVERY DAY'], s: 1.3,
+  hook: ['4 WAYS TO WRITE A BOOK.', '<i class="fp-hl" style="font-style:normal">ONLY 1</i> WORKS.'], hookMax: [84, 100],
+  lesson: ['A PAGE A <i class="fp-hl">DAY</i>', 'WRITES THE <i class="fp-hl">BOOK.</i>'], lessonMax: [100, 100], T,
+  cta: '<i class="em" style="font-style:normal">📒</i> GO GET YOUR PLANNER · <b>LINK IN BIO</b>',
+});
+const Q = FP.Q, s = FP.s, z = s / .8, RS = T.reset;
+const TL = S.ninja.timeline, W2 = (n, p) => S.ninja.toWorld(n, p), resetK = FP.resetK, shk = F.shk;
+const W0 = [0, 'qType', { rate: 10 }];
+const tl = [
+  TL([W0, [T.go, 'qScroll', { d0: 0, rate: .01, face: 'h' }, .25], [T.yFail, 'qPanicSit', {}, .08], [RS, 'qType', { rate: 10 }, .45]]),
+  TL([W0, [T.go, 'qType', { rate: 34, face: 'f' }, .15], [5.0, 'qType', { rate: 42, face: 'd' }, .15], [T.bNod, 'qNod', { per: .7 }, .2], [T.bFail, 'qSleep', {}, .3], [RS, 'qType', { rate: 10 }, .45]]),
+  null, null,
+];
+{ const K = [W0];
+  for (let k = 0; k < T.rN; k++) { const c = T.rCyc(k); K.push([c, 'qType', { rate: 24, face: k < 4 ? 'f' : 'd' }, .12], [c + .62, 'qUp', {}, .08], [c + .8, 'qSlam', {}, .06]); }
+  K.push([T.rFail, 'qPanicSit', {}, .1], [RS, 'qType', { rate: 10 }, .45]);
+  tl[2] = TL(K); }
+{ const K = [W0];
+  for (let k = 0; k < T.nDay; k++) { const d = T.day(k); K.push([d, 'qType', { rate: 26, face: 'f' }, .12], [d + .7, 'qChin', { face: 'h' }, .15]); }
+  K.push([T.extra, 'qType', { rate: 26 }, .12], [T.POWER - .1, 'qUp', {}, .12], [15.6, 'qPump', {}, .15], [17.4, 'qChin', { face: 'h' }, .3], [18.9, 'qPump', {}, .2], [20.0, 'qChin', { face: 'h' }, .3], [21.0, 'qPump', {}, .2], [RS, 'qType', { rate: 10 }, .4]);
+  tl[3] = TL(K); }
+const failT = [T.yFail, T.bFail, T.rFail];
+const glowOf = (i, t) => FP.glow(i, t, { fail: failT[i], power: T.POWER, build: [2, 13] });
+const wDays = [...Array(T.nDay).keys()].map(T.day).concat([T.extra]);       // purple writing moments (10 pages)
+const doneD = t => wDays.filter(d => t >= d + .55).length;                 // pages written (purple)
+const dotsD = t => Math.min(9, [...Array(T.nDay).keys()].filter(k => t >= T.day(k) + .6).length);
+const bDone = t => [...Array(T.bN).keys()].filter(k => t >= T.bPage(k) && T.bPage(k) < T.bFail).length;
+const rHit = k => T.rCyc(k) + .94;
+
+// ---- props
+function docIcon(ctx, x, y, zz, lines, col) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz);
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-22, -28); ctx.lineTo(10, -28); ctx.lineTo(22, -16); ctx.lineTo(22, 28); ctx.lineTo(-22, 28); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = col; for (let l = 0; l < Math.min(4, lines); l++) ctx.fillRect(-14, -14 + l * 11, l === 3 ? 18 : 28, 4);
+  ctx.restore(); }
+/* manuscript window: x, y top-left; count string; o: {col, red, dots, nd, lines, glow, scale} */
+function docWin(ctx, x, y, w, h, cnt, o = {}) {
+  ctx.save(); const e = o.scale || 1; ctx.translate(x + w / 2, y + h / 2); ctx.scale(e, e); ctx.translate(-w / 2, -h / 2);
+  if (o.glow > 0) { ctx.globalAlpha = o.glow; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; F.rr(ctx, -6, -6, w + 12, h + 12, 16); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = o.red ? '#ffe3e6' : '#f4f2ff'; F.rr(ctx, 0, 0, w, h, 12); ctx.fill();
+  ctx.fillStyle = o.col || '#3a4060'; F.rr(ctx, 0, 0, w, 26, [12, 12, 0, 0]); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; [0, 1, 2].forEach(k => { ctx.beginPath(); ctx.arc(16 + k * 16, 13, 5, 0, TAU); ctx.fill(); });
+  const cy = 26 + (h - 26) / 2 - (o.dots ? 8 : 0);
+  docIcon(ctx, 42, cy, .95, o.lines || 0, o.col || '#3a4060');
+  ctx.fillStyle = o.red ? '#ff3b4e' : '#12131c'; ctx.font = '800 52px BS'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(cnt, w - 54, cy + 3);
+  if (o.dots) for (let k = 0; k < 9; k++) { ctx.fillStyle = k < o.nd ? '#2ed27a' : '#d8dcf0'; ctx.beginPath(); ctx.arc(22 + k * (w - 44) / 8, h - 14, 6 + 2 * (k < o.nd ? 1 : 0), 0, TAU); ctx.fill(); }
+  ctx.restore(); }
+function sheet(ctx, x, y, zz, rot) {           // flying / stacked written page
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(zz, zz);
+  ctx.fillStyle = '#ffffff'; F.rr(ctx, -26, -34, 52, 68, 3); ctx.fill(); ctx.fillStyle = '#b9b4d6';
+  for (let l = 0; l < 5; l++) ctx.fillRect(-18, -24 + l * 11, l === 4 ? 20 : 36, 4);
+  ctx.restore(); }
+function flatPage(ctx, x, y, zz, col = '#ffffff') { ctx.fillStyle = col; F.rr(ctx, x - 40 * zz, y - 5 * zz, 80 * zz, 5 * zz, 1.5 * zz); ctx.fill(); }
+function heart(ctx, x, y, r, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.fillStyle = '#ff5c8a'; ctx.translate(x, y); ctx.scale(r / 10, r / 10);
+  ctx.beginPath(); ctx.moveTo(0, 8); for (let k = 0; k <= 24; k++) { const a2 = k / 24 * TAU, hx = 16 * Math.sin(a2) ** 3, hy = -(13 * Math.cos(a2) - 5 * Math.cos(2 * a2) - 2 * Math.cos(3 * a2) - Math.cos(4 * a2)); ctx.lineTo(hx * .6, hy * .6); }
+  ctx.closePath(); ctx.fill(); ctx.restore(); }
+function trashCan(ctx, x, y, zz) { ctx.save(); ctx.translate(x, y); ctx.scale(zz, zz); ctx.fillStyle = '#3a4a7a'; ctx.beginPath(); ctx.moveTo(-42, -100); ctx.lineTo(42, -100); ctx.lineTo(32, 0); ctx.lineTo(-32, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; [-14, 6].forEach(k => ctx.fillRect(k, -86, 8, 74)); ctx.fillStyle = '#8a90b0'; F.rr(ctx, -48, -108, 96, 12, 5); ctx.fill(); ctx.restore(); }
+// paper-ball heap on and around the bin (slot k): world offsets from the bin rim centre, in units of zz
+const HEAP = [[-22, 6], [18, 8], [0, -10], [-34, -22], [30, -20], [-8, -40], [22, -46], [-60, 70], [44, 70], [-30, -64], [10, -78]];
+function book(ctx, x, y, zz, k, col) {          // closed book standing on (x, y) bottom-centre
+  if (k <= 0) return; const e = oBack(clamp(k), 2.2); ctx.save(); ctx.translate(x, y); ctx.scale(zz * e, zz * e);
+  ctx.fillStyle = '#ffffff'; F.rr(ctx, -40, -74, 84, 74, 4); ctx.fill();
+  ctx.fillStyle = col; F.rr(ctx, -44, -78, 84, 78, 6); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-44, -78, 12, 78);
+  ctx.fillStyle = '#ffffff'; F.rr(ctx, -20, -60, 50, 8, 3); ctx.fill(); F.rr(ctx, -20, -46, 36, 6, 3); ctx.fill();
+  F.sparkle(ctx, 6, -22, 12, '#ffd23f', 1);
+  ctx.restore(); }
+
+function draw(ctx, i, t, q) {
+  const Gl = glowOf(i, t), J = tl[i](t), r = resetK(t), live = t < RS;
+  const o = { seed: i * .7 };
+  const D = F.desk(ctx, q, q.fx, q.fl, s), top = D.top;
+  F.laptopGlow(ctx, q, q.fx, q.fl, s, i === 0 ? .4 : (i === 1 && live && t > T.bFail ? .4 : 1));
+  const WX = q.x0 + 300, WY = q.labBot + 26, WW = 180, WH = 120;
+  const n = S.ninja.pose(t, { J, x: q.fx, y: q.fl, s, fx: 1 });
+  const sk = S.ninja.skel(n), hand = W2(n, sk.armF[2]), hc = W2(n, sk.hc);
+  // ---- behind the figure
+  if (i === 0) {
+    const bad = live && t >= T.yFail;
+    docWin(ctx, WX, WY, WW, WH, '0', { col: q.col, red: bad, scale: 1 + (bad ? .06 * tri((t * 2) % 1, 0, .25) : 0) });
+    // the phone falls from the hand onto the desk at the fail
+    if (live && t >= T.yFail) { const n0 = S.ninja.pose(T.yFail - .01, { J: tl[0](T.yFail - .01), x: q.fx, y: q.fl, s, fx: 1 }), J0 = tl[0](T.yFail - .01);
+      const p0 = W2(n0, [J0.phone.x, J0.phone.y]), u = iC(seg(t, T.yFail, T.yFail + .3)), ex = D.spot(250), ey = top - 6;
+      ctx.save(); ctx.translate(lerp(p0[0], ex, u), lerp(p0[1], ey, u)); ctx.rotate(lerp(-.3, -PI / 2, u)); F.phone(ctx, 0, 0, 0, .3, { held: 1, s: z * .9 }); ctx.restore(); }
+  }
+  if (i === 1) {
+    const c = live ? bDone(t) : 0, ty = live && t > T.go && t < T.bFail;
+    docWin(ctx, WX + (ty ? Math.sin(t * 50) * 3 * seg(t, 4, 7) : 0), WY, WW, WH, String(c), { col: q.col, lines: ty ? Math.floor((t * 8) % 5) : 0 });
+    if (live) for (let k = 0; k < T.bN; k++) { const a = T.bPage(k); if (a >= T.bFail || t < a + .45) continue; const onDesk = k < 10;
+      if (onDesk) flatPage(ctx, D.spot(270) + (hash(k) - .5) * 26, top - k * 6 * z * .7, z * .7);
+      else sheet(ctx, q.x0 + 300 + ((k - 10) * 53) % 170, q.fl - 14, z * .55, PI / 2 + (hash(k * 2) - .5) * .6); }
+  }
+  if (i === 2) {
+    trashCan(ctx, q.x0 + 420, q.fl, z * .75);
+    const k = [...Array(T.rN).keys()].find(k => t >= T.rCyc(k) && t < T.rCyc(k + 1)), typing = live && k != null && t < rHit(k);
+    const lines = typing ? Math.floor(seg(t, T.rCyc(k) + .1, T.rCyc(k) + .7) * 4) : 0;
+    docWin(ctx, WX, WY, WW, WH, '1', { col: q.col, lines, red: live && t > T.rFail });
+  }
+  if (i === 3) {
+    const nd = live ? dotsD(t) : 0, c = live ? doneD(t) : 0, d = wDays.find(d => t >= d && t < d + .6);
+    docWin(ctx, WX, WY, WW, WH + 18, String(c), { col: q.col, dots: 1, nd, lines: live && d != null ? Math.floor(seg(t, d, d + .5) * 4.9) : 0, glow: live ? tri(t, T.POWER, T.POWER + .8) : 0 });
+    const bk = live ? seg(t, T.POWER, T.POWER + .4) : 0, sx = D.spot(270);
+    if (bk < .5) for (let k = 0; k < c && k < 10; k++) { if (live && t < wDays[k] + 1.0) continue; flatPage(ctx, sx + (hash(k * 5) - .5) * 4, top - k * 6 * z * .7, z * .7); }
+    book(ctx, sx - 22, top, z * .62, bk, q.col);
+  }
+  // ---- figure
+  if (i === 3 && t >= T.POWER - .1 && t < RS) o.face = 'h';
+  if (i === 0 && live && t > T.yFail) o.face = 's';
+  if (i === 0 && live && t > T.go && t < T.yFail) o.lit = 1;
+  F.neon(ctx, n, q, Gl, o);
+  // ---- in front
+  if (i === 0) {
+    const ph = J.phone ? W2(n, [J.phone.x, J.phone.y]) : [hand[0], hand[1] - 10];
+    if (live && t > T.go - .2 && t < T.yFail) F.phone(ctx, ph[0], ph[1], -.3, 1, { held: 1, s: z * .9 });
+    if (live) for (let k = 0; k < 15; k++) { const a = 1.3 + k * .5, u = seg(t, a, a + 1.1); if (a + 1.1 > T.yFail || u <= 0 || u >= 1) continue;
+      heart(ctx, ph[0] + 80 + (hash(k) - .5) * 40 + Math.sin(u * 6 + k) * 10, ph[1] - 30 - u * 150, 13 * z * (.7 + .3 * oBack(seg(u, 0, .2))), 1 - seg(u, .6, 1)); }
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'MY BOOK!', seg(t, T.yBook, T.yBook + 1.5), { size: 46, rot: -.05 });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'BESTSELLER!', seg(t, T.yBest, T.yBest + 1.6), { size: 40, rot: -.05 });
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'SO FAMOUS!', seg(t, T.yFame, T.yFame + 1.5), { size: 42, rot: -.05 });
+    F.impact(ctx, WX + WW / 2, WY + WH / 2, t, T.yFail, '#ff3b4e', z * .8, .45, 10);
+    F.bubble(ctx, q.x0 + 170, q.labBot + 70, 'ZERO PAGES?!', seg(t, T.yFail + .1, T.yFail + 2.2), { size: 38, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    if (live && t > T.yFail) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 1) {
+    for (let k = 0; k < T.bN; k++) { const a = T.bPage(k), u = seg(t, a, a + .45); if (!live || a >= T.bFail || u <= 0 || u >= 1) continue; const onDesk = k < 10;
+      const ex = onDesk ? D.spot(270) : q.x0 + 300 + ((k - 10) * 53) % 170, ey = onDesk ? top - k * 6 * z * .7 - 20 : q.fl - 14;
+      sheet(ctx, lerp(WX + 40, ex, u), lerp(WY + WH / 2, ey, u) - Math.sin(PI * u) * 40, z * .55, u * 4); }
+    if (live && t > T.go && t < T.bFail) F.sweat(ctx, hc, t, seg(t, 3.5, 6), 0, z);
+    F.bubble(ctx, q.x0 + 160, q.labBot + 70, 'NO SLEEP!', seg(t, T.bNo, T.bNo + 1.5), { size: 44, rot: -.05 });
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'FASTER!', seg(t, T.bFast, T.bFast + 1.4), { size: 46, rot: -.05 });
+    if (live && t > T.bFail + .2) F.zzz(ctx, hc[0] + 20, hc[1] - 40, t, 1, z);
+  }
+  if (i === 2) {
+    const bx = q.x0 + 420, by = q.fl - 100 * .75 * z, zb = z * .75;
+    if (live) for (let k = 0; k < T.rN; k++) { const h = rHit(k), u = seg(t, h, h + .5); if (t < h) continue;
+      const sl = HEAP[k], ex = bx + sl[0] * zb, ey = by + sl[1] * zb;
+      if (u < 1) F.paper(ctx, lerp(WX + 60, ex, u), lerp(WY + WH / 2, ey, u) - Math.sin(PI * u) * 60, z * .8, u * 5, seg(u, 0, .3));
+      else F.paper(ctx, ex, ey, z * .8, k * 1.3, 1); }
+    F.bubble(ctx, q.x0 + 150, q.labBot + 70, 'UGH!', seg(t, T.rUgh, T.rUgh + 1.2), { size: 48, rot: -.05 });
+    F.bubble(ctx, q.x0 + 170, q.labBot + 70, 'NOT PERFECT!', seg(t, T.rPerf, T.rPerf + 1.6), { size: 38, rot: -.05 });
+    F.bubble(ctx, q.x0 + 170, q.labBot + 70, 'STILL PAGE 1!', seg(t, T.rFail, T.rFail + 2.2), { size: 36, rot: -.05, bg: '#ff3b4e', col: '#ffffff' });
+    for (let k = 0; k < T.rN; k++) F.impact(ctx, hand[0], hand[1], t, rHit(k), '#ffffff', z * .5, .25, 6);
+    if (live && t > T.rFail) F.sweat(ctx, hc, t, 1, 0, z);
+  }
+  if (i === 3) {
+    const sx = D.spot(270);
+    wDays.forEach((d, k) => { const u = seg(t, d + .55, d + 1.0); if (!live || u <= 0 || u >= 1) return;
+      sheet(ctx, lerp(WX + 40, sx, u), lerp(WY + WH / 2, top - k * 6 * z * .7 - 10, u) - Math.sin(PI * u) * 40, z * lerp(.55, .45, u), lerp(0, PI / 2, u)); });
+    wDays.forEach(d => { if (live && t > d + 1.0 && t < d + 1.9) F.tick(ctx, sx, top - 90, seg(t, d + 1.0, d + 1.9), z * .6); });
+    if (live && t > T.POWER) for (let j = 0; j < 3; j++) F.sparkle(ctx, sx - 50 + j * 50, top - 110 - 10 * Math.sin(t * 6 + j), 13, '#ffd23f', tri((t * 1.3 + j / 3) % 1, 0, 1));
+    F.power(ctx, q, n.x + 60, q.fl, t, T.POWER, RS, z);
+  }
+}
+function seek(t) {
+  FP.frame(t, {
+    glow: glowOf, draw,
+    shake: (i, t) => (i === 0 ? shk(t, T.yFail, .4, 9) : 0) + (i === 1 ? shk(t, T.bFail, .25, 6) : 0) + (i === 2 ? shk(t, T.rFail, .3, 8) : 0) + (i === 3 ? shk(t, T.POWER, .3, 9) : 0),
+    flash: (i, t) => i === 3 ? tri(t, T.POWER, T.POWER + .5) : 0,
+  });
+}
+S.boot({ duration: T.dur, fps: 30, seek, ready: FP.ready });
+</script></body></html>
