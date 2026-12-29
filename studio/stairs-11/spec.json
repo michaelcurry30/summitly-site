@@ -1,0 +1,26 @@
+{
+ "name": "stairs-11",
+ "hook": "DISCIPLINE vs DISTRACTION",
+ "sub": "PART 3",
+ "items": [
+  {
+   "k": "tv",
+   "label": "AUTOPLAY ON"
+  },
+  {
+   "k": "candy",
+   "label": "MIDNIGHT SNACK"
+  },
+  {
+   "k": "later",
+   "label": "MAYBE TOMORROW"
+  },
+  {
+   "k": "notif",
+   "label": "PING PING PING"
+  }
+ ],
+ "lesson1": "Every distraction is a choice.",
+ "lesson2": "Choose the next step.",
+ "cta": "track your habits · link in bio"
+}

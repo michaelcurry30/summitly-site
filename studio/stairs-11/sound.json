@@ -1,0 +1,8 @@
+{"voice":"af_heart","speed":1.08,"vo":[],
+ "sfx":[{"t":0.0,"name":"whoosh_short","gain":-14},
+  {"t":0.8,"name":"whoosh_short","gain":-12},{"t":1.45,"name":"land","gain":-12},{"t":2.5,"name":"impact_soft","gain":-10},{"t":2.55,"name":"fall","gain":-14},
+  {"t":3.7,"name":"whoosh_short","gain":-12},{"t":4.35,"name":"land","gain":-12},{"t":5.4,"name":"impact_soft","gain":-10},{"t":5.45,"name":"fall","gain":-14},
+  {"t":6.5,"name":"whoosh_short","gain":-12},{"t":7.15,"name":"land","gain":-12},{"t":8.2,"name":"impact_soft","gain":-10},{"t":8.25,"name":"fall","gain":-14},
+  {"t":9.3,"name":"whoosh_short","gain":-12},{"t":9.95,"name":"land","gain":-12},{"t":11.0,"name":"impact_soft","gain":-10},{"t":11.05,"name":"fall","gain":-14},
+  {"t":14.55,"name":"impact_hard","gain":-9},{"t":14.7,"name":"fall","gain":-11},{"t":15.2,"name":"swell","gain":-10},{"t":16.5,"name":"chime_up","gain":-8},{"t":17.9,"name":"soft_chime","gain":-12}],
+ "music":{"mood":"calm","bpm":92,"key":"A minor","gain":-6}}

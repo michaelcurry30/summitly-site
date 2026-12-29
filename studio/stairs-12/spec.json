@@ -1,0 +1,26 @@
+{
+ "name": "stairs-12",
+ "hook": "HOW TO ACTUALLY CHANGE",
+ "sub": "ONE STEP AT A TIME",
+ "items": [
+  {
+   "k": "couch",
+   "label": "LAZY DAY"
+  },
+  {
+   "k": "game",
+   "label": "ONE MORE LEVEL"
+  },
+  {
+   "k": "food",
+   "label": "TAKEOUT AGAIN"
+  },
+  {
+   "k": "snooze",
+   "label": "HIT SNOOZE"
+  }
+ ],
+ "lesson1": "Progress beats perfection.",
+ "lesson2": "Just don't stop climbing.",
+ "cta": "small steps add up · planner in bio"
+}

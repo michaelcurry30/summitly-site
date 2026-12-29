@@ -7,3 +7,6 @@ stairs-06 | DISCIPLINE vs DISTRACTION | candy phone later shop
 stairs-07 | WHAT KEEPS YOU STUCK | snooze soda tv later
 stairs-08 | THE 1% CLIMB | game notif food monday
 stairs-09 | WHY YOU KEEP QUITTING | snooze soda couch notif
+stairs-10 | BEFORE THE NEW YEAR | monday phone shop soda
+stairs-11 | DISCIPLINE vs DISTRACTION | tv candy later notif
+stairs-12 | HOW TO ACTUALLY CHANGE | couch game food snooze

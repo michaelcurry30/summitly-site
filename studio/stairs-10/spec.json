@@ -1,0 +1,26 @@
+{
+ "name": "stairs-10",
+ "hook": "BEFORE THE NEW YEAR",
+ "sub": "START THE CLIMB NOW",
+ "items": [
+  {
+   "k": "monday",
+   "label": "WAIT FOR JANUARY"
+  },
+  {
+   "k": "phone",
+   "label": "JUST ONE SCROLL"
+  },
+  {
+   "k": "shop",
+   "label": "HOLIDAY SALE"
+  },
+  {
+   "k": "soda",
+   "label": "SUGAR CRASH"
+  }
+ ],
+ "lesson1": "Don't wait for January.",
+ "lesson2": "Take the first step today.",
+ "cta": "day one starts now · link in bio"
+}
