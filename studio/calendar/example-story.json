@@ -1,0 +1,236 @@
+{
+"out": "story-05.mp4",
+"rate": "1750k",
+"pov": [
+"POV: you stopped dreaming",
+"and started tracking"
+],
+"emoji": "🧁",
+"clips": [
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c1.mp4",
+"start": 0.2,
+"end": 2.375,
+"speech": [
+0.4,
+1.9
+],
+"pov_y": "high"
+},
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c1.mp4",
+"start": 2.4,
+"end": 5.25,
+"speech": [
+2.7,
+5.2
+],
+"pov_y": "high",
+"crop": [
+0.55,
+0,
+1.27
+]
+},
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c1.mp4",
+"start": 6.42,
+"end": 7.75,
+"mute": true,
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_kneading_dough_in_kitchen.webp",
+"sec": 1.7,
+"from": [
+0.5,
+0.5,
+1
+],
+"to": [
+0.5,
+0.5,
+1.12
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_kneading_dough_in_kitchen.webp",
+"sec": 1.2,
+"from": [
+0.5,
+0.72,
+1.8
+],
+"to": [
+0.48,
+0.7,
+1.95
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_young_woman_tapping_tablet.webp",
+"sec": 1.6,
+"from": [
+0.5,
+0.5,
+1.15
+],
+"to": [
+0.45,
+0.5,
+1.0
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_young_woman_tapping_tablet.webp",
+"sec": 1.2,
+"from": [
+0.25,
+0.62,
+1.8
+],
+"to": [
+0.27,
+0.64,
+2.0
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_decorating_cupcakes.webp",
+"sec": 1.7,
+"from": [
+0.5,
+0.5,
+1
+],
+"to": [
+0.5,
+0.55,
+1.1
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_hand_touching_tablet_screen.webp",
+"sec": 1.7,
+"from": [
+0.5,
+0.5,
+1
+],
+"to": [
+0.5,
+0.5,
+1.2
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_decorating_cupcakes.webp",
+"sec": 1.2,
+"from": [
+0.42,
+0.78,
+2.0
+],
+"to": [
+0.55,
+0.78,
+2.0
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_looking_at_tablet.webp",
+"sec": 1.8,
+"from": [
+0.5,
+0.5,
+1
+],
+"to": [
+0.42,
+0.48,
+1.18
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_woman_walking_carrying_bakery_boxes.webp",
+"sec": 2.0,
+"from": [
+0.5,
+0.5,
+1
+],
+"to": [
+0.5,
+0.42,
+1.15
+],
+"pov_y": "high"
+},
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c2.mp4",
+"start": 0,
+"end": 2.5,
+"speech": [
+0.2,
+1.1
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/st1_man_holding_cupcake_at_bakery.webp",
+"sec": 1.83,
+"from": [
+0.62,
+0.68,
+1.7
+],
+"to": [
+0.63,
+0.7,
+2.2
+],
+"pov_y": "high"
+},
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c2.mp4",
+"start": 4.36,
+"end": 7.8,
+"speech": [
+4.7,
+6.2
+],
+"pov_y": "high"
+}
+],
+"pops": [
+[
+11.42,
+620
+],
+[
+14.32,
+660
+],
+[
+17.22,
+700
+]
+],
+"voice": [
+{
+"file": "/home/claude/habit/repo/media/flow/st1_20261231_c2.mp4",
+"from": 2.5,
+"to": 4.3,
+"at": 22.97
+}
+],
+"music": 0.4
+}

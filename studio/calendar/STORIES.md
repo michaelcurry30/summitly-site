@@ -25,11 +25,6 @@ Google refuses a clip: reword once or change the scene; after 2 refusals for a v
 Only the "POV: ..." line on screen, the whole time, never on a face, no word captions. No promised results: nobody gets rich, loses weight, gets cured or gets a number. The win is showing up, knowing where things are, or somebody noticing. Real person talk.
 
 ## Stories (two a day from the top, always two different planners and places; move to Made; write new ones when under 6 are left)
-1 BUSINESS BUILDER | coffee shop, then a street market | POV: you stopped dreaming and started tracking
- People: Nia, 24, green apron, wants a bakery stand; Sam, 60, her boss, grey beard, denim shirt.
- Clip 1: close on Nia wiping the counter; Sam over her shoulder; close on her tablet. Sam: "Still dreaming about that bakery?" Nia: "I'm not dreaming anymore. I'm tracking it."
- Pictures: mixing dough at night; marks a square on the bus; 6 marked; icing cupcakes at sunrise; taping boxes; grid nearly full; carrying boxes to a stand.
- Clip 2: her own market stand, Sam walks up. Sam: "You actually did it." Nia: "One square at a time. The planner's linked in the bio."
 2 FIT & STRONG | apartment stairs, then a park hill | POV: you tracked it instead of quitting
  People: Marcus, 35, big build, orange t-shirt; his daughter Zoe, 8, purple jacket.
  Clip 1: Marcus out of breath halfway up the stairs, Zoe waiting on top. Zoe: "Dad, are you stopping again?" Marcus: "Just today. Tomorrow I'm writing it down."
@@ -95,3 +90,13 @@ Only the "POV: ..." line on screen, the whole time, never on a face, no word cap
  Clip 1: a wall full of old paper grids. Eli: "What are all these?" Amos: "Every day I didn't feel like it." Eli: "And you came anyway?"
  Pictures: sanding wood together; Eli marks his first square; sweeping up; wrong cut, both laugh; grid half full; the shape of a small boat; varnish.
  Clip 2: a small wooden boat on a lake. Amos: "So. How many days?" Eli: "I didn't count. I just didn't skip. The planner's linked in the bio."
+
+## Made
+Video 05 = story 1, Business Builder, coffee shop to market stand (Dec 31). Spec: example-story.json. It came out well: copy how it is built.
+
+## Lessons from story 1
+- Both clips passed the first time with new people and 2 or 3 shots written into one clip prompt.
+- Show one picture twice: first the whole picture, then a close-up of the hands or the tablet (zoom 1.8 to 2). That gives a new shot every 1.2 to 2 s from fewer pictures.
+- Odd things near a cut (a mug or an extra arm popping in): cut that piece out, use "crop" to go closer, or lay the voice over a picture ("voice").
+- Check the POV line on close-up faces: a big face gets "low".
+- Michael can also ask for the videos himself any time ("make my videos"): same steps, right away.
