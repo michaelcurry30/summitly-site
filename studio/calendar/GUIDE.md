@@ -33,8 +33,8 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
 
 ## Words
 Real person talk, short. Never "free", no invented results or numbers, no medical or money promises. Last line always sends to the planners: "My planners are linked in the bio."
-Product: all 7 digital habit planners in one bundle, $14.99, https://changinghabits4good.gumroad.com/l/bsutdd (check the price on the page now and then).
-Sheet caption = POV line + one-line lesson, blank line, "📒 All 7 of my digital habit planners, $14.99: <link>", blank line, 5 hashtags. Title ends " 📅 #shorts", under 60 characters.
+Product: all 7 digital planners (Daily Habit Builder, Calm Mind Journal, Business Builder, Home & Family Binder, Fit & Strong, Money Mastery, Study & Success; 356 pages) in one bundle, $19.99, https://changinghabits4good.gumroad.com/l/bsutdd (check the price on the page now and then).
+Sheet caption = POV line + one-line lesson, blank line, "📒 All 7 of my digital habit planners, $19.99: <link>", blank line, 5 hashtags. Title ends " 📅 #shorts", under 60 characters.
 Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&id=<file id>","⬇ Tap to download")
 
 ## Made
