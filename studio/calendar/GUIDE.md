@@ -24,6 +24,13 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
    click it for real. In the GitHub tab add a message listener (origin https://flow.google.com) that puts the files into input[type=file] with DataTransfer + change.
    postMessage from the Flow tab, wait 10 s, "Commit changes". Then git pull here.
 
+## Lessons from Dec 31 (read before spending credits)
+- Never write "movie style" in a prompt: use "3D animated style". Google refused 6 clips ("interests of third-party content providers"); refused clips cost 0 credits. Reword ONCE or use another idea and another picture; after 2 refusals for a video, stop and deliver what passed. Do not keep trying to get past it.
+- Pictures that worked: low coffee table at night / morning, sunny hallway with green door, kitchen.
+- The search box in the "+" picker finds the reference: "man holding green planner".
+- Settings go back to Omni 360p on every clip: set Veo 3.1 - Lite each time.
+- If X marks or numbers grow on the calendar, studio/calendar/fix_calendar.py puts the clean first-frame calendar back (needs v.npy, see the top; check the patch corners fit).
+
 ## Build and check
 - pip install pocketsphinx (--break-system-packages) if missing. python3 check_words.py clip.mp4 "his words" : every word right, and the speech times.
 - 4 frames a second contact sheet of each clip, look at every frame: two arms, two hands, same face and clothes, X marks do not change, nothing pops up, no text. Cut the end if he does something odd after talking.
@@ -38,11 +45,9 @@ Sheet caption = POV line + one-line lesson, blank line, "📒 All 7 of my digita
 Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&id=<file id>","⬇ Tap to download")
 
 ## Made
-01 stop waiting for motivation (bedroom) | 02 missed a day but didn't quit (kitchen)
+01 stop waiting for motivation (bedroom) | 02 missed a day but didn't quit (kitchen) | 03 just 5 minutes (coffee table, night then morning) | short 01 motivation quit on day 3 (sunny hallway)
 
 ## Next (take from the top, move to Made; new place every video; add more ideas when under 4 are left)
-03 POV: you started with 5 minutes | desk at night, then morning | "Five minutes. That's all I promised myself. Some days it turned into an hour." / "Most days it didn't. Still counts. Put the X. My planners are linked in the bio."
-04 POV: nobody noticed week one | front door with running shoes, then same hallway sunny | "Week one, nobody noticed. Not even me, honestly. The mirror looked exactly the same." / "But the calendar didn't. Look at that row. My planners are linked in the bio."
 05 POV: you put your phone in another room | couch at night, then couch in the morning | "I didn't need more discipline. I needed my phone in the other room." / "One small change, one more X on the wall. My planners are linked in the bio."
 06 POV: you planned tomorrow tonight | bed with lamp, then sunny kitchen table | "Two minutes before bed, I write down three things for tomorrow. Just three." / "So when I wake up I'm not guessing. My planners are linked in the bio."
 07 POV: you did it tired | gym bag by the door on a rainy evening, then bathroom mirror morning | "I was tired. I went anyway, and I did half. Half still gets an X." / "Showing up tired is the whole trick. My planners are linked in the bio."
