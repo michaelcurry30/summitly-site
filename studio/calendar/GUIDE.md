@@ -1,12 +1,12 @@
 # CALENDAR HABIT VIDEOS (Michael, Dec 30 2026)
-2 videos a day, about 16 s each (2 Flow clips of 8 s), 3D animated movie look, self-improvement, a wall calendar in every video.
+3 videos a day (Michael, Dec 30 11:10 PM): two of about 16 s (2 Flow clips of 8 s each) and one SHORT of about 8 s (1 clip) that uses up the last credits. All 3D animated movie look, self-improvement, a wall calendar in every video.
 Michael downloads them from the Google Sheet and posts them himself on Only 1 Works (YouTube + Instagram). NEVER schedule or post them.
 
 - Google Sheet: 1vr_EuGV1zTFQaxHR3IJtcMw1cx5jA-S5ELN9iFThNMM, tab "Videos" (Date made | Video | Download | Length | YouTube title | Caption | Post on | Posted?)
 - Google Drive folder for the mp4s: 1HmK5KWLuPIoa7ugr-T83bXVtJS5ppE-9
 - Flow project (his Chrome, chewakamichael@gmail.com): https://flow.google.com/project/b34511fc-7f7e-4333-a1d9-9452bbe04091
 - Flow does NOT work in the online/cloud browser: Google answers "unusual activity". Do not try it there.
-- Budget: 50 free credits a day, back at 1:17 PM Central. Veo 3.1 Lite 8 s = 10 credits, pictures = 0. 2 videos = 40 credits, 1 spare clip. Never upgrade or pay.
+- Budget: 50 free credits a day, back at 1:17 PM Central. Veo 3.1 Lite 8 s = 10 credits, pictures = 0. Two 16 s videos = 40 credits, the 8 s short = the last 10. Make the two 16 s videos FIRST and check them. If one of their clips fails, use the last 10 credits to remake that clip and skip the short that day (say so). Never upgrade or pay.
 
 ## The character (same every time)
 Original character: young man about 20, warm brown skin, short dark curly hair, big brown eyes, mustard yellow hoodie, grey sweatpants, white socks.
@@ -28,8 +28,8 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
 - pip install pocketsphinx (--break-system-packages) if missing. python3 check_words.py clip.mp4 "his words" : every word right, and the speech times.
 - 4 frames a second contact sheet of each clip, look at every frame: two arms, two hands, same face and clothes, X marks do not change, nothing pops up, no text. Cut the end if he does something odd after talking.
 - spec.json + python3 build.py spec.json. Words on screen: ONLY the "POV: ..." line, on the whole time, never word captions. "low" sits on his hoodie, "high" at the top; never over his face.
-- Look at the finished video again (2 frames a second), check the words again, 14.5 to 16.5 s long, under 7.4 MB.
-- Clip fails: make it again with the spare 10 credits, or give only the video that passed. Never deliver one with a mistake.
+- Look at the finished video again (2 frames a second), check the words again, 14.5 to 16.5 s long (the short: 7 to 8 s), under 7.4 MB.
+- Clip fails: make it again with the last 10 credits instead of the short, or give only the videos that passed. Never deliver one with a mistake.
 
 ## Words
 Real person talk, short. Never "free", no invented results or numbers, no medical or money promises. Last line always sends to the planners: "My planners are linked in the bio."
@@ -49,3 +49,11 @@ Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&i
 08 POV: you stopped starting over on Monday | messy desk on a grey day, then tidy desk in sun | "Every time I slipped I'd say, I'll restart Monday. I've had a lot of Mondays." / "Now I restart the same day. That's it. My planners are linked in the bio."
 09 POV: day 30 looked different | balcony at sunset, then room with full calendar | "Thirty days ago I almost didn't bother drawing the first one." / "Now I just don't want an empty square. My planners are linked in the bio."
 10 POV: you picked one habit, not ten | whiteboard full of blank notes, then one calendar | "I used to try changing everything at once. It lasted about four days." / "So I picked one thing and one calendar. My planners are linked in the bio."
+
+## Next shorts, 8 s, one clip, one place, one line (take from the top, move to Made; add more when under 4 are left)
+S1 POV: it's 10 pm and you almost forgot | hallway calendar at night, marks today's square | "Almost forgot. Ten minutes still counts. My planners are linked in the bio."
+S2 POV: your only goal is one X | sunny desk, calendar on the wall | "I'm not chasing perfect. Just one X today. My planners are linked in the bio."
+S3 POV: you don't feel like it | rainy window, calendar beside it | "Don't feel like it? Me neither. Do two minutes. My planners are linked in the bio."
+S4 POV: the row is getting longer | morning kitchen, a full week of X marks | "Seven days. Nothing fancy. I just kept showing up. My planners are linked in the bio."
+S5 POV: new month, clean page | living room, empty calendar being hung up | "New page. Same guy. One square at a time. My planners are linked in the bio."
+S6 POV: you were about to skip | shoes by the door at dusk | "I was about to skip. Then I saw the row. My planners are linked in the bio."
