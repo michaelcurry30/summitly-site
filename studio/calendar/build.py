@@ -5,6 +5,7 @@ ACT SHOTS (still pictures with camera movement): a clip can be {"image":"act_wri
  cx,cy = middle of the camera in the picture (0-1), zoom 1 = whole picture, 1.25 = closer.
 VOICE OVER: "voice":[{"file":"s1.mp4","from":0.4,"to":7.4,"at":3.9}] puts a spoken stretch of a clip over the act shots ("at" = second in the finished video).
  A clip with "mute":true keeps its picture only.
+POPS: "pops":[[12.4,520],[15.0,560]] = a soft pop at that second (a square gets marked).
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
 import subprocess,sys,os,json,wave,numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -89,7 +90,7 @@ def aud(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-vn","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
 rms=lambda x:float(np.sqrt((x**2).mean()))
-def build(out,SEG,AUD,mus,hits,VO=()):
+def build(out,SEG,AUD,mus,hits,VO=(),POPS=()):
     A={};fr=[];st0=[]
     for f,a,z,sp,caps in SEG:
         st0.append(len(fr)/F)
@@ -112,7 +113,7 @@ def build(out,SEG,AUD,mus,hits,VO=()):
         k=int(v['at']*SR); m=min(len(x),len(mix)-k); mix[k:k+m]+=x[:m]
     mix=mix[:int(D*SR)]
     w=wave.open('voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(mix,-1,1)*32767).astype('<i2').tobytes());w.close()
-    make(D,108,C,mus,[st0[i] for i in hits],[],'music.wav')
+    make(D,108,C,mus,[st0[i] for i in hits],POPS,'music.wav')
     p=subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -i voice.wav -i music.wav -filter_complex \"[1:a]aformat=channel_layouts=stereo,asplit[v][k];[2:a]aresample=48000,volume=0.2,aformat=channel_layouts=stereo[m];[m][k]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[mm];[v][mm]amix=2:normalize=0,alimiter=limit=0.9[a]\" -map 0:v -map '[a]' -c:v libx264 -crf 19 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -t {D} -movflags +faststart {out}",shell=True,stdin=subprocess.PIPE)
     for f in fr: p.stdin.write(f)
     p.stdin.close(); assert p.wait()==0
@@ -124,6 +125,6 @@ if __name__=='__main__':
     cap=lambda c:[(0,99,o[c.get('pov_y','low')])]
     seg=[((c['image'],c['sec'],c['from'],c['to']),0,0,1,cap(c)) if 'image' in c else (c['file'],c['start'],c['end'],1,cap(c)) for c in s['clips']]
     au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips']) if 'file' in c and not c.get('mute')]
-    build('_big.mp4',seg,au,[3,None,4,5,None,4,3,None],list(range(1,len(seg))) or [0],s.get('voice',()))
+    build('_big.mp4',seg,au,[3,None,4,5,None,4,3,None],list(range(1,len(seg))) or [0],s.get('voice',()),s.get('pops',()))
     subprocess.run(['ffmpeg','-v','error','-y','-i','_big.mp4','-c:v','libx264','-crf','21','-preset','slow','-maxrate',s.get('rate','3300k'),'-bufsize','4000k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',s['out']],check=True)
     print(s['out'],os.path.getsize(s['out'])/1e6,'MB')

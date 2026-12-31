@@ -1,5 +1,6 @@
 # CALENDAR HABIT VIDEOS (Michael, Dec 30 2026)
-2 videos a day, each 26 to 30 seconds (aim for 28 to 30), with him doing DIFFERENT productive things in each one (Michael, Dec 31 4:37 PM). This replaces the old 16 s + 16 s + 8 s plan. 3D animated look, self-improvement, a wall calendar in every video.
+**READ STORIES.md FIRST. It is the newest wish (Dec 31, 4:58 PM) and wins over anything different below:** story videos with several people, one planner and one place each. The Flow steps, build, check, sheet and word rules below still apply. The "Next" and "More POV ideas" lists at the bottom are only spare ideas now.
+2 videos a day, each 26 to 30 seconds (aim for 28 to 30), with him doing DIFFERENT productive things in each one (Michael, Dec 31 4:37 PM). This replaces the old 16 s + 16 s + 8 s plan. 3D animated look, self-improvement, tracking in every video.
 Michael downloads them from the Google Sheet and posts them himself on Only 1 Works (YouTube + Instagram). NEVER schedule or post them.
 
 - Google Sheet: 1vr_EuGV1zTFQaxHR3IJtcMw1cx5jA-S5ELN9iFThNMM, tab "Videos" (Date made | Video | Download | Length | YouTube title | Caption | Post on | Posted?)
