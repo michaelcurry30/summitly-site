@@ -1,6 +1,10 @@
 """Build one calendar habit video. Usage: python3 build.py spec.json
 spec: {"out":"name.mp4","pov":["POV: line one","line two"],"emoji":"\U0001F4C5",
  "clips":[{"file":"s1.mp4","start":0,"end":7.85,"speech":[1.4,6.8],"pov_y":"low"},{"file":"s2.mp4","start":0,"end":7.1,"speech":[0.1,6.5],"pov_y":"high"}]}
+ACT SHOTS (still pictures with camera movement): a clip can be {"image":"act_write.webp","sec":2.2,"from":[cx,cy,zoom],"to":[cx,cy,zoom],"pov_y":"high"}
+ cx,cy = middle of the camera in the picture (0-1), zoom 1 = whole picture, 1.25 = closer.
+VOICE OVER: "voice":[{"file":"s1.mp4","from":0.4,"to":7.4,"at":3.9}] puts a spoken stretch of a clip over the act shots ("at" = second in the finished video).
+ A clip with "mute":true keeps its picture only.
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
 import subprocess,sys,os,json,wave,numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -61,6 +65,19 @@ def frames(f,a,z,sp=1.0):
     v=f"trim={a}:{z},setpts=(PTS-STARTPTS)/{sp},fps={F},scale={W}:{H}:flags=lanczos"
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-an","-vf",v,"-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True).stdout
     return np.frombuffer(r,np.uint8).reshape(-1,H,W,3)
+def still(f,sec,a,b):
+    """Slow camera move over a picture, with a little floating dust so it feels alive."""
+    im=Image.open(f).convert('RGB'); w,h=im.size; cw=min(w,h*W/H); ch=cw*H/W; n=round(sec*F)
+    r=np.random.default_rng(len(f)); d=r.random((34,5)); yy,xx=np.mgrid[-14:15,-14:15]
+    for i in range(n):
+        t=i/max(1,n-1); t=.75*t+.25*t*t*(3-2*t)
+        cx,cy,z=[p+(q-p)*t for p,q in zip(a,b)]; vw,vh=cw/z,ch/z
+        x0=min(max(cx*w-vw/2,0),w-vw); y0=min(max(cy*h-vh/2,0),h-vh)
+        x=np.asarray(im.transform((W,H),Image.AFFINE,(vw/W,0,x0,0,vh/H,y0),Image.BICUBIC)).astype(np.float32)
+        for px,py,s,sp,ph in d:
+            X=int((px*W+40*np.sin(i/F*.9+ph*6)+i*sp*.6)%(W-60))+30; Y=int((py*H-i*(.5+sp))%(H-60))+30; rad=2+3*s
+            g=np.exp(-(xx**2+yy**2)/(2*rad*rad))*(26+22*np.sin(i/F*1.6+ph*6)); x[Y-14:Y+15,X-14:X+15]+=g[...,None]*np.array([1,.93,.75])
+        yield np.clip(x,0,255).astype(np.uint8)
 def ov(ls):
     im=Image.new('RGBA',(720*S,1280*S))
     for l in ls: line(im,*l)
@@ -72,11 +89,11 @@ def aud(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-vn","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
 rms=lambda x:float(np.sqrt((x**2).mean()))
-def build(out,SEG,AUD,mus,hits):
+def build(out,SEG,AUD,mus,hits,VO=()):
     A={};fr=[];st0=[]
     for f,a,z,sp,caps in SEG:
         st0.append(len(fr)/F)
-        for n,x in enumerate(frames(f,a,z,sp)):
+        for n,x in enumerate(still(*f) if isinstance(f,tuple) else frames(f,a,z,sp)):
             im=Image.fromarray(x)
             for p,q,o in caps:
                 if p<=n/F<q: im=im.convert('RGBA'); im.alpha_composite(o); im=im.convert('RGB')
@@ -89,6 +106,10 @@ def build(out,SEG,AUD,mus,hits):
         g=0.085/rms(A[f][int(sa*SR):int(sz*SR)]) if sa is not None else .5
         x*=min(g,3); n=len(x);i=int(.03*SR);j=int(.05*SR);x[:i]*=np.linspace(0,1,i);x[-j:]*=np.linspace(1,0,j)
         k=int((st0[seg]+off)*SR);m=min(n,len(mix)-k);mix[k:k+m]+=x[:m]
+    for v in VO:
+        x=aud(v['file'])[int(v['from']*SR):int(v['to']*SR)].copy()
+        x*=min(.085/rms(x),3); i=int(.04*SR); x[:i]*=np.linspace(0,1,i); x[-i:]*=np.linspace(1,0,i)
+        k=int(v['at']*SR); m=min(len(x),len(mix)-k); mix[k:k+m]+=x[:m]
     mix=mix[:int(D*SR)]
     w=wave.open('voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(mix,-1,1)*32767).astype('<i2').tobytes());w.close()
     make(D,108,C,mus,[st0[i] for i in hits],[],'music.wav')
@@ -100,8 +121,9 @@ if __name__=='__main__':
     s=json.load(open(sys.argv[1])); a,b=s['pov']; e=s.get('emoji','\U0001F4C5')
     P=lambda y:ov([(a,None,360,y,44),(b,e,360,y+58,44)])
     o={'low':P(850),'high':P(112)}
-    seg=[(c['file'],c['start'],c['end'],1,[(0,99,o[c.get('pov_y','low')])]) for c in s['clips']]
-    au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips'])]
-    build('_big.mp4',seg,au,[3,None,4,5,None,4,3,None],[0])
-    subprocess.run(['ffmpeg','-v','error','-y','-i','_big.mp4','-c:v','libx264','-crf','21','-preset','slow','-maxrate','3300k','-bufsize','6600k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',s['out']],check=True)
+    cap=lambda c:[(0,99,o[c.get('pov_y','low')])]
+    seg=[((c['image'],c['sec'],c['from'],c['to']),0,0,1,cap(c)) if 'image' in c else (c['file'],c['start'],c['end'],1,cap(c)) for c in s['clips']]
+    au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips']) if 'file' in c and not c.get('mute')]
+    build('_big.mp4',seg,au,[3,None,4,5,None,4,3,None],list(range(1,len(seg))) or [0],s.get('voice',()))
+    subprocess.run(['ffmpeg','-v','error','-y','-i','_big.mp4','-c:v','libx264','-crf','21','-preset','slow','-maxrate',s.get('rate','3300k'),'-bufsize','4000k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',s['out']],check=True)
     print(s['out'],os.path.getsize(s['out'])/1e6,'MB')

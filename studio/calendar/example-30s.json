@@ -1,0 +1,163 @@
+{
+"out": "calendar-habit-04.mp4",
+"rate": "1750k",
+"pov": [
+"POV: your motivation",
+"quit on day 3"
+],
+"emoji": "📅",
+"clips": [
+{
+"file": "S1a.mp4",
+"start": 0.2,
+"end": 4.1,
+"speech": [
+0.46,
+3.34
+],
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_sit_20261231.webp",
+"sec": 3.0,
+"from": [
+0.5,
+0.5,
+1.0
+],
+"to": [
+0.62,
+0.4,
+1.22
+],
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_sit_20261231.webp",
+"sec": 2.1,
+"from": [
+0.25,
+0.28,
+1.7
+],
+"to": [
+0.2,
+0.25,
+1.9
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_bed_20261231.webp",
+"sec": 3.2,
+"from": [
+0.45,
+0.5,
+1.0
+],
+"to": [
+0.62,
+0.45,
+1.2
+],
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_write_20261231.webp",
+"sec": 1.95,
+"from": [
+0.5,
+0.4,
+1.02
+],
+"to": [
+0.72,
+0.42,
+1.14
+],
+"pov_y": "high"
+},
+{
+"file": "/home/claude/habit/repo/media/flow/cal_20261230_s2.mp4",
+"start": 0.1,
+"end": 1.9,
+"mute": true,
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_read_20261231.webp",
+"sec": 3.7,
+"from": [
+0.55,
+0.45,
+1.2
+],
+"to": [
+0.5,
+0.5,
+1.0
+],
+"pov_y": "high"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_stretch_20261231.webp",
+"sec": 2.2,
+"from": [
+0.5,
+0.5,
+1.0
+],
+"to": [
+0.55,
+0.4,
+1.15
+],
+"pov_y": "low"
+},
+{
+"image": "/home/claude/habit/repo/media/flow/act_dishes_20261231.webp",
+"sec": 2.9,
+"from": [
+0.5,
+0.5,
+1.0
+],
+"to": [
+0.5,
+0.38,
+1.07
+],
+"pov_y": "high"
+},
+{
+"file": "S1a.mp4",
+"start": 4.15,
+"end": 7.4,
+"speech": [
+4.45,
+6.21
+],
+"pov_y": "low"
+}
+],
+"voice": [
+{
+"file": "/home/claude/habit/repo/media/flow/cal_20261230_s1.mp4",
+"from": 0.4,
+"to": 7.4,
+"at": 4.1
+},
+{
+"file": "/home/claude/habit/repo/media/flow/cal_20261230_s2.mp4",
+"from": 0.45,
+"to": 7.2,
+"at": 12.3
+},
+{
+"file": "/home/claude/habit/repo/media/flow/cal_20261230_s3.mp4",
+"from": 0.05,
+"to": 4.25,
+"at": 19.85
+}
+]
+}

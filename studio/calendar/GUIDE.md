@@ -1,12 +1,12 @@
 # CALENDAR HABIT VIDEOS (Michael, Dec 30 2026)
-3 videos a day (Michael, Dec 30 11:10 PM): two of about 16 s (2 Flow clips of 8 s each) and one SHORT of about 8 s (1 clip) that uses up the last credits. All 3D animated movie look, self-improvement, a wall calendar in every video.
+2 videos a day, each 26 to 30 seconds (aim for 28 to 30), with him doing DIFFERENT productive things in each one (Michael, Dec 31 4:37 PM). This replaces the old 16 s + 16 s + 8 s plan. 3D animated look, self-improvement, a wall calendar in every video.
 Michael downloads them from the Google Sheet and posts them himself on Only 1 Works (YouTube + Instagram). NEVER schedule or post them.
 
 - Google Sheet: 1vr_EuGV1zTFQaxHR3IJtcMw1cx5jA-S5ELN9iFThNMM, tab "Videos" (Date made | Video | Download | Length | YouTube title | Caption | Post on | Posted?)
 - Google Drive folder for the mp4s: 1HmK5KWLuPIoa7ugr-T83bXVtJS5ppE-9
 - Flow project (his Chrome, chewakamichael@gmail.com): https://flow.google.com/project/b34511fc-7f7e-4333-a1d9-9452bbe04091
 - Flow does NOT work in the online/cloud browser: Google answers "unusual activity". Do not try it there.
-- Budget: 50 free credits a day, back at 1:17 PM Central. Veo 3.1 Lite 8 s = 10 credits, pictures = 0. Two 16 s videos = 40 credits, the 8 s short = the last 10. Make the two 16 s videos FIRST and check them. If one of their clips fails, use the last 10 credits to remake that clip and skip the short that day (say so). Never upgrade or pay.
+- Budget: 50 free credits a day, back at 1:17 PM Central. Veo 3.1 Lite 8 s = 10 credits, pictures = 0. Two talking clips per video = 40 credits; the last 10 = one remake, or a third clip (an act in motion) when nothing failed. Never upgrade or pay.
 
 ## The character (same every time)
 Original character: young man about 20, warm brown skin, short dark curly hair, big brown eyes, mustard yellow hoodie, grey sweatpants, white socks.
@@ -24,6 +24,14 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
    click it for real. In the GitHub tab add a message listener (origin https://flow.google.com) that puts the files into input[type=file] with DataTransfer + change.
    postMessage from the Flow tab, wait 10 s, "Commit changes". Then git pull here.
 
+## How a 30 second video is put together (example: example-30s.json)
+1. Talking clip 1 (about 7 s): the hook that answers the POV line. 2. Three act shots (2 to 3 s each). 3. Talking clip 2 (about 7 s): the lesson, ends "My planners are linked in the bio." Put 1 or 2 more act shots before or in the middle of it, so there are 4 to 6 acts and 26 to 30 s in total.
+- Act shots are free 9:16 pictures with camera movement (build.py "image" clips). Every picture prompt starts "3D animated style. The same young man from the reference, mustard yellow hoodie, ..." and ends "He has exactly two arms and two hands. No text, no numbers, no letters, no logos." Use the reference picture each time.
+- Let his voice run over the act shots ("voice" + "mute" in build.py) so there is never more than about 3 s without talking.
+- Acts must fit what he is saying and not repeat inside a video or from the video before. Acts to rotate: make the bed, write in a notebook, read, stretch, wash dishes, fold laundry, water plants, pack a bag, cook a simple meal, sweep the floor, tidy the desk, walk in a sunny park, tie shoes, fill a water bottle, put the phone in a drawer, study with a laptop (blank screen), lay out clothes, push-ups, take out the trash, plan tomorrow in a planner, wipe the counter, carry groceries, play guitar practice, paint.
+- If Google refuses the talking clips (2 refusals for a video, then stop): finish the video with act shots and lines he already said in older clips in media/flow (that is how 04 was made). Check the lines make sense together, do not use the same old line again within 2 weeks, and tell Michael.
+- Made so far with old lines: 04 uses all of 01's lines.
+
 ## Lessons from Dec 31 (read before spending credits)
 - Never write "movie style" in a prompt: use "3D animated style". Google refused 6 clips ("interests of third-party content providers"); refused clips cost 0 credits. Reword ONCE or use another idea and another picture; after 2 refusals for a video, stop and deliver what passed. Do not keep trying to get past it.
 - Pictures that worked: low coffee table at night / morning, sunny hallway with green door, kitchen.
@@ -35,8 +43,8 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
 - pip install pocketsphinx (--break-system-packages) if missing. python3 check_words.py clip.mp4 "his words" : every word right, and the speech times.
 - 4 frames a second contact sheet of each clip, look at every frame: two arms, two hands, same face and clothes, X marks do not change, nothing pops up, no text. Cut the end if he does something odd after talking.
 - spec.json + python3 build.py spec.json. Words on screen: ONLY the "POV: ..." line, on the whole time, never word captions. "low" sits on his hoodie, "high" at the top; never over his face.
-- Look at the finished video again (2 frames a second), check the words again, 14.5 to 16.5 s long (the short: 7 to 8 s), under 7.4 MB.
-- Clip fails: make it again with the last 10 credits instead of the short, or give only the videos that passed. Never deliver one with a mistake.
+- Look at the finished video again (2 frames a second), check the words again, 26 to 30 s long, under 7.4 MB (set "rate":"1750k" in the spec). Look closely at the first and last frame of every act shot: the POV line must not touch his eyes or mouth (dishes and reading: "high"; bed and stretching: "low").
+- Clip fails: remake it with the last 10 credits, or use the act shot plan above. Never deliver one with a mistake.
 
 ## Words
 Real person talk, short. Never "free", no invented results or numbers, no medical or money promises. Last line always sends to the planners: "My planners are linked in the bio."
@@ -46,9 +54,9 @@ Column I "YouTube tags (copy and paste)": 12 comma-separated tags per video, top
 Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&id=<file id>","⬇ Tap to download")
 
 ## Made
-01 stop waiting for motivation (bedroom) | 02 missed a day but didn't quit (kitchen) | 03 just 5 minutes (coffee table, night then morning) | short 01 motivation quit on day 3 (sunny hallway)
+01 stop waiting for motivation (bedroom) | 02 missed a day but didn't quit (kitchen) | 03 just 5 minutes (coffee table, night then morning) | short 01 motivation quit on day 3 (sunny hallway), replaced by 04 the same idea at 28 s (hallway; acts: bed, writing, marking the X, reading, stretching, dishes)
 
-## Next (take from the top, move to Made; new place every video; add more ideas when under 4 are left)
+## Next (take from the top, move to Made; new place and new acts every video; the two lines are for the 2 talking clips, pick 4 to 6 acts that fit; add more ideas when under 4 are left)
 05 POV: you put your phone in another room | couch at night, then couch in the morning | "I didn't need more discipline. I needed my phone in the other room." / "One small change, one more X on the wall. My planners are linked in the bio."
 06 POV: you planned tomorrow tonight | bed with lamp, then sunny kitchen table | "Two minutes before bed, I write down three things for tomorrow. Just three." / "So when I wake up I'm not guessing. My planners are linked in the bio."
 07 POV: you did it tired | gym bag by the door on a rainy evening, then bathroom mirror morning | "I was tired. I went anyway, and I did half. Half still gets an X." / "Showing up tired is the whole trick. My planners are linked in the bio."
@@ -56,7 +64,7 @@ Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&i
 09 POV: day 30 looked different | balcony at sunset, then room with full calendar | "Thirty days ago I almost didn't bother drawing the first one." / "Now I just don't want an empty square. My planners are linked in the bio."
 10 POV: you picked one habit, not ten | whiteboard full of blank notes, then one calendar | "I used to try changing everything at once. It lasted about four days." / "So I picked one thing and one calendar. My planners are linked in the bio."
 
-## Next shorts, 8 s, one clip, one place, one line (take from the top, move to Made; add more when under 4 are left)
+## More POV ideas (one line each; write a second line and pick acts to make a 30 s video)
 S1 POV: it's 10 pm and you almost forgot | hallway calendar at night, marks today's square | "Almost forgot. Ten minutes still counts. My planners are linked in the bio."
 S2 POV: your only goal is one X | sunny desk, calendar on the wall | "I'm not chasing perfect. Just one X today. My planners are linked in the bio."
 S3 POV: you don't feel like it | rainy window, calendar beside it | "Don't feel like it? Me neither. Do two minutes. My planners are linked in the bio."
