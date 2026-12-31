@@ -25,7 +25,7 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
    click it for real. In the GitHub tab add a message listener (origin https://flow.google.com) that puts the files into input[type=file] with DataTransfer + change.
    postMessage from the Flow tab, wait 10 s, "Commit changes". Then git pull here.
 
-## How a 30 second video is put together (example: example-30s.json)
+## OLD WAY, DO NOT USE (still pictures; he does not want them)
 1. Talking clip 1 (about 7 s): the hook that answers the POV line. 2. Three act shots (2 to 3 s each). 3. Talking clip 2 (about 7 s): the lesson, ends "My planners are linked in the bio." Put 1 or 2 more act shots before or in the middle of it, so there are 4 to 6 acts and 26 to 30 s in total.
 - Act shots are free 9:16 pictures with camera movement (build.py "image" clips). Every picture prompt starts "3D animated style. The same young man from the reference, mustard yellow hoodie, ..." and ends "He has exactly two arms and two hands. No text, no numbers, no letters, no logos." Use the reference picture each time.
 - Let his voice run over the act shots ("voice" + "mute" in build.py) so there is never more than about 3 s without talking.
