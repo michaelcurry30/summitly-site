@@ -1,0 +1,4 @@
+{"match":{"nia":["af_jessica","/home/claude/habit/tts/nia_real.wav",0,5.6],"sam":["am_michael","/home/claude/habit/tts/sam_real.wav",0,2.6]},
+"lines":[["A","nia","So every night after work, I baked.",0.97],["B","nia","Then I marked one square. Even on the bus.",0.97],
+["C","sam","You look tired, kid.",0.97],["D","nia","I am tired. I'm still marking it.",1.0],["E","sam","What if nobody buys it?",1.0],["F","nia","Then I'll bake a better one.",1.0],
+["G","nia","Some nights I wanted to quit. Then I'd look at that row.",0.95],["H","sam","Where are you going with all those?",1.0],["I","nia","You'll see.",0.95]]}

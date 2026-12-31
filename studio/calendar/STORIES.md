@@ -8,9 +8,14 @@ He sent an example he likes: a 40 s 3D animated mini movie in a school gym. What
 His words: "more intresting when it comes to tracking in all the planners ... different places work and everything".
 So every video: one planner, one place, one small story, and the TRACKING is what changes things.
 
+## SOMEBODY TALKS THE WHOLE VIDEO (Michael, Dec 31 5:42 PM: "in the whole video there is to be talking i gave you a example")
+From the first second to the last, no gap over about 0.6 s (1 s at the very end). Over the pictures the same two people keep talking to each other: 8 to 10 short lines, back and forth, the doubter asks, the hero answers, a little funny or honest ("What if nobody buys it?" "Then I'll bake a better one."). Not a narrator reading a list.
+How: Veo gives the talking in the 2 clips. The lines over the pictures come from say.py (free voice tool, matched to how each person sounds in the clips; pick for each person the voice with the nearest pitch and age). Write example: example-lines.json. Put the lines one after the other 0.1 to 0.15 s apart, then cut the pictures to fit the lines (example-story.json). Never put a say.py line on a shot where that person's mouth can be seen not moving close up; use side views, hands, tablet, wide shots, or the other person's face. "music":0.22 so voices stay clear.
+Check: run the loudness list on voice.wav (0.2 s steps) and find every quiet spot; fix any that is too long.
+
 ## Shape, 26 to 30 seconds
 1. PROBLEM, clip 1 (Veo, 8 s): 3 camera shots inside ONE clip. Write "Shot 1: ... Cut to shot 2: ... Cut to shot 3: ..." Two people talk, 12 to 17 words in all.
-2. TRACKING, 5 to 7 free pictures, 1.4 to 2 s each (about 10 to 12 s): different things he or she does, and the tracker filling up between them: a few marks, half full, almost full. A soft pop on every mark ("pops":[[second,520]] in the spec). Let the last line of clip 1 or a line from clip 2 run over a picture so it is never quiet for long; music carries the rest.
+2. TRACKING, 7 to 9 picture shots (5 to 7 free pictures, some used twice as a close-up), 1.2 to 2.9 s each: different things he or she does, and the tracker filling up between them. A soft pop on a mark. THE TALKING NEVER STOPS HERE: see the next rule.
 3. PAYOFF, clip 2 (Veo, 8 s): same place and people as the start, 2 or 3 shots. The doubter notices. Hero's last line ends "The planner's linked in the bio."
 Credits: 2 clips x 2 videos = 40, last 10 = one remake or a third clip in the better story.
 

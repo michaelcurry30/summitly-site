@@ -6,7 +6,7 @@ ACT SHOTS (still pictures with camera movement): a clip can be {"image":"act_wri
 VOICE OVER: "voice":[{"file":"s1.mp4","from":0.4,"to":7.4,"at":3.9}] puts a spoken stretch of a clip over the act shots ("at" = second in the finished video).
  A clip with "mute":true keeps its picture only.
 CLOSER: "crop":[x,y,zoom] on a clip, x,y 0-1 = left/top to right/bottom (hides something odd at an edge).
-MUSIC: "music":0.4 = louder music in the parts without talking (it still drops under voices). Stories: 0.4.
+MUSIC: "music":0.4 = louder music in the parts without talking (it still drops under voices). Stories with talking all the way: 0.22.
 POPS: "pops":[[12.4,520],[15.0,560]] = a soft pop at that second (a square gets marked).
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
 import subprocess,sys,os,json,wave,numpy as np
