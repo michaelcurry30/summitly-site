@@ -6,6 +6,7 @@ ACT SHOTS (still pictures with camera movement): a clip can be {"image":"act_wri
 VOICE OVER: "voice":[{"file":"s1.mp4","from":0.4,"to":7.4,"at":3.9}] puts a spoken stretch of a clip over the act shots ("at" = second in the finished video).
  A clip with "mute":true keeps its picture only.
 CLOSER: "crop":[x,y,zoom] on a clip, x,y 0-1 = left/top to right/bottom (hides something odd at an edge).
+BEAT: "beat":{"drop":8.0,"mood":0} = our hip-hop story beat (beat.py); drop = the second the hook ends, mood 0-3, change it every video.
 MUSIC: "music":0.4 = louder music in the parts without talking (it still drops under voices). Stories with talking all the way: 0.22.
 POPS: "pops":[[12.4,520],[15.0,560]] = a soft pop at that second (a square gets marked).
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
@@ -92,7 +93,7 @@ SR=48000
 def aud(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-vn","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
-CROP={}; MUSIC=.2
+CROP={}; MUSIC=.2; BEAT=None
 rms=lambda x:float(np.sqrt((x**2).mean()))
 def build(out,SEG,AUD,mus,hits,VO=(),POPS=()):
     A={};nf=0;st0=[]
@@ -119,7 +120,9 @@ def build(out,SEG,AUD,mus,hits,VO=(),POPS=()):
         k=int(v['at']*SR); m=min(len(x),len(mix)-k); mix[k:k+m]+=x[:m]
     mix=mix[:int(D*SR)]
     w=wave.open('voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(mix,-1,1)*32767).astype('<i2').tobytes());w.close()
-    make(D,108,C,mus,[st0[i] for i in hits],POPS,'music.wav')
+    if BEAT:
+        import beat; beat.make('music.wav',D,BEAT.get('drop',8.0),BEAT.get('mood',0),BEAT.get('bpm',86))
+    else: make(D,108,C,mus,[st0[i] for i in hits],POPS,'music.wav')
     subprocess.run(f"ffmpeg -v error -y -i _v.mp4 -i voice.wav -i music.wav -filter_complex \"[1:a]aformat=channel_layouts=stereo,asplit[v][k];[2:a]aresample=48000,volume={MUSIC},aformat=channel_layouts=stereo[m];[m][k]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[mm];[v][mm]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]\" -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 160k -t {D} -movflags +faststart {out}",shell=True,check=True)
 
 if __name__=='__main__':
@@ -129,7 +132,7 @@ if __name__=='__main__':
     cap=lambda c:[(0,99,o[c.get('pov_y','low')])]
     seg=[((c['image'],c['sec'],c['from'],c['to']),0,0,1,cap(c)) if 'image' in c else (c['file'],c['start'],c['end'],1,cap(c)) for c in s['clips']]
     au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips']) if 'file' in c and not c.get('mute')]
-    MUSIC=s.get('music',.2)
+    MUSIC=s.get('music',.2); BEAT=s.get('beat')
     CROP.update({i:c['crop'] for i,c in enumerate(s['clips']) if 'crop' in c})
     build('_big.mp4',seg,au,[3,None,4,5,None,4,3,None],list(range(1,len(seg))) or [0],s.get('voice',()),s.get('pops',()))
     subprocess.run(['ffmpeg','-v','error','-y','-i','_big.mp4','-c:v','libx264','-crf','21','-preset','slow','-maxrate',s.get('rate','3300k'),'-bufsize','4000k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',s['out']],check=True)

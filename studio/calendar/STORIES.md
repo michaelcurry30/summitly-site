@@ -27,7 +27,7 @@ Start pictures (free): one with everybody for clip 1; use it as the reference fo
 - If the credits only reach one finished video, deliver one. Never fill a hole with a still picture.
 
 ## After the clips
-python3 sharpen.py clip.mp4 clip_hd.mp4 for each clip (about 1.3 s per frame, so 13 minutes a video; run it in the background and wait for it), then build.py with only "file" clips, "rate":"2000k", "music":0.22. Check quiet spots on voice.wav: none over 0.6 s, 1 s at the very end.
+python3 sharpen.py clip.mp4 clip_hd.mp4 for each clip (about 1.3 s per frame, so 13 minutes a video; run it in the background and wait for it), then build.py with only "file" clips, "rate":"2000k", "beat" and "music":0.3 (see SOUND). Check quiet spots on voice.wav: none over 0.6 s, 1 s at the very end.
 
 ## JAN 1 ONLY
 Video A = fix number 05 (coffee shop to bakery stand): its first and last clips are good (media/flow/st1_20261231_c1.mp4 use 0.2 to 5.25 s with the crop from example-story.json, and c2.mp4 use 0 to 1.45 and 4.36 to 7.25). Make only the middle with Omni: 10 s from st1_woman_kneading_dough_in_kitchen.webp (in the Flow project as "Woman kneading dough in kitchen"), shots: kneading at night, marking a square on the bus, icing cupcakes, carrying boxes; Sam: "You look tired, kid." Nia: "I am tired. I'm still marking it." Sam: "What if nobody buys it?" Nia: "Then I'll bake a better one." The line "One square at a time" (c2, 2.5 to 4.3) needs moving pictures too: use the wide shot 1.45 to 2.9 slowed a little or leave the line out. Put the new file in the 05 row of the Sheet (new link, new length, date stays) and call it the moving version. 10 credits.
@@ -53,6 +53,9 @@ Only the "POV: ..." line on screen, the whole time, never on a face, no word cap
 - Gym and sports: adults or teens getting stronger and better through months of training. No before/after weight, no numbers, no "this planner did it in 30 days", nobody gets mocked for their body.
 - Money: a flashy thing may be lost, borrowed or given up. Never show the planner making somebody rich.
 - POV line = the hook in words, under 42 letters, makes you ask "what happened?".
+
+## SOUND (Michael, Dec 31 7:15 PM: "can i have the same sound that one video i sent you has")
+His example: slow hip-hop, about 86 beats a minute, quiet soft keys and kick at first, a split-second stop, then deep bass and drums DROP when the story turns. Never copy or sample that song. Use OUR beat with the same feel: in spec.json "beat":{"drop":<second the hook clip ends>,"mood":0-3}, "music":0.3. Another mood each video. Put the cut to the work clip exactly on the drop. Keep Google's own sound effects in the clips (crash, door, crowd): ask for them in the clip prompt, still "no music".
 
 ## NEW PEOPLE EVERY VIDEO, DRIPPED OUT, NEVER BORING (Michael, Dec 31 7:01 PM: "make sure the people are not constantly the same you can have them styled up in videos dripped just dont make the video boring make it entertaining")
 People:
