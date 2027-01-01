@@ -51,6 +51,10 @@ NO words on screen at all. No promised results: nobody gets rich, loses weight, 
 - Gym and sports: adults or teens getting stronger and better through months of training. No before/after weight, no numbers, no "this planner did it in 30 days", nobody gets mocked for their body.
 - Money: a flashy thing may be lost, borrowed or given up. Never show the planner making somebody rich.
 
+## THUMBNAIL (Michael, Jan 1 2:28 PM: "make sure the thumbnails are good enough for people to click not too close to someones face")
+Every video gets its own thumbnail: a free sharp Flow picture (never a 360p video frame) of the biggest moment that really happens in the video. Both people from the waist up or wider, never a face close-up, big shocked or laughing faces turned toward us, something flying or falling, loud colors, everything important in the middle. No words. Example: media/flow/thumb06.webp (reference picture + "dramatic funny action moment ... both faces turned toward us"). Crop to 1080x1920 JPG, save as media/flow/thumbNN.jpg, and put it next to the video (Drive, same number).
+When posting: Instagram takes videoCoverMilliseconds (pick a wide, funny second) or videoThumbnailUrl. YouTube ignores both for Shorts on this channel and picks a random frame, so afterwards open studio.youtube.com/video/<id>/edit in his Chrome, upload the JPG under Thumbnail (file input, file_upload tool), Save, and check the channel's Shorts page.
+
 ## SOUND (Michael, Dec 31 7:15 PM: "can i have the same sound that one video i sent you has")
 His example: slow hip-hop, about 86 beats a minute, quiet soft keys and kick at first, a split-second stop, then deep bass and drums DROP when the story turns. Never copy or sample that song. Use OUR beat with the same feel: in spec.json "beat":{"drop":<second the hook clip ends>,"mood":0-3}, "music":0.3. Another mood each video. Put the cut to the work clip exactly on the drop. Keep Google's own sound effects in the clips (crash, door, crowd): ask for them in the clip prompt, still "no music".
 
