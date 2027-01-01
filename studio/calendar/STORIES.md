@@ -51,6 +51,25 @@ NO words on screen at all. No promised results: nobody gets rich, loses weight, 
 - Gym and sports: adults or teens getting stronger and better through months of training. No before/after weight, no numbers, no "this planner did it in 30 days", nobody gets mocked for their body.
 - Money: a flashy thing may be lost, borrowed or given up. Never show the planner making somebody rich.
 
+## TAGS, TITLE, CAPTION (Michael, Jan 1 4:24 PM: "i want my videos to go viral so come up with the best tags that get others viral")
+What we found: tags only tell the app what the video is about. The hook, people watching to the end, and people sending it to a friend make it spread. Instagram allows 5 hashtags at most and general ones like #reels or #fyp do not help. YouTube: 3 to 5, only ones that fit. In the 3D videos with millions of views the tags that come back are #3danimation and #animation plus 1 to 3 about the story, and the titles are a tiny story ("They Stole My Puppy") or "Send this to the coworker who...".
+ALWAYS EXACTLY 5 hashtags, same on both apps: #3danimation #animation #funny + 2 from the story:
+- Money Mastery: #personalfinance #brokelife
+- Fit & Strong: #gymhumor #gymlife (sports story: #basketball or #soccer + #gymlife)
+- Business Builder: #smallbusiness #sidehustle
+- Study & Success: #studentlife #schoolmemes
+- Home & Family Binder: #momlife #familyhumor
+- Calm Mind Journal: #worklife #relatable
+- Daily Habit Builder: #discipline #relatable (sports story: #basketball or #skateboarding)
+Change the 2 story tags to fit the exact story. Never #fyp #viral #pixarstyle, no brand, no studio, no tag that is not in the video.
+YouTube title: under 50 letters, the craziest moment as a tiny story, one emoji, no hashtag in it.
+Caption, line 1: "Send this to ..." somebody who is like that ("Send this to the friend who bought the car before the budget 😭"). Line 2: one short question people want to answer. Then the planner line with the bundle and link, then the 5 hashtags.
+YouTube tag box: 10 to 12 plain search words: the story, the place, "funny animation", "3d animation", "animated story", the topic, "digital planner".
+Once a week look at the numbers of every post (Metricool brand 8097005) and write here which hooks, kinds and tags did best; do more of those.
+
+## POSTING (he said on Jan 1: "you post everyday")
+The daily run posts both videos itself with Metricool, brand 8097005 only (Instagram only1works.habits, shown there as rep_atlas, and YouTube Only 1 Works). See the daily task for the times. Never post the same video twice: check getScheduledPosts for today and the Sheet's Posted column first.
+
 ## THUMBNAIL (Michael, Jan 1 2:28 PM: "make sure the thumbnails are good enough for people to click not too close to someones face")
 Every video gets its own thumbnail: a free sharp Flow picture (never a 360p video frame) of the biggest moment that really happens in the video. Both people from the waist up or wider, never a face close-up, big shocked or laughing faces turned toward us, something flying or falling, loud colors, everything important in the middle. No words. Example: media/flow/thumb06.webp (reference picture + "dramatic funny action moment ... both faces turned toward us"). Crop to 1080x1920 JPG, save as media/flow/thumbNN.jpg, and put it next to the video (Drive, same number).
 When posting: Instagram takes videoCoverMilliseconds (pick a wide, funny second) or videoThumbnailUrl. YouTube ignores both for Shorts on this channel and picks a random frame, so afterwards open studio.youtube.com/video/<id>/edit in his Chrome, upload the JPG under Thumbnail (file input, file_upload tool), Save, and check the channel's Shorts page.
