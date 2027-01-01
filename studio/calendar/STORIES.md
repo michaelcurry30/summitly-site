@@ -110,7 +110,7 @@ H11 BUSINESS BUILDER | red carpet, then a garage | POV: nobody came to your gran
  HOOK: Lou cuts a giant ribbon, fireworks, confetti, music stops: empty street, one pigeon. Lou: "...Welcome?" Bea: "Did you tell anyone?"
  WORK: list of people to call, knocking on doors, marks a square per day, fixes the sign. Bea: "How many today?" Lou: "Three people." Bea: "Three's more than a pigeon."
  PAYOFF: same street full of people, Lou can't get through the door, the pigeon wears a tiny bow tie. Bea: "You told them." Lou: "One a day. The planner's linked in the bio."
-H12 STUDY & SUCCESS | quiz show stage | POV: you called your grandma for the answer
+H12 STUDY & SUCCESS | quiz show stage | POV: you called grandpa for the answer
  People: Kemi, 23, gold blouse; Host Rex, 50, sparkly purple suit; Grandpa Obi on a big screen.
  HOOK: spotlight, drums, Host Rex: "Final answer?" Kemi, sweating: "I need to call my grandpa." Screen: Grandpa Obi, asleep, snores loudly. Buzzer.
  WORK: one fact a day, kitchen quizzes with Obi, bus, marking squares. Obi: "What did we learn?" Kemi: "Octopuses have three hearts." Obi: "And?" Kemi: "And you snore."
