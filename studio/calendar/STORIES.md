@@ -38,7 +38,7 @@ Then delete this JAN 1 part.
 The planners are digital (tablet or printed). Show a tablet or a page with a plain grid of empty squares and simple check marks. Never letters or numbers. Say exactly how many are marked. The same tablet or page in every shot of a story.
 
 ## People
-New original people for each story, made up by us: different ages, looks and clothes, one clear clothing color each. "3D animated style". Make one picture with everybody in it first and use it as the reference for all the others. Never a known character, studio, brand, team or real person, and never the people from his example.
+New original people for each story, made up by us: different ages, looks and clothes (see the drip rules). "3D animated style". Make one picture with everybody in it first and use it as the reference for all the others. Never a known character, studio, brand, team or real person, and never the people from his example.
 Google refuses a clip: reword once or change the scene; after 2 refusals for a video stop, and finish it with pictures plus the lines that worked, or move to the next story.
 
 ## Rules that stay
@@ -54,74 +54,107 @@ Only the "POV: ..." line on screen, the whole time, never on a face, no word cap
 - Money: a flashy thing may be lost, borrowed or given up. Never show the planner making somebody rich.
 - POV line = the hook in words, under 42 letters, makes you ask "what happened?".
 
+## NEW PEOPLE EVERY VIDEO, DRIPPED OUT, NEVER BORING (Michael, Dec 31 7:01 PM: "make sure the people are not constantly the same you can have them styled up in videos dripped just dont make the video boring make it entertaining")
+People:
+- A brand-new cast for every video. Never the yellow hoodie guy again, never a face, hair style or outfit from an earlier video. Keep the "Cast used" list below and check it first.
+- Mix it up from one video to the next: man or woman lead, age, skin tone, body type, hair, and voice. The two videos of one day must look nothing alike.
+- Inside ONE video the same person keeps the same face. They may change outfits between hook, work and payoff if the prompt says so clearly (face, hair and one signature piece stay, so you still know who it is).
+Drip:
+- The lead is always styled: pick 3 or 4 pieces from: varsity jacket, puffer vest, leather jacket, matching tracksuit, cargo pants, wide jeans, long coat, silk shirt, chunky sneakers, high boots, beanie, bucket hat, shades, chain, rings, watch, hoops, nails, fresh fade, waves, locs, braids with beads, curls, blowout.
+- One loud color or texture so they pop from the background. Old people get drip too, that is funny.
+- No brand names, logos, letters or well-known shoe shapes: "plain, no logos".
+- The payoff look is a level up from the work look: cleaner, sharper, more confident. Say it is style and confidence, never that the planner bought it.
+- Kids and teens: normal cool clothes for their age.
+Entertaining:
+- Something happens every 3 seconds: a fall, a look, a prop, an animal, a door, somebody new walks in.
+- Every video has: one big hook, one laugh line, one surprise nobody saw coming, one thing in the background worth watching twice.
+- Big faces, fast cuts, camera that moves (push in, whip to the next person, low angle for a hero walk). One hero walk or slow-motion moment in the payoff.
+- Short lines that real people would repeat to a friend. If a line only explains something, cut it or make it a joke.
+- Before spending credits read the script once: if any 5 seconds would be boring with the sound off, change them.
+Cast used: yellow hoodie young man with curly hair (01 to 04) | Nia, black box braids, cream sweater, and Sam, grey beard, denim shirt (05).
+
 ## HOOK STORIES (use these first, from the top, two a day; each: HOOK 8 s, WORK 9 s, PAYOFF 8 s)
 H1 MONEY MASTERY | fancy driveway, then a small apartment | POV: you bought the car before the budget
  People: Dre, 26, white jacket, sunglasses; Nana, 72, purple tracksuit.
+ LOOK (plain, no logos): Dre: tall, low fade, cream leather jacket, gold chain, square shades; later a grey hoodie and cargo pants; payoff a clean all-white set. Nana: silver afro, shiny purple tracksuit, big hoops, chunky white sneakers.
  HOOK: a shiny orange sports car slides into the driveway and crunches slowly into a row of trash cans; the door opens, Dre steps out like nothing happened. Nana from the porch: "Is that rented?" Dre: "...Until five o'clock." A hubcap rolls past.
  WORK: Dre returns the keys, rides the bus with a grocery bag, writes at the table, marks squares. Nana: "Where did it all go?" Dre: "I never looked." Nana: "So look." Dre: "I'm writing down every single thing."
  PAYOFF: same driveway, Dre pulls up on an old clean bicycle, parks it perfectly. Nana: "Is that one rented?" Dre: "Paid for. The planner's linked in the bio."
 H2 FIT & STRONG | packed gym | POV: the whole gym turned around
  People: Cole, 20, thin, light blue t-shirt; Big Ray, 45, huge, kind, black tank top.
+ LOOK (plain, no logos): Cole: freckles, messy blond curls, baggy light blue tee; payoff a fitted black sleeveless top, silver chain, fresh cut. Ray: bald, huge beard with one gold bead, black tank, lime green headband.
  HOOK: Cole pulls a bar off the rack, it tips, plates slide off one side and crash, then the other side. Silence. Everybody stares. Cole: "...I meant to do that." Ray, close: "No you didn't."
  WORK: early mornings, light weights done right, eating lunch, marking squares on the bench, seasons change in the window. Ray: "You came back?" Cole: "I wrote it down." Ray: "Again tomorrow?" Cole: "It's already on the page."
  PAYOFF: Cole, clearly stronger, lifts the same bar clean, whole gym turns around again, Ray grins. Ray: "You meant to do that." Cole: "Every square. The planner's linked in the bio."
 H3 DAILY HABIT BUILDER | basketball court in the evening | POV: you airballed it in front of everyone
  People: Jaylen, 17, red jersey with no number; Coach Dee, 50, grey hoodie, whistle.
+ LOOK (plain, no logos): Jaylen: short locs with red tips, plain red jersey, leg sleeve; payoff a white jersey, clean shoes. Coach Dee: long grey braids, cream tracksuit, whistle on a gold chain, tinted glasses.
  HOOK: last second, whole crowd standing, Jaylen shoots, the ball sails over everything and knocks a drink out of somebody's hand. Crowd: "Ohhh!" Coach Dee, hand on her face: "We talked about this." Jaylen: "Did we?"
  WORK: empty court at sunrise, rain on a driveway hoop, marking squares on the bleachers. Coach: "How many today?" Jaylen: "Same as yesterday. Fifty." Coach: "And tomorrow?" Jaylen: "Fifty."
  PAYOFF: same court, same shot, slow, swish, the net snaps. Coach whispers: "Fifty a day." Jaylen: "Every day. The planner's linked in the bio."
 H4 STUDY & SUCCESS | huge lecture hall | POV: the professor called on you
  People: Amir, 19, orange beanie; Professor Vale, 60, silver bun, long black coat.
+ LOOK (plain, no logos): Amir: wavy black hair, orange beanie, oversized brown varsity jacket without letters; payoff a long camel coat and thin glasses. Professor Vale: silver bun, long black coat, emerald earrings, pointy boots.
  HOOK: Amir asleep on his desk, his chair slides, he crashes down three steps with all his papers flying. Professor Vale: "Mr. Amir. The answer?" Amir on the floor: "...Tuesday?"
  WORK: one page a night, flash cards in a laundromat, on a skateboard, marking squares. Friend: "You read? For fun?" Amir: "Twenty minutes. Then I mark it." Friend: "Quiz me too."
  PAYOFF: the board is covered in shapes, hall is silent, Amir walks up and finishes it, chalk drops. Professor: "Who are you?" Amir: "I fell last time. The planner's linked in the bio."
 H5 BUSINESS BUILDER | office tower lobby, then a food truck | POV: you quit in the loudest way possible
  People: Rosa, 29, red blazer; Mr. Pike, 55, boss, grey suit, tiny mustache.
+ LOOK (plain, no logos): Rosa: glossy dark blowout, sharp red blazer, gold hoops, red nails; at work in an apron over a silk shirt. Mr. Pike: tiny mustache, grey suit too small, loud green tie.
  HOOK: elevator opens, Rosa rolls out a whole taco cart through the office, papers fly everywhere. Mr. Pike: "Rosa! What is THAT?" Rosa: "My two weeks' notice."
  WORK (3 months earlier): cooking at midnight, writing her plan, marking squares at her desk under the table. Coworker: "You're really doing this?" Rosa: "One thing a night." Coworker: "Save me a taco."
  PAYOFF: sunny street, long line at her cart, Mr. Pike is next. Mr. Pike, small: "Two, please." Rosa: "I planned for you. The planner's linked in the bio."
 H6 HOME & FAMILY BINDER | kitchen, birthday morning | POV: you forgot it was TODAY
  People: Dad Nate, 42, pink apron; twins Ava and Max, 6, party hats; Mom Kay, 40, yellow dress.
+ LOOK (plain, no logos): Nate: round belly, pink apron over a flowered silk shirt; payoff the same shirt with a white blazer. Kay: curly red hair, yellow jumpsuit, big sunglasses on her head. Twins: matching striped overalls.
  HOOK: front door bursts open, twenty kids run in, balloons, a pony looks through the window. Nate, holding one slice of toast: "That's TODAY?" Kay: "You booked the PONY?"
  WORK: he starts the binder, dates, lists on the fridge, twins mark squares. Max: "What's that one?" Nate: "Everything I forgot." Ava: "That's a lot of squares." Nate: "I know, sweetie."
  PAYOFF: next party, everything ready, Nate calmly opens the door one second before the knock; the pony wears a bow. Kay: "Who ARE you?" Nate: "It was on the page. The planner's linked in the bio."
 H7 CALM MIND JOURNAL | big meeting room | POV: you said it out loud by accident
  People: Theo, 30, mint sweater; Boss Lin, 48, white suit.
+ LOOK (plain, no logos): Theo: shoulder-length black hair, mint knit sweater, silver rings; payoff a mint suit. Boss Lin: white pantsuit, sharp black bob, pearl ear cuff.
  HOOK: packed meeting, Theo slams both hands on the table and shouts: "I can't do this anymore!" Everybody freezes. Boss Lin: "...I asked if you want coffee."
  WORK: writes it all out on a park bench, colors a mood square, walks, phone away. Sister: "What are you writing?" Theo: "Everything I didn't say." Sister: "All of it?" Theo: "I need more pages."
  PAYOFF: same room, same table, everybody tense, coffee spills everywhere, Theo calmly hands over a napkin. Boss Lin: "You okay?" Theo: "I already wrote it down. The planner's linked in the bio."
 H8 DAILY HABIT BUILDER | skate park | POV: you told everyone you could do it
  People: Mika, 18, yellow helmet, green overalls; Gus, 19, purple shirt, filming.
+ LOOK (plain, no logos): Mika: buzz cut dyed pink, green overalls, yellow helmet, chunky skate shoes. Gus: tall, purple bowling shirt, tiny round glasses.
  HOOK: Mika rolls down a giant ramp yelling "Watch this!", misses, flies into a foam pit, only a shoe sticks out. Gus: "I watched it." Mika, muffled: "Did you film it?"
  WORK: tiny ramp, falls, gets up, bigger ramp, tape on the board, marks squares. Gus: "Again?" Mika: "Ten tries a day." Gus: "That's nine." Mika: "Move."
  PAYOFF: giant ramp at sunset, lands it clean, Gus drops the phone. Gus: "I didn't film it!" Mika: "I marked it. The planner's linked in the bio."
 H9 MONEY MASTERY | luxury store | POV: your card said no
  People: Bri, 25, pink coat; Cashier Paul, 35, black vest.
+ LOOK (plain, no logos): Bri: long honey curls, fluffy pink coat, white boots, tiny shades; work a plain grey set; payoff a long white coat. Paul: black vest, slick hair, gold name pin without letters.
  HOOK: Bri with a tower of bags, tosses her hair, the machine beeps loud and red, the tower of bags falls in slow motion. Paul, whispers: "It said no." Bri: "Try it louder."
  WORK: cooks at home, sells old shoes to a friend, marks no-spend squares. Friend: "You? Staying in?" Bri: "It's a no-spend square." Friend: "How many?" Bri: "Look at that row!"
  PAYOFF: same store, Bri looks at one bag, smiles, puts it back and walks out like a movie star. Paul: "Nothing today?" Bri: "I could. I just don't need to. The planner's linked in the bio."
 H10 FIT & STRONG | soccer field in the rain | POV: you were always picked last
  People: Nico, 16, green shirt; Captain Sol, 17, tall, white shirt.
+ LOOK (plain, no logos): Nico: round glasses, curly brown mop, oversized green shirt, mismatched socks; payoff muddy green shirt and a headband. Sol: tall girl, high ponytail, white shirt. The goat: small, wears a tiny scarf.
  HOOK: two captains pick teams, only Nico and a goat are left. Sol points: "...We'll take the goat." The goat walks over. Nico: "Seriously?"
  WORK: dribbling around trash bins, sprints at dawn, the goat chases him, marks squares. Neighbor: "Is that goat training you?" Nico: "He's fast!" Neighbor: "You're getting faster." Nico: "It's on the page."
  PAYOFF: muddy final, Nico runs past everyone and scores, Sol slides in. Sol: "First pick. Every time." Nico: "I want the goat too. The planner's linked in the bio."
 H11 BUSINESS BUILDER | red carpet, then a garage | POV: nobody came to your grand opening
  People: Lou, 33, sky blue suit; Grandma Bea, 75, huge hat.
+ LOOK (plain, no logos): Lou: big man, sky blue suit, white sneakers, bow tie; Bea: giant feather hat, leopard coat, cane with a shiny top.
  HOOK: Lou cuts a giant ribbon, fireworks, confetti, music stops: empty street, one pigeon. Lou: "...Welcome?" Bea: "Did you tell anyone?"
  WORK: list of people to call, knocking on doors, marks a square per day, fixes the sign. Bea: "How many today?" Lou: "Three people." Bea: "Three's more than a pigeon."
  PAYOFF: same street full of people, Lou can't get through the door, the pigeon wears a tiny bow tie. Bea: "You told them." Lou: "One a day. The planner's linked in the bio."
 H12 STUDY & SUCCESS | quiz show stage | POV: you called grandpa for the answer
  People: Kemi, 23, gold blouse; Host Rex, 50, sparkly purple suit; Grandpa Obi on a big screen.
+ LOOK (plain, no logos): Kemi: tall curly puff, gold blouse, wide white pants. Rex: purple sequin suit, silver pompadour. Obi: velvet robe, thick glasses, slippers; payoff a tuxedo with the slippers.
  HOOK: spotlight, drums, Host Rex: "Final answer?" Kemi, sweating: "I need to call my grandpa." Screen: Grandpa Obi, asleep, snores loudly. Buzzer.
  WORK: one fact a day, kitchen quizzes with Obi, bus, marking squares. Obi: "What did we learn?" Kemi: "Octopuses have three hearts." Obi: "And?" Kemi: "And you snore."
  PAYOFF: stage again, Kemi answers before Rex finishes, lights explode, Obi jumps up in the crowd. Rex: "How?!" Kemi: "One fact a day. The planner's linked in the bio."
 H13 HOME & FAMILY BINDER | airport | POV: you were THAT family at the airport
  People: Mom Jo, 39, blue raincoat; Dad Abe, 41, tiny hat; Lily, 9, backpack shaped like a cloud.
+ LOOK (plain, no logos): Jo: bright blue raincoat, messy bun; payoff a matching cream travel set and shades. Abe: tiny hat, loud fruit shirt. Lily: cloud backpack, two puffs, silver boots.
  HOOK: the family runs through the airport, suitcase explodes, socks rain down. Jo: "Who has the passports?!" Everyone looks at each other. Lily: "What's a passport?"
  WORK: one page for papers, packing list, Lily marks squares, practice run around the sofa. Lily: "Passports?" Abe: "Check!" Lily: "Socks?" Jo: "Inside this time!"
  PAYOFF: same airport, calm walk in slow motion, another family runs past in a rain of socks. Lily: "That used to be us." Jo: "Page four, sweetie. The planner's linked in the bio."
 H14 CALM MIND JOURNAL | theater stage | POV: you froze in front of 500 people
  People: Ines, 27, violin, midnight blue dress; Teacher Omar, 64, brown corduroy.
+ LOOK (plain, no logos): Ines: long dark wavy hair, oversized leather jacket over her dress in the work part; payoff a midnight blue gown with the jacket on her shoulders. Omar: white curls, brown corduroy suit, red scarf. The cat: orange, one white paw.
  HOOK: curtain up, full hall, Ines lifts the bow, one horrible screech, a light falls behind her. Silence. One person claps. Omar in the front row: "That was... a note."
  WORK: writes the fear on a page, breathes on a fire escape, plays for a cat, colors squares. Omar: "Who was the audience?" Ines: "A cat." Omar: "Did he stay?" Ines: "For two songs."
  PAYOFF: same stage, she breathes, plays, whole hall stands, the cat sits in the front row. Omar: "Now that was a song." Ines: "I wrote the scary part down. The planner's linked in the bio."

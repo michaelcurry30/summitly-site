@@ -9,7 +9,7 @@ Michael downloads them from the Google Sheet and posts them himself on Only 1 Wo
 - Flow does NOT work in the online/cloud browser: Google answers "unusual activity". Do not try it there.
 - Budget: 50 free credits a day, back at 1:17 PM Central. Veo 3.1 Lite 8 s = 10 credits, pictures = 0. Two talking clips per video = 40 credits; the last 10 = one remake, or a third clip (an act in motion) when nothing failed. Never upgrade or pay.
 
-## The character (same every time)
+## OLD CHARACTER, DO NOT USE (Michael wants new people every video, see STORIES.md)
 Original character: young man about 20, warm brown skin, short dark curly hair, big brown eyes, mustard yellow hoodie, grey sweatpants, white socks.
 Reference picture in the project: "Tired young man looking at calen..." (first one made). Never name a film studio or known character in a prompt.
 
