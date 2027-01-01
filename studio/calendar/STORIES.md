@@ -34,7 +34,7 @@ python3 sharpen.py clip.mp4 clip_hd.mp4 for each clip (about 1.3 s per frame, so
 
 ## JAN 1 ONLY
 Video A = fix number 05 (coffee shop to bakery stand): its first and last clips are good (media/flow/st1_20261231_c1.mp4 use 0.2 to 5.25 s with the crop from example-story.json, and c2.mp4 use 0 to 1.45 and 4.36 to 7.25). Make only the middle with Omni: 10 s from st1_woman_kneading_dough_in_kitchen.webp (in the Flow project as "Woman kneading dough in kitchen"), shots: kneading at night, marking a square on the bus, icing cupcakes, carrying boxes; Sam: "You look tired, kid." Nia: "I am tired. I'm still marking it." Sam: "What if nobody buys it?" Nia: "Then I'll bake a better one." The line "One square at a time" (c2, 2.5 to 4.3) needs moving pictures too: use the wide shot 1.45 to 2.9 slowed a little or leave the line out. Put the new file in the 05 row of the Sheet (new link, new length, date stays) and call it the moving version. 10 credits.
-Video B = H1 from the HOOK STORIES (the car), 25 credits. The 15 left are for remakes.
+Video B = H1 (the car): Michael asked for it in his chat at 1:00 PM and it is being made there right now (25 credits, number 06, its own Sheet row). So on Jan 1 the 1:33 PM run makes ONLY Video A (10 credits) and leaves the car clips and the other credits alone.
 Then delete this JAN 1 part.
 
 ## Tracker look
