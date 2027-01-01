@@ -79,12 +79,6 @@ Entertaining:
 Cast used: yellow hoodie young man with curly hair (01 to 04) | Nia, black box braids, cream sweater, and Sam, grey beard, denim shirt (05).
 
 ## HOOK STORIES (use these first, from the top, two a day; each: HOOK 8 s, WORK 9 s, PAYOFF 8 s)
-H1 MONEY MASTERY | fancy driveway, then a small apartment | TITLE IDEA: you bought the car before the budget
- People: Dre, 26, white jacket, sunglasses; Nana, 72, purple tracksuit.
- LOOK (plain, no logos): Dre: tall, low fade, cream leather jacket, gold chain, square shades; later a grey hoodie and cargo pants; payoff a clean all-white set. Nana: silver afro, shiny purple tracksuit, big hoops, chunky white sneakers.
- HOOK: a shiny orange sports car slides into the driveway and crunches slowly into a row of trash cans; the door opens, Dre steps out like nothing happened. Nana from the porch: "Is that rented?" Dre: "...Until five o'clock." A hubcap rolls past.
- WORK: Dre returns the keys, rides the bus with a grocery bag, writes at the table, marks squares. Nana: "Where did it all go?" Dre: "I never looked." Nana: "So look." Dre: "I'm writing down every single thing."
- PAYOFF: same driveway, Dre pulls up on an old clean bicycle, parks it perfectly. Nana: "Is that one rented?" Dre: "Paid for. The planner's linked in the bio."
 H2 FIT & STRONG | packed gym | TITLE IDEA: the whole gym turned around
  People: Cole, 20, thin, light blue t-shirt; Big Ray, 45, huge, kind, black tank top.
  LOOK (plain, no logos): Cole: freckles, messy blond curls, baggy light blue tee; payoff a fitted black sleeveless top, silver chain, fresh cut. Ray: bald, huge beard with one gold bead, black tank, lime green headband.
@@ -240,6 +234,7 @@ In the stories below "Pictures" are only ideas for what happens in the work clip
  Clip 2: a small wooden boat on a lake. Amos: "So. How many days?" Eli: "I didn't count. I just didn't skip. The planner's linked in the bio."
 
 ## Made
+Video 06 = H1, Money Mastery, orange car crash + Nana (Jan 1). Spec: example-story.json. All moving, Omni 360p + sharpen.py. THIS IS THE STANDARD.
 Video 05 = story 1, Business Builder, coffee shop to market stand (Dec 31). Spec: example-story.json. It came out well: copy how it is built.
 
 ## Lessons from story 1 (made with stills in the middle: he did not like that)
@@ -247,3 +242,10 @@ Video 05 = story 1, Business Builder, coffee shop to market stand (Dec 31). Spec
 - Show one picture twice: first the whole picture, then a close-up of the hands or the tablet (zoom 1.8 to 2). That gives a new shot every 1.2 to 2 s from fewer pictures.
 - Odd things near a cut (a mug or an extra arm popping in): cut that piece out, use "crop" to go closer, or lay the voice over a picture ("voice").
 - Michael can also ask for the videos himself any time ("make my videos"): same steps, right away.
+
+## Lessons from video 06 (Omni works very well)
+- Omni talks with good lips and voices, 3 shots per clip, same faces. Lines are spoken fast: 10 s clips need about 20 words; an 8 s clip with 10 words had 2 s of silence at the end.
+- Free start picture of the exact moment BEFORE the crash, then "the car slides forward and bumps" = perfect hook.
+- Put nothing on top of a head that should also be on the eyes (he got 2 pairs of sunglasses). A mug got fake letters: crop it out or ask for no mug.
+- A single bad shot can be redone alone as a 4 s clip (4 credits). Same voice wording = same voice.
+- Cast used: Dre (tall, low fade, cream/white leather jacket) and Nana (silver afro, purple tracksuit).
