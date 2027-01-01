@@ -43,14 +43,14 @@ Reference picture in the project: "Tired young man looking at calen..." (first o
 ## Build and check
 - pip install pocketsphinx (--break-system-packages) if missing. python3 check_words.py clip.mp4 "his words" : every word right, and the speech times.
 - 4 frames a second contact sheet of each clip, look at every frame: two arms, two hands, same face and clothes, X marks do not change, nothing pops up, no text. Cut the end if he does something odd after talking.
-- spec.json + python3 build.py spec.json. Words on screen: ONLY the "POV: ..." line, on the whole time, never word captions. "low" sits on his hoodie, "high" at the top; never over his face.
+- spec.json + python3 build.py spec.json. Words on screen: NONE (no POV line since Jan 1). "low" sits on his hoodie, "high" at the top; never over his face.
 - Look at the finished video again (2 frames a second), check the words again, 26 to 30 s long, under 7.4 MB (set "rate":"1750k" in the spec). Look closely at the first and last frame of every act shot: the POV line must not touch his eyes or mouth (dishes and reading: "high"; bed and stretching: "low").
 - Clip fails: remake it with the last 10 credits, or use the act shot plan above. Never deliver one with a mistake.
 
 ## Words
 Real person talk, short. Never "free", no invented results or numbers, no medical or money promises. Last line always sends to the planners: "My planners are linked in the bio."
 Product: all 7 digital planners (Daily Habit Builder, Calm Mind Journal, Business Builder, Home & Family Binder, Fit & Strong, Money Mastery, Study & Success; 356 pages) in one bundle, $19.99, https://changinghabits4good.gumroad.com/l/bsutdd (check the price on the page now and then).
-Sheet caption = POV line + one-line lesson, blank line, "📒 All 7 of my digital habit planners, $19.99: <link>", blank line, 5 hashtags. Title ends " 📅 #shorts", under 60 characters.
+Sheet caption = one normal hook sentence (never "POV") + one-line lesson, blank line, "📒 All 7 of my digital habit planners, $19.99: <link>", blank line, 5 hashtags. Title ends " 📅 #shorts", under 60 characters.
 Column I "YouTube tags (copy and paste)": 12 comma-separated tags per video, topic words first (no # signs), always end with calendar habit, 3d animation, digital planner.
 Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&id=<file id>","⬇ Tap to download")
 
@@ -58,17 +58,17 @@ Download cell formula: =HYPERLINK("https://drive.google.com/uc?export=download&i
 01 stop waiting for motivation (bedroom) | 02 missed a day but didn't quit (kitchen) | 03 just 5 minutes (coffee table, night then morning) | short 01 motivation quit on day 3 (sunny hallway), replaced by 04 the same idea at 28 s (hallway; acts: bed, writing, marking the X, reading, stretching, dishes)
 
 ## Next (take from the top, move to Made; new place and new acts every video; the two lines are for the 2 talking clips, pick 4 to 6 acts that fit; add more ideas when under 4 are left)
-05 POV: you put your phone in another room | couch at night, then couch in the morning | "I didn't need more discipline. I needed my phone in the other room." / "One small change, one more X on the wall. My planners are linked in the bio."
-06 POV: you planned tomorrow tonight | bed with lamp, then sunny kitchen table | "Two minutes before bed, I write down three things for tomorrow. Just three." / "So when I wake up I'm not guessing. My planners are linked in the bio."
-07 POV: you did it tired | gym bag by the door on a rainy evening, then bathroom mirror morning | "I was tired. I went anyway, and I did half. Half still gets an X." / "Showing up tired is the whole trick. My planners are linked in the bio."
-08 POV: you stopped starting over on Monday | messy desk on a grey day, then tidy desk in sun | "Every time I slipped I'd say, I'll restart Monday. I've had a lot of Mondays." / "Now I restart the same day. That's it. My planners are linked in the bio."
-09 POV: day 30 looked different | balcony at sunset, then room with full calendar | "Thirty days ago I almost didn't bother drawing the first one." / "Now I just don't want an empty square. My planners are linked in the bio."
-10 POV: you picked one habit, not ten | whiteboard full of blank notes, then one calendar | "I used to try changing everything at once. It lasted about four days." / "So I picked one thing and one calendar. My planners are linked in the bio."
+05 TITLE IDEA: you put your phone in another room | couch at night, then couch in the morning | "I didn't need more discipline. I needed my phone in the other room." / "One small change, one more X on the wall. My planners are linked in the bio."
+06 TITLE IDEA: you planned tomorrow tonight | bed with lamp, then sunny kitchen table | "Two minutes before bed, I write down three things for tomorrow. Just three." / "So when I wake up I'm not guessing. My planners are linked in the bio."
+07 TITLE IDEA: you did it tired | gym bag by the door on a rainy evening, then bathroom mirror morning | "I was tired. I went anyway, and I did half. Half still gets an X." / "Showing up tired is the whole trick. My planners are linked in the bio."
+08 TITLE IDEA: you stopped starting over on Monday | messy desk on a grey day, then tidy desk in sun | "Every time I slipped I'd say, I'll restart Monday. I've had a lot of Mondays." / "Now I restart the same day. That's it. My planners are linked in the bio."
+09 TITLE IDEA: day 30 looked different | balcony at sunset, then room with full calendar | "Thirty days ago I almost didn't bother drawing the first one." / "Now I just don't want an empty square. My planners are linked in the bio."
+10 TITLE IDEA: you picked one habit, not ten | whiteboard full of blank notes, then one calendar | "I used to try changing everything at once. It lasted about four days." / "So I picked one thing and one calendar. My planners are linked in the bio."
 
 ## More POV ideas (one line each; write a second line and pick acts to make a 30 s video)
-S1 POV: it's 10 pm and you almost forgot | hallway calendar at night, marks today's square | "Almost forgot. Ten minutes still counts. My planners are linked in the bio."
-S2 POV: your only goal is one X | sunny desk, calendar on the wall | "I'm not chasing perfect. Just one X today. My planners are linked in the bio."
-S3 POV: you don't feel like it | rainy window, calendar beside it | "Don't feel like it? Me neither. Do two minutes. My planners are linked in the bio."
-S4 POV: the row is getting longer | morning kitchen, a full week of X marks | "Seven days. Nothing fancy. I just kept showing up. My planners are linked in the bio."
-S5 POV: new month, clean page | living room, empty calendar being hung up | "New page. Same guy. One square at a time. My planners are linked in the bio."
-S6 POV: you were about to skip | shoes by the door at dusk | "I was about to skip. Then I saw the row. My planners are linked in the bio."
+S1 TITLE IDEA: it's 10 pm and you almost forgot | hallway calendar at night, marks today's square | "Almost forgot. Ten minutes still counts. My planners are linked in the bio."
+S2 TITLE IDEA: your only goal is one X | sunny desk, calendar on the wall | "I'm not chasing perfect. Just one X today. My planners are linked in the bio."
+S3 TITLE IDEA: you don't feel like it | rainy window, calendar beside it | "Don't feel like it? Me neither. Do two minutes. My planners are linked in the bio."
+S4 TITLE IDEA: the row is getting longer | morning kitchen, a full week of X marks | "Seven days. Nothing fancy. I just kept showing up. My planners are linked in the bio."
+S5 TITLE IDEA: new month, clean page | living room, empty calendar being hung up | "New page. Same guy. One square at a time. My planners are linked in the bio."
+S6 TITLE IDEA: you were about to skip | shoes by the door at dusk | "I was about to skip. Then I saw the row. My planners are linked in the bio."

@@ -9,6 +9,7 @@ CLOSER: "crop":[x,y,zoom] on a clip, x,y 0-1 = left/top to right/bottom (hides s
 BEAT: "beat":{"drop":8.0,"mood":0} = our hip-hop story beat (beat.py); drop = the second the hook ends, mood 0-3, change it every video.
 MUSIC: "music":0.4 = louder music in the parts without talking (it still drops under voices). Stories with talking all the way: 0.22.
 POPS: "pops":[[12.4,520],[15.0,560]] = a soft pop at that second (a square gets marked).
+NO WORDS ON SCREEN since Jan 1 2027: leave "pov" out (Michael). pov_y is ignored then.
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
 import subprocess,sys,os,json,wave,numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -126,10 +127,10 @@ def build(out,SEG,AUD,mus,hits,VO=(),POPS=()):
     subprocess.run(f"ffmpeg -v error -y -i _v.mp4 -i voice.wav -i music.wav -filter_complex \"[1:a]aformat=channel_layouts=stereo,asplit[v][k];[2:a]aresample=48000,volume={MUSIC},aformat=channel_layouts=stereo[m];[m][k]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[mm];[v][mm]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]\" -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 160k -t {D} -movflags +faststart {out}",shell=True,check=True)
 
 if __name__=='__main__':
-    s=json.load(open(sys.argv[1])); a,b=s['pov']; e=s.get('emoji','\U0001F4C5')
+    s=json.load(open(sys.argv[1])); a,b=s.get('pov') or (None,None); e=s.get('emoji','\U0001F4C5')
     P=lambda y:ov([(a,None,360,y,44),(b,e,360,y+58,44)])
-    o={'low':P(850),'high':P(112)}
-    cap=lambda c:[(0,99,o[c.get('pov_y','low')])]
+    o={'low':P(850),'high':P(112)} if a else {}
+    cap=lambda c:[(0,99,o[c.get('pov_y','low')])] if a else []
     seg=[((c['image'],c['sec'],c['from'],c['to']),0,0,1,cap(c)) if 'image' in c else (c['file'],c['start'],c['end'],1,cap(c)) for c in s['clips']]
     au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips']) if 'file' in c and not c.get('mute')]
     MUSIC=s.get('music',.2); BEAT=s.get('beat')
