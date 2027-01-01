@@ -1,6 +1,6 @@
 # STORY VIDEOS (Michael, Dec 31 2026, 4:58 PM) - this is the style from now on
 He sent an example he likes: a 40 s 3D animated mini movie in a school gym. What makes it work (use the way it is told, never its people, story, lines or gym):
-- Starts in the middle of a problem, on a close-up of a face. No hello, no explaining.
+- Starts in the middle of a problem. No hello, no explaining.
 - Two or three people who talk to each other. Short lines, 2 to 6 words. Somebody doubts the hero.
 - A new picture every 1.5 to 2 seconds: close face, over the shoulder, wide room, hands.
 - Then the work, day after day. Then the same place again, and the one who doubted sees the change.
@@ -31,7 +31,7 @@ python3 sharpen.py clip.mp4 clip_hd.mp4 for each clip (about 1.3 s per frame, so
 
 ## JAN 1 ONLY
 Video A = fix number 05 (coffee shop to bakery stand): its first and last clips are good (media/flow/st1_20261231_c1.mp4 use 0.2 to 5.25 s with the crop from example-story.json, and c2.mp4 use 0 to 1.45 and 4.36 to 7.25). Make only the middle with Omni: 10 s from st1_woman_kneading_dough_in_kitchen.webp (in the Flow project as "Woman kneading dough in kitchen"), shots: kneading at night, marking a square on the bus, icing cupcakes, carrying boxes; Sam: "You look tired, kid." Nia: "I am tired. I'm still marking it." Sam: "What if nobody buys it?" Nia: "Then I'll bake a better one." The line "One square at a time" (c2, 2.5 to 4.3) needs moving pictures too: use the wide shot 1.45 to 2.9 slowed a little or leave the line out. Put the new file in the 05 row of the Sheet (new link, new length, date stays) and call it the moving version. 10 credits.
-Video B = the next story, 25 credits. The 15 left are for remakes.
+Video B = H1 from the HOOK STORIES (the car), 25 credits. The 15 left are for remakes.
 Then delete this JAN 1 part.
 
 ## Tracker look
@@ -44,9 +44,91 @@ Google refuses a clip: reword once or change the scene; after 2 refusals for a v
 ## Rules that stay
 Only the "POV: ..." line on screen, the whole time, never on a face, no word captions. No promised results: nobody gets rich, loses weight, gets cured or gets a number. The win is showing up, knowing where things are, or somebody noticing. Real person talk.
 
+## BIG HOOK FIRST (Michael, Dec 31 6:56 PM: "very good hooks like being dramatic or pulling up in a lambo and crashing getting bigger at the gym getting better at sports getting smarter etc anything that could still require my e-planner")
+- The first 2 seconds must be something big, loud, funny or shocking that you can understand with the sound off: a crash, a drop, a fall, a door flying open, everybody staring. Start in the MIDDLE of it, no build-up. Somebody talks or shouts in the first second.
+- Then a turn: why it happened, or "3 months earlier". Then the work with the planner. Then the payoff, bigger than the hook.
+- Kinds to rotate, never the same kind twice in a row: flashy car / gym / sports / getting smarter / money / work drama / family chaos / business.
+- The planner is the reason things change. It is on screen (the grid) in every clip 2.
+- Cars and clothes: made up, no badge, no brand name, no brand shape or logo; never say a car brand in a prompt. Crashes are silly and slow (hedge, trash cans, fountain, pile of boxes), nobody is hurt, nobody is a child driver.
+- Gym and sports: adults or teens getting stronger and better through months of training. No before/after weight, no numbers, no "this planner did it in 30 days", nobody gets mocked for their body.
+- Money: a flashy thing may be lost, borrowed or given up. Never show the planner making somebody rich.
+- POV line = the hook in words, under 42 letters, makes you ask "what happened?".
+
+## HOOK STORIES (use these first, from the top, two a day; each: HOOK 8 s, WORK 9 s, PAYOFF 8 s)
+H1 MONEY MASTERY | fancy driveway, then a small apartment | POV: you bought the car before the budget
+ People: Dre, 26, white jacket, sunglasses; Nana, 72, purple tracksuit.
+ HOOK: a shiny orange sports car slides into the driveway and crunches slowly into a row of trash cans; the door opens, Dre steps out like nothing happened. Nana from the porch: "Is that rented?" Dre: "...Until five o'clock." A hubcap rolls past.
+ WORK: Dre returns the keys, rides the bus with a grocery bag, writes at the table, marks squares. Nana: "Where did it all go?" Dre: "I never looked." Nana: "So look." Dre: "I'm writing down every single thing."
+ PAYOFF: same driveway, Dre pulls up on an old clean bicycle, parks it perfectly. Nana: "Is that one rented?" Dre: "Paid for. The planner's linked in the bio."
+H2 FIT & STRONG | packed gym | POV: the whole gym turned around
+ People: Cole, 20, thin, light blue t-shirt; Big Ray, 45, huge, kind, black tank top.
+ HOOK: Cole pulls a bar off the rack, it tips, plates slide off one side and crash, then the other side. Silence. Everybody stares. Cole: "...I meant to do that." Ray, close: "No you didn't."
+ WORK: early mornings, light weights done right, eating lunch, marking squares on the bench, seasons change in the window. Ray: "You came back?" Cole: "I wrote it down." Ray: "Again tomorrow?" Cole: "It's already on the page."
+ PAYOFF: Cole, clearly stronger, lifts the same bar clean, whole gym turns around again, Ray grins. Ray: "You meant to do that." Cole: "Every square. The planner's linked in the bio."
+H3 DAILY HABIT BUILDER | basketball court in the evening | POV: you airballed it in front of everyone
+ People: Jaylen, 17, red jersey with no number; Coach Dee, 50, grey hoodie, whistle.
+ HOOK: last second, whole crowd standing, Jaylen shoots, the ball sails over everything and knocks a drink out of somebody's hand. Crowd: "Ohhh!" Coach Dee, hand on her face: "We talked about this." Jaylen: "Did we?"
+ WORK: empty court at sunrise, rain on a driveway hoop, marking squares on the bleachers. Coach: "How many today?" Jaylen: "Same as yesterday. Fifty." Coach: "And tomorrow?" Jaylen: "Fifty."
+ PAYOFF: same court, same shot, slow, swish, the net snaps. Coach whispers: "Fifty a day." Jaylen: "Every day. The planner's linked in the bio."
+H4 STUDY & SUCCESS | huge lecture hall | POV: the professor called on you
+ People: Amir, 19, orange beanie; Professor Vale, 60, silver bun, long black coat.
+ HOOK: Amir asleep on his desk, his chair slides, he crashes down three steps with all his papers flying. Professor Vale: "Mr. Amir. The answer?" Amir on the floor: "...Tuesday?"
+ WORK: one page a night, flash cards in a laundromat, on a skateboard, marking squares. Friend: "You read? For fun?" Amir: "Twenty minutes. Then I mark it." Friend: "Quiz me too."
+ PAYOFF: the board is covered in shapes, hall is silent, Amir walks up and finishes it, chalk drops. Professor: "Who are you?" Amir: "I fell last time. The planner's linked in the bio."
+H5 BUSINESS BUILDER | office tower lobby, then a food truck | POV: you quit in the loudest way possible
+ People: Rosa, 29, red blazer; Mr. Pike, 55, boss, grey suit, tiny mustache.
+ HOOK: elevator opens, Rosa rolls out a whole taco cart through the office, papers fly everywhere. Mr. Pike: "Rosa! What is THAT?" Rosa: "My two weeks' notice."
+ WORK (3 months earlier): cooking at midnight, writing her plan, marking squares at her desk under the table. Coworker: "You're really doing this?" Rosa: "One thing a night." Coworker: "Save me a taco."
+ PAYOFF: sunny street, long line at her cart, Mr. Pike is next. Mr. Pike, small: "Two, please." Rosa: "I planned for you. The planner's linked in the bio."
+H6 HOME & FAMILY BINDER | kitchen, birthday morning | POV: you forgot it was TODAY
+ People: Dad Nate, 42, pink apron; twins Ava and Max, 6, party hats; Mom Kay, 40, yellow dress.
+ HOOK: front door bursts open, twenty kids run in, balloons, a pony looks through the window. Nate, holding one slice of toast: "That's TODAY?" Kay: "You booked the PONY?"
+ WORK: he starts the binder, dates, lists on the fridge, twins mark squares. Max: "What's that one?" Nate: "Everything I forgot." Ava: "That's a lot of squares." Nate: "I know, sweetie."
+ PAYOFF: next party, everything ready, Nate calmly opens the door one second before the knock; the pony wears a bow. Kay: "Who ARE you?" Nate: "It was on the page. The planner's linked in the bio."
+H7 CALM MIND JOURNAL | big meeting room | POV: you said it out loud by accident
+ People: Theo, 30, mint sweater; Boss Lin, 48, white suit.
+ HOOK: packed meeting, Theo slams both hands on the table and shouts: "I can't do this anymore!" Everybody freezes. Boss Lin: "...I asked if you want coffee."
+ WORK: writes it all out on a park bench, colors a mood square, walks, phone away. Sister: "What are you writing?" Theo: "Everything I didn't say." Sister: "All of it?" Theo: "I need more pages."
+ PAYOFF: same room, same table, everybody tense, coffee spills everywhere, Theo calmly hands over a napkin. Boss Lin: "You okay?" Theo: "I already wrote it down. The planner's linked in the bio."
+H8 DAILY HABIT BUILDER | skate park | POV: you told everyone you could do it
+ People: Mika, 18, yellow helmet, green overalls; Gus, 19, purple shirt, filming.
+ HOOK: Mika rolls down a giant ramp yelling "Watch this!", misses, flies into a foam pit, only a shoe sticks out. Gus: "I watched it." Mika, muffled: "Did you film it?"
+ WORK: tiny ramp, falls, gets up, bigger ramp, tape on the board, marks squares. Gus: "Again?" Mika: "Ten tries a day." Gus: "That's nine." Mika: "Move."
+ PAYOFF: giant ramp at sunset, lands it clean, Gus drops the phone. Gus: "I didn't film it!" Mika: "I marked it. The planner's linked in the bio."
+H9 MONEY MASTERY | luxury store | POV: your card said no
+ People: Bri, 25, pink coat; Cashier Paul, 35, black vest.
+ HOOK: Bri with a tower of bags, tosses her hair, the machine beeps loud and red, the tower of bags falls in slow motion. Paul, whispers: "It said no." Bri: "Try it louder."
+ WORK: cooks at home, sells old shoes to a friend, marks no-spend squares. Friend: "You? Staying in?" Bri: "It's a no-spend square." Friend: "How many?" Bri: "Look at that row!"
+ PAYOFF: same store, Bri looks at one bag, smiles, puts it back and walks out like a movie star. Paul: "Nothing today?" Bri: "I could. I just don't need to. The planner's linked in the bio."
+H10 FIT & STRONG | soccer field in the rain | POV: you were always picked last
+ People: Nico, 16, green shirt; Captain Sol, 17, tall, white shirt.
+ HOOK: two captains pick teams, only Nico and a goat are left. Sol points: "...We'll take the goat." The goat walks over. Nico: "Seriously?"
+ WORK: dribbling around trash bins, sprints at dawn, the goat chases him, marks squares. Neighbor: "Is that goat training you?" Nico: "He's fast!" Neighbor: "You're getting faster." Nico: "It's on the page."
+ PAYOFF: muddy final, Nico runs past everyone and scores, Sol slides in. Sol: "First pick. Every time." Nico: "I want the goat too. The planner's linked in the bio."
+H11 BUSINESS BUILDER | red carpet, then a garage | POV: nobody came to your grand opening
+ People: Lou, 33, sky blue suit; Grandma Bea, 75, huge hat.
+ HOOK: Lou cuts a giant ribbon, fireworks, confetti, music stops: empty street, one pigeon. Lou: "...Welcome?" Bea: "Did you tell anyone?"
+ WORK: list of people to call, knocking on doors, marks a square per day, fixes the sign. Bea: "How many today?" Lou: "Three people." Bea: "Three's more than a pigeon."
+ PAYOFF: same street full of people, Lou can't get through the door, the pigeon wears a tiny bow tie. Bea: "You told them." Lou: "One a day. The planner's linked in the bio."
+H12 STUDY & SUCCESS | quiz show stage | POV: you called your grandma for the answer
+ People: Kemi, 23, gold blouse; Host Rex, 50, sparkly purple suit; Grandpa Obi on a big screen.
+ HOOK: spotlight, drums, Host Rex: "Final answer?" Kemi, sweating: "I need to call my grandpa." Screen: Grandpa Obi, asleep, snores loudly. Buzzer.
+ WORK: one fact a day, kitchen quizzes with Obi, bus, marking squares. Obi: "What did we learn?" Kemi: "Octopuses have three hearts." Obi: "And?" Kemi: "And you snore."
+ PAYOFF: stage again, Kemi answers before Rex finishes, lights explode, Obi jumps up in the crowd. Rex: "How?!" Kemi: "One fact a day. The planner's linked in the bio."
+H13 HOME & FAMILY BINDER | airport | POV: you were THAT family at the airport
+ People: Mom Jo, 39, blue raincoat; Dad Abe, 41, tiny hat; Lily, 9, backpack shaped like a cloud.
+ HOOK: the family runs through the airport, suitcase explodes, socks rain down. Jo: "Who has the passports?!" Everyone looks at each other. Lily: "What's a passport?"
+ WORK: one page for papers, packing list, Lily marks squares, practice run around the sofa. Lily: "Passports?" Abe: "Check!" Lily: "Socks?" Jo: "Inside this time!"
+ PAYOFF: same airport, calm walk in slow motion, another family runs past in a rain of socks. Lily: "That used to be us." Jo: "Page four, sweetie. The planner's linked in the bio."
+H14 CALM MIND JOURNAL | theater stage | POV: you froze in front of 500 people
+ People: Ines, 27, violin, midnight blue dress; Teacher Omar, 64, brown corduroy.
+ HOOK: curtain up, full hall, Ines lifts the bow, one horrible screech, a light falls behind her. Silence. One person claps. Omar in the front row: "That was... a note."
+ WORK: writes the fear on a page, breathes on a fire escape, plays for a cat, colors squares. Omar: "Who was the audience?" Ines: "A cat." Omar: "Did he stay?" Ines: "For two songs."
+ PAYOFF: same stage, she breathes, plays, whole hall stands, the cat sits in the front row. Omar: "Now that was a song." Ines: "I wrote the scary part down. The planner's linked in the bio."
+
 In the stories below "Pictures" are only ideas for what happens in the work clip; "Clip 2" is the payoff clip. Stories without a WORK CLIP line: write one the same way.
 
-## Stories (two a day from the top, always two different planners and places; move to Made; write new ones when under 6 are left)
+## QUIET SPARE STORIES (only after the HOOK STORIES; give each a big hook first. Old heading: two a day from the top, always two different planners and places; move to Made; write new ones when under 6 are left)
 2 FIT & STRONG | apartment stairs, then a park hill | POV: you tracked it instead of quitting
  People: Marcus, 35, big build, orange t-shirt; his daughter Zoe, 8, purple jacket.
  Clip 1: Marcus out of breath halfway up the stairs, Zoe waiting on top. Zoe: "Dad, are you stopping again?" Marcus: "Just today. Tomorrow I'm writing it down."
