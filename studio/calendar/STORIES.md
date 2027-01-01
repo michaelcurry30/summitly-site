@@ -32,11 +32,6 @@ Start pictures (free): one with everybody for clip 1; use it as the reference fo
 ## After the clips
 python3 sharpen.py clip.mp4 clip_hd.mp4 for each clip (about 1.3 s per frame, so 13 minutes a video; run it in the background and wait for it), then build.py with only "file" clips, "rate":"2000k", "beat" and "music":0.3 (see SOUND). Check quiet spots on voice.wav: none over 0.6 s, 1 s at the very end.
 
-## JAN 1 ONLY
-Video A = fix number 05 (coffee shop to bakery stand): its first and last clips are good (media/flow/st1_20261231_c1.mp4 use 0.2 to 5.25 s with the crop from example-story.json, and c2.mp4 use 0 to 1.45 and 4.36 to 7.25). Make only the middle with Omni: 10 s from st1_woman_kneading_dough_in_kitchen.webp (in the Flow project as "Woman kneading dough in kitchen"), shots: kneading at night, marking a square on the bus, icing cupcakes, carrying boxes; Sam: "You look tired, kid." Nia: "I am tired. I'm still marking it." Sam: "What if nobody buys it?" Nia: "Then I'll bake a better one." The line "One square at a time" (c2, 2.5 to 4.3) needs moving pictures too: use the wide shot 1.45 to 2.9 slowed a little or leave the line out. Put the new file in the 05 row of the Sheet (new link, new length, date stays) and call it the moving version. 10 credits.
-Video B = H1 (the car): Michael asked for it in his chat at 1:00 PM and it is being made there right now (25 credits, number 06, its own Sheet row). So on Jan 1 the 1:33 PM run makes ONLY Video A (10 credits) and leaves the car clips and the other credits alone.
-Then delete this JAN 1 part.
-
 ## Tracker look
 The planners are digital (tablet or printed). Show a tablet or a page with a plain grid of empty squares and simple check marks. Never letters or numbers. Say exactly how many are marked. The same tablet or page in every shot of a story.
 
@@ -234,6 +229,7 @@ In the stories below "Pictures" are only ideas for what happens in the work clip
  Clip 2: a small wooden boat on a lake. Amos: "So. How many days?" Eli: "I didn't count. I just didn't skip. The planner's linked in the bio."
 
 ## Made
+Video 05 fixed on Jan 1 with real moving scenes (media/flow/story-05-moving.mp4) and posted. Videos 05 and 06 are both posted.
 Video 06 = H1, Money Mastery, orange car crash + Nana (Jan 1). Spec: example-story.json. All moving, Omni 360p + sharpen.py. THIS IS THE STANDARD.
 Video 05 = story 1, Business Builder, coffee shop to market stand (Dec 31). Spec: example-story.json. It came out well: copy how it is built.
 
