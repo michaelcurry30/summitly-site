@@ -42,6 +42,60 @@ Google refuses a clip: reword once or change the scene; after 2 refusals for a v
 ## Rules that stay
 NO words on screen at all. No promised results: nobody gets rich, loses weight, gets cured or gets a number. The win is showing up, knowing where things are, or somebody noticing. Real person talk.
 
+## REACTION FORMULA (Michael, Jan 1 9:18 PM: "try to make videos like his, his hook always looks shocking or has a reaction in every video") - THIS IS THE SHAPE OF EVERY VIDEO FROM NOW ON
+He sent the creator @denysreach. We looked at five of his reels (15.4M, 5.2M, 4M, 1.8M and a new one), second by second. Use the way they are BUILT. Never his people (beanie boy with curly red hair, white shirt with a green planet), his tattoo, paint or wedding stories, his lines, or his look.
+How they are built, 23 to 26 s:
+1. 0.0 to 1.0 s: the disaster is ALREADY happening in the very first frame (something is flying, spilling, smashing). Not one frame of calm before it.
+2. 1 to 2.5 s: REACTION. The person it happened to, big in the frame: eyes huge, mouth wide open, hands on the head. They scream 2 to 4 words.
+3. 2.5 to 5 s: why it is terrible, in one short line ("That's from 1989!"), then a third person comes in with a DEADLINE.
+4. 5 to 7 s: the hero, scared but sure: "I can fix it."
+5. 7 to 15 s: the fixing, quick close details, and a MOMENT WHERE IT LOOKS WORSE: second big reaction.
+6. 15 to 20 s: the big proud reveal, crowd or light behind it, then why it matters: the tough one tears up.
+7. Last 1 to 2 s: TWIST. It starts to happen again, scream, cut. The last frame runs into the first frame, so people watch it twice.
+Also: a cut every 1 to 1.5 s; every cut shows a face reacting or the thing that broke; at least 4 different big reactions in a video; 3 or 4 people with very different shapes (huge, tiny, old, kid); one loud color per person; bright clean backgrounds; the camera at face height, looking a bit up at the scary one.
+In the prompts: "extreme cartoon reaction, eyes huge, mouth wide open", 4 or 5 shots per clip with the seconds ("Shot 1, 0 to 1 second: ..."). In the edit: cut dead time hard and punch in (crop) on the scream if Google left a shot longer than 2 s.
+The reaction inside the video may be close. The THUMBNAIL stays waist up or wider (his rule).
+Caption and title, first person, what went wrong, with three dots: "I broke a champion's trophy…🏆".
+Still true: no words on screen (this creator has them, Michael said no), new people each video, the planner is what fixes it, no promised results.
+Shape: clip 1 DISASTER 8 s (parts 1 to 4) | clip 2 FIX 9 s (part 5) | clip 3 REVEAL + TWIST 8 s (parts 6 and 7). The planner line comes right before the twist.
+
+## REACTION STORIES (use these FIRST, from the top, two a day; then the HOOK STORIES, rewritten to the formula)
+R1 FIT & STRONG | bright gym | TITLE: I broke a champion's trophy…🏆
+ People: Cole, 20, skinny, messy blond curls, baggy light blue tee; Big Ray, 45, gigantic, bald, huge beard with one gold bead, black tank, lime headband; Granny Flo, 74, tiny, pink tracksuit, runs the front desk.
+ DISASTER: first frame: a weight plate already rolling through the air off Cole's bar, it smashes a giant gold trophy to pieces. Ray, hands on his head, screams: "My TROPHY!" Cole: "Oops." Ray, close, lip shaking: "That's from 1989!" Flo pops up: "Next contest's in spring, Ray." Cole, gulps: "I'll win you a new one."
+ FIX: Ray: "YOU?" Cole marks a square on the tablet grid. Cole at dawn with tiny weights, then bigger. Cole: "Day forty!" Ray: "Your shirt's on backwards!" the glued trophy falls apart again, both scream.
+ REVEAL: spotlight, Cole strong now lifts the bar, crowd jumps. He hands Ray a small shiny cup. Ray cries: "It's beautiful." Cole: "Every square. Planner's linked in the bio." TWIST: Flo's elbow bumps the cup, it falls in slow motion, all three scream.
+R2 DAILY HABIT BUILDER | packed basketball court | TITLE: I hit the mayor with a basketball…🏀
+ People: Jaylen, 17, short locs with red tips, plain red jersey; Mayor Bloom, 60, very round, white suit, purple hat, giant tray of nachos; Coach Dee, 50, long grey braids, cream tracksuit, gold whistle.
+ DISASTER: first frame: the ball already in mid-air hits the nacho tray, cheese explodes over the white suit. Mayor: "My SUIT!" Jaylen, hands on his head: "That was my shot!" Coach Dee: "The hoop's over THERE!" Mayor, dripping, slow: "Final's in June. I'll be watching." Jaylen: "I'll be ready."
+ FIX: sunrise, empty court, shots. Coach: "How many?" Jaylen: "Fifty." rain, driveway hoop, square marked. Coach: "And today?" Jaylen: "Fifty." ball bounces back and knocks over ten trash cans, Coach's huge face: "JAYLEN!"
+ REVEAL: last second, Mayor hides behind an umbrella, swish, silence, then the hall explodes. Mayor peeks out, teary: "He made it." Jaylen: "Fifty a day. Planner's linked in the bio." TWIST: the ball bounces off the floor toward new nachos, Mayor: "NO!"
+R3 MONEY MASTERY | small apartment, window over a busy street | TITLE: I dropped the rent out the window…💸
+ People: Bri, 25, long honey curls, fluffy pink coat; Roommate Otis, 27, very tall and thin, yellow robe, shower cap; Landlady Mrs. Crane, 70, tiny, black dress, giant glasses.
+ DISASTER: first frame: a glass jar already tipping out of the window, play-money style bills raining down. Otis: "That was RENT!" Bri, both hands on her face, screams. A pigeon flies off with one bill. Door bangs, Mrs. Crane: "Friday. All of it." Bri: "I have a plan." Otis: "Since WHEN?"
+ FIX: Bri fills the tablet grid, sells shoes, cooks. Otis: "Beans. AGAIN?" Bri: "It's a no-spend square!" Otis lifts the lid, more beans, extreme horror face. Bri: "Look at that row!"
+ REVEAL: door opens, Bri holds out the full envelope. Mrs. Crane's glasses slide down: "You're... early." Her lip shakes. Otis faints happy. Bri: "I wrote it all down. Planner's linked in the bio." TWIST: the cat slowly pushes the new jar toward the window, both: "NO, NO, NO!"
+R4 STUDY & SUCCESS | science fair | TITLE: I exploded on my professor…🌋
+ People: Amir, 19, wavy black hair, big headphones, no beanie, brown varsity jacket without letters; Professor Vale, 60, very tall, silver bun, white lab coat; Pim, 9, little sister, green overalls.
+ DISASTER: first frame: green foam already bursting out of a model volcano, it covers Professor Vale from head to toe. Only her eyes blink. Pim screams: "You got the TEACHER!" Amir, mouth wide open: "It was the small button!" Vale, calm and scary: "Final exam. Monday." Amir: "I'll pass it."
+ FIX: one page a night, laundromat, bus, squares marked. Pim: "Volcano fact?" Amir: "They're loud!" Pim: "That's NOT a fact!" night before, all notes fly out of the window, extreme scream.
+ REVEAL: silent hall, Vale turns the paper around, a big gold star. Everybody gasps. Vale wipes one tear: "You read it." Amir: "One page a night. Planner's linked in the bio." TWIST: Pim: "What does the BIG button do?" click, foam, scream.
+R5 BUSINESS BUILDER | food truck opening day | TITLE: I sprayed the food critic…🌶️
+ People: Rosa, 29, glossy dark blowout, red apron over a gold silk shirt; Critic Mr. Pike, 55, thin, all-white suit, tiny mustache; Uncle Beto, 62, wide, flowered shirt, cook.
+ DISASTER: first frame: a hot sauce bottle already bursting, red sauce hits the white suit in slow motion. Pike, frozen, mouth wide open. Beto: "That's the CRITIC!" Rosa screams. Pike, whispers: "I return Saturday." Beto: "We're finished!" Rosa: "No. We've got a plan."
+ FIX: Rosa marks squares, tastes, writes, calls people. Beto: "Batch nine!" Rosa: "Too hot!" Beto: "Batch ten!" Rosa breathes cartoon steam, eyes huge. Beto: "So... that's a no?"
+ REVEAL: Saturday, long line, Pike in a plastic raincoat takes one bite. Silence. Lip shakes: "My mother made this." Everyone cheers. Rosa: "One step a day. Planner's linked in the bio." TWIST: Pike: "More sauce?" the bottle swells, everybody ducks and screams.
+R6 HOME & FAMILY BINDER | garden wedding | TITLE: I dropped the wedding cake…🎂
+ People: Nate, 42, round belly, pink apron over a flowered shirt; Bride Kay, 30, curly red hair, white jumpsuit; Grandma Opal, 80, tiny, turquoise dress, huge earrings.
+ DISASTER: first frame: a five-layer cake already in the air above Nate's empty hands, it lands on the harp. Kay: "My CAKE!" Nate on his knees, hands on his head. Opal: "Guests. One hour." Kay: "We're DOOMED!" Nate holds up the tablet: "Page twelve. Plan B."
+ FIX: Nate and Opal run, bake cupcakes, squares marked. Opal: "Flour!" a cloud, both white like ghosts, scream at each other. Nate: "Next square!" the cupcake tower leans. Kay: "That's WORSE!"
+ REVEAL: curtain opens, a glowing tower of cupcakes, guests gasp. Opal tears up: "That's my recipe." Kay hugs them. Nate: "It was on the page. Planner's linked in the bio." TWIST: a dog runs under the table with the tablecloth, tower tips, all scream.
+R7 CALM MIND JOURNAL | big glass meeting room | TITLE: I shared the wrong screen…😳
+ People: Theo, 30, shoulder-length black hair, mint sweater; Boss Lin, 48, sharp black bob, white pantsuit; Gary, 50, very wide, orange tie, always eating.
+ DISASTER: first frame: everybody already turned to Theo with open mouths, the big screen shows a drawing of Boss Lin as an angry dragon. Gary drops his donut: "Is that the BOSS?" Theo screams and dives for the cable. Lin, slow: "Is that... me?" Gary: "He's gone." Theo: "I can explain. Tomorrow."
+ FIX: Theo writes it out on a bench, colors one square a day. Sister: "All feelings?" Theo: "And one dragon." Sister: "Did you say sorry?" Theo's extreme scared face: "I have to TALK to her?"
+ REVEAL: Theo stands in front of Lin. Theo: "I was stressed. I'm sorry." Silence. She opens her own notebook: a drawing of herself as a dragon. Lin, teary: "You got the nose right." Theo: "Write it down first. Planner's linked in the bio." TWIST: Gary: "Guys, it's still on the big screen!" the whole street outside is looking in, scream.
+
 ## BIG HOOK FIRST (Michael, Dec 31 6:56 PM: "very good hooks like being dramatic or pulling up in a lambo and crashing getting bigger at the gym getting better at sports getting smarter etc anything that could still require my e-planner")
 - The first 2 seconds must be something big, loud, funny or shocking that you can understand with the sound off: a crash, a drop, a fall, a door flying open, everybody staring. Start in the MIDDLE of it, no build-up. Somebody talks or shouts in the first second.
 - Then a turn: why it happened, or "3 months earlier". Then the work with the planner. Then the payoff, bigger than the hook.
@@ -96,7 +150,7 @@ Entertaining:
 - Before spending credits read the script once: if any 5 seconds would be boring with the sound off, change them.
 Cast used: yellow hoodie young man with curly hair (01 to 04) | Nia, black box braids, cream sweater, and Sam, grey beard, denim shirt (05).
 
-## HOOK STORIES (use these first, from the top, two a day; each: HOOK 8 s, WORK 9 s, PAYOFF 8 s)
+## HOOK STORIES (only after the REACTION STORIES R1 to R7, and change each to the REACTION FORMULA first; some people are used there already, give those new ones; each: HOOK 8 s, WORK 9 s, PAYOFF 8 s)
 H2 FIT & STRONG | packed gym | TITLE IDEA: the whole gym turned around
  People: Cole, 20, thin, light blue t-shirt; Big Ray, 45, huge, kind, black tank top.
  LOOK (plain, no logos): Cole: freckles, messy blond curls, baggy light blue tee; payoff a fitted black sleeveless top, silver chain, fresh cut. Ray: bald, huge beard with one gold bead, black tank, lime green headband.
