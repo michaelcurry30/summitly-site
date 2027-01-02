@@ -9,7 +9,7 @@ His words: "more intresting when it comes to tracking in all the planners ... di
 So every video: one planner, one place, one small story, and the TRACKING is what changes things.
 
 ## NO "POV" ANYWHERE (Michael, Jan 1 12:34 PM: "take the POV stuff off my 3d animated videos")
-No POV line and no other words on the video. Leave "pov" and "emoji" out of spec.json. Do not start the caption, title or video name with "POV". "TITLE IDEA" in the stories is only for the YouTube title and the first caption line, as a normal sentence.
+No POV line on the video (only the one-word captions, see WORDS ON THE SCREEN). Leave "pov" and "emoji" out of spec.json. Do not start the caption, title or video name with "POV". "TITLE IDEA" in the stories is only for the YouTube title and the first caption line, as a normal sentence.
 
 ## EVERY SECOND IS REAL MOVING VIDEO WITH TALKING (Michael, Dec 31 5:50 PM: "its still showing different pictures not the talking and moving through the whole video")
 NO still pictures in a video, ever again. No say.py voices either: the people you see are the ones talking, mouths moving, from the first second to the last. Pictures are only the starting frame and reference for a clip.
@@ -40,7 +40,14 @@ New original people for each story, made up by us: different ages, looks and clo
 Google refuses a clip: reword once or change the scene; after 2 refusals for a video stop, and finish it with pictures plus the lines that worked, or move to the next story.
 
 ## Rules that stay
-NO words on screen at all. No promised results: nobody gets rich, loses weight, gets cured or gets a number. The win is showing up, knowing where things are, or somebody noticing. Real person talk.
+Only the one-word captions on screen. No promised results: nobody gets rich, loses weight, gets cured or gets a number. The win is showing up, knowing where things are, or somebody noticing. Real person talk.
+
+## WORDS ON THE SCREEN: ONE AT A TIME, EXACTLY WHEN IT IS SAID (Michael, Jan 1 9:59 PM: "yes the exact same way same timing as the talking nothing off"). This replaces every older "no words on screen" line in this file.
+One word, capital letters, white with a black edge, in the middle of the picture, with . ? ! kept. Each word shows up the moment the voice says it. Our own font (Anton). Still NEVER "POV", a title, emoji or any other writing, and Google's clips must still be made with "no subtitles, no text" (ours are added after).
+How (example-story.json has all of it): in spec.json "captions": true, and on every talking clip "say": "the exact words heard in that piece" (take them from the Flow prompt and check them against check_words.py; if the person said something else, write what is really said).
+CHECK, never skip it: for each clip captions.sheet(clip,"sp.png") and look at it. Every red line must stand on the left edge of its own voice stripe. Then look at frames: right word, right moment, not over the eyes.
+Fixes: [["line one",4.6,6.45],["line two",8.2,9.85]] as "say" when a sound effect between lines confuses it; "nudge":{"FIVE!":7.63} for one wrong word (second in the source file; long shouted words need it); "hold":[["O'CLOCK.",0,0.19]] when a word is cut in two by a camera cut; "cap_y":0.7 when it covers a face.
+A word more than 0.05 s off = fix it before posting. Needs pip: pocketsphinx scipy pillow numpy.
 
 ## REACTION FORMULA (Michael, Jan 1 9:18 PM: "try to make videos like his, his hook always looks shocking or has a reaction in every video") - THIS IS THE SHAPE OF EVERY VIDEO FROM NOW ON
 He sent the creator @denysreach. We looked at five of his reels (15.4M, 5.2M, 4M, 1.8M and a new one), second by second. Use the way they are BUILT. Never his people (beanie boy with curly red hair, white shirt with a green planet), his tattoo, paint or wedding stories, his lines, or his look.
@@ -56,7 +63,7 @@ Also: a cut every 1 to 1.5 s; every cut shows a face reacting or the thing that 
 In the prompts: "extreme cartoon reaction, eyes huge, mouth wide open", 4 or 5 shots per clip with the seconds ("Shot 1, 0 to 1 second: ..."). In the edit: cut dead time hard and punch in (crop) on the scream if Google left a shot longer than 2 s.
 The reaction inside the video may be close. The THUMBNAIL stays waist up or wider (his rule).
 Caption and title, first person, what went wrong, with three dots: "I broke a champion's trophy…🏆".
-Still true: no words on screen (this creator has them, Michael said no), new people each video, the planner is what fixes it, no promised results.
+Still true: new people each video, the planner is what fixes it, no promised results.
 Shape: clip 1 DISASTER 8 s (parts 1 to 4) | clip 2 FIX 9 s (part 5) | clip 3 REVEAL + TWIST 8 s (parts 6 and 7). The planner line comes right before the twist.
 
 ## REACTION STORIES (use these FIRST, from the top, two a day; then the HOOK STORIES, rewritten to the formula)

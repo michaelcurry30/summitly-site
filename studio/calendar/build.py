@@ -9,7 +9,7 @@ CLOSER: "crop":[x,y,zoom] on a clip, x,y 0-1 = left/top to right/bottom (hides s
 BEAT: "beat":{"drop":8.0,"mood":0} = our hip-hop story beat (beat.py); drop = the second the hook ends, mood 0-3, change it every video.
 MUSIC: "music":0.4 = louder music in the parts without talking (it still drops under voices). Stories with talking all the way: 0.22.
 POPS: "pops":[[12.4,520],[15.0,560]] = a soft pop at that second (a square gets marked).
-NO WORDS ON SCREEN since Jan 1 2027: leave "pov" out (Michael). pov_y is ignored then.
+WORDS: "captions":true + "say" on each talking clip = one word at a time when it is said (captions.py). Never "pov" (Michael). pov_y is ignored then.
 pov_y: low = over the hoodie (850), high = top of the picture (112). Output is kept under 7.4 MB for the Google Drive upload."""
 import subprocess,sys,os,json,wave,numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -104,7 +104,7 @@ def build(out,SEG,AUD,mus,hits,VO=(),POPS=()):
         for n,x in enumerate(still(*f) if isinstance(f,tuple) else frames(f,a,z,sp,CROP.get(len(st0)-1))):
             im=Image.fromarray(x)
             for p,p2,o in caps:
-                if p<=n/F<p2: im=im.convert('RGBA'); im.alpha_composite(o); im=im.convert('RGB')
+                if p<=n/F<p2: im=im.convert('RGBA'); im.alpha_composite(*(o if isinstance(o,tuple) else (o,))); im=im.convert('RGB')
             q.stdin.write(im.tobytes()); nf+=1
     q.stdin.close(); assert q.wait()==0
     D=nf/F; print(out,'len',D,[round(s,2) for s in st0])
@@ -132,6 +132,9 @@ if __name__=='__main__':
     o={'low':P(850),'high':P(112)} if a else {}
     cap=lambda c:[(0,99,o[c.get('pov_y','low')])] if a else []
     seg=[((c['image'],c['sec'],c['from'],c['to']),0,0,1,cap(c)) if 'image' in c else (c['file'],c['start'],c['end'],1,cap(c)) for c in s['clips']]
+    if s.get('captions'):
+        import captions
+        seg=[(*g[:4],g[4]+captions.caps(c)) if c.get('say') else g for g,c in zip(seg,s['clips'])]
     au=[(c['file'],c['start'],c['end'],i,0,*c['speech']) for i,c in enumerate(s['clips']) if 'file' in c and not c.get('mute')]
     MUSIC=s.get('music',.2); BEAT=s.get('beat')
     CROP.update({i:c['crop'] for i,c in enumerate(s['clips']) if 'crop' in c})

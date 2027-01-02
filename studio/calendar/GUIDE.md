@@ -1,4 +1,5 @@
 # CALENDAR HABIT VIDEOS (Michael, Dec 30 2026)
+Words: since Jan 1, 2027 9:59 PM every video has one-word captions timed to the voice, see WORDS ON THE SCREEN in STORIES.md. Ignore older "no words" lines here.
 **READ STORIES.md FIRST. It is the newest wish (Dec 31, 4:58 PM) and wins over anything different below:** story videos with several people, one planner and one place each. The Flow steps, build, check, sheet and word rules below still apply. The "Next" and "More POV ideas" lists at the bottom are only spare ideas now.
 2 videos a day, each 26 to 30 seconds (aim for 28 to 30), with him doing DIFFERENT productive things in each one (Michael, Dec 31 4:37 PM). This replaces the old 16 s + 16 s + 8 s plan. 3D animated look, self-improvement, tracking in every video.
 Since Jan 1, 2027 the daily run posts both videos itself on Only 1 Works (YouTube + Instagram), see POSTING in STORIES.md. They still go in the Google Sheet too.
