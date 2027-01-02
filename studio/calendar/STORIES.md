@@ -67,6 +67,7 @@ Still true: new people each video, the planner is what fixes it, no promised res
 Shape: clip 1 DISASTER 8 s (parts 1 to 4) | clip 2 FIX 9 s (part 5) | clip 3 REVEAL + TWIST 8 s (parts 6 and 7). The planner line comes right before the twist.
 
 ## REACTION STORIES (use these FIRST, from the top, two a day; then the HOOK STORIES, rewritten to the formula)
+(R1 START PICTURES ARE READY in the Flow project since Jan 1, 10:10 PM, newest first: "Three people celebrating strength..." = clip 3, "Three people in gym" = clip 2, "Weight plate breaking gold trophy" = clip 1 and also the thumbnail. Do not make them again. MAKE R1 FIRST, Michael is waiting for it.)
 R1 FIT & STRONG | bright gym | TITLE: I broke a champion's trophy…🏆
  People: Cole, 20, skinny, messy blond curls, baggy light blue tee; Big Ray, 45, gigantic, bald, huge beard with one gold bead, black tank, lime headband; Granny Flo, 74, tiny, pink tracksuit, runs the front desk.
  DISASTER: first frame: a weight plate already rolling through the air off Cole's bar, it smashes a giant gold trophy to pieces. Ray, hands on his head, screams: "My TROPHY!" Cole: "Oops." Ray, close, lip shaking: "That's from 1989!" Flo pops up: "Next contest's in spring, Ray." Cole, gulps: "I'll win you a new one."
